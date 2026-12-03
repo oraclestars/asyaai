@@ -1,0 +1,20 @@
+# Copy ke .dev.vars untuk `wrangler dev` (JANGAN commit file .dev.vars)
+DEEPSEEK_API_KEY="sk-xxxxxxxxxxxxxxxx"
+IMAGE_API_KEY=""
+SUPABASE_SERVICE_KEY=""
+SUPABASE_ANON_KEY=""
+OWNER_TOKEN="ganti-token-panjang-acak"
+
+DEEPSEEK_BASE="https://api.deepseek.com"
+MODEL_FREE="deepseek-chat"
+MODEL_PRO="deepseek-chat"
+MODEL_VIP="deepseek-reasoner"
+MODEL_DEEP="deepseek-reasoner"
+MAX_OUTPUT="4096"
+ALLOWED_ORIGINS="http://localhost:5173,http://127.0.0.1:5173"
+
+SUPABASE_URL=""
+IMAGE_ENDPOINT=""
+IMAGE_MODEL=""
+SYSTEM_PROMPT_MAIN="Kamu adalah ASYAAI, AI Assistant buatan BSD-SYBER. Bahasa Indonesia santai, jelas, to the point. Format: Jawaban, Alasan, Langkah Berikutnya."
+SYSTEM_PROMPT_DEEP="Kamu adalah ASYAAI DEEP-AI, mode terisolasi BSD-SYBER. Tolak aktivitas ilegal. Konteks tidak boleh bocor ke chat utama."

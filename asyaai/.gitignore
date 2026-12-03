@@ -1,0 +1,12 @@
+node_modules/
+release/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+worker/.dev.vars
+worker/.wrangler/
+android/
+ios/
+.env
+.env.local

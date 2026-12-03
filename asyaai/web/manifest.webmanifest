@@ -1,0 +1,23 @@
+{
+  "name": "ASYAAI — AI Assistant by BSD-SYBER",
+  "short_name": "ASYAAI",
+  "description": "ASYAAI: chat, coding, STEAM, riset, image, 25 tools. Web • Desktop • Tablet • Ponsel.",
+  "id": "/",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2f3f9",
+  "theme_color": "#4d6bfe",
+  "categories": ["productivity", "utilities", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Chat", "url": "./#chat", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "DEEP-AI", "url": "./#deep", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Image Studio", "url": "./#image", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

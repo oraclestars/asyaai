@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="ASYAAI — AI Assistant buatan BSD-SYBER. Chat, coding, STEAM, image generation, 25 tools. Web • Desktop • Tablet • Ponsel." />
+<meta name="theme-color" content="#4d6bfe" />
+<title>ASYAAI — AI Assistant by BSD-SYBER</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234d6bfe'/%3E%3Cpath d='M14 46 32 14l18 32H42l-3-6H25l-3 6z' fill='%23fff'/%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+
+<!-- ================= APP SHELL ================= -->
+<div class="app" id="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M10 50 32 10l22 40H44l-4-8H24l-4 8z" fill="currentColor"/><circle cx="32" cy="46" r="3" fill="currentColor"/></svg>
+      </div>
+      <div class="brand-text">
+        <strong>ASYAAI</strong>
+        <small>by BSD-SYBER</small>
+      </div>
+      <button class="icon-btn sidebar-close" data-act="toggle-sidebar" data-icon="x" aria-label="Tutup panel utama"></button>
+    </div>
+
+    <button class="new-chat" data-act="new-chat">
+      <span class="ico" data-icon="plus"></span> Chat Baru
+      <kbd>Ctrl K</kbd>
+    </button>
+
+    <nav class="nav" aria-label="Menu">
+      <a href="#chat" class="nav-item" data-view="chat" data-icon="chat">Chat</a>
+      <a href="#deep" class="nav-item nav-deep" data-view="deep" data-icon="terminal">DEEP-AI <span class="pill iso">ISOLATED</span></a>
+      <a href="#image" class="nav-item" data-view="image" data-icon="image">Image Studio</a>
+      <a href="#tools" class="nav-item" data-view="tools" data-icon="grid">25 Tools</a>
+      <a href="#plugins" class="nav-item" data-view="plugins" data-icon="plug">Plugins</a>
+      <a href="#pricing" class="nav-item" data-view="pricing" data-icon="crown">Membership</a>
+      <a href="#account" class="nav-item" data-view="account" data-icon="user">Akun</a>
+      <a href="#owner" class="nav-item nav-owner" data-view="owner" data-icon="shield" hidden>Owner Panel</a>
+      <a href="#about" class="nav-item" data-view="about" data-icon="info">Tentang</a>
+    </nav>
+
+    <div class="sidebar-section">
+      <div class="section-head">
+        <span>Riwayat</span>
+        <button class="mini-btn" data-act="clear-history" title="Hapus semua riwayat mode ini"></button>
+      </div>
+      <div class="history" id="historyList"></div>
+    </div>
+
+    <div class="sidebar-foot">
+      <button class="status-card" data-act="open-account">
+        <span class="avatar" id="sideAvatar">G</span>
+        <span class="status-text">
+          <strong id="sideName">Guest</strong>
+          <small id="sidePlan">FREE • No Login</small>
+        </span>
+        <span class="ico" data-icon="settings"></span>
+      </button>
+      <p class="fine">© BSD-SYBER • sy1ah.pages.dev</p>
+    </div>
+  </aside>
+
+  <div class="scrim" data-act="toggle-sidebar" hidden></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn sidebar-toggle" data-act="toggle-sidebar" data-icon="menu" aria-label="Buka panel utama" aria-expanded="false" title="Buka panel utama"></button>
+      <button class="icon-btn split-toggle" data-act="toggle-chat-panel" data-icon="panelright" aria-label="Buka panel riwayat" aria-expanded="false" title="Panel riwayat chat"></button>
+
+      <div class="mode-switch" role="tablist" aria-label="Mode">
+        <button class="mode-btn is-active" data-mode="main" role="tab">
+          <span class="dot"></span> <span class="mode-label">ASYAAI</span>
+        </button>
+        <button class="mode-btn mode-deep" data-mode="deep" role="tab" id="deepModeBtn">
+          <span class="ico" data-icon="terminal"></span> <span class="mode-label">DEEP-AI</span>
+          <span class="lock-badge" id="deepLockBadge" data-icon="lock"></span>
+        </button>
+      </div>
+
+      <div class="grow"></div>
+
+      <span class="badge status-badge" id="statusBadge" title="Status membership">FREE</span>
+      <span class="badge usage-badge" id="usageWarn" hidden>Limit hampir habis</span>
+
+      <button class="icon-btn" data-act="toggle-theme" id="themeBtn" aria-label="Ganti tema"></button>
+      <button class="icon-btn is-on" data-act="toggle-mascot" id="mascotBtn" aria-label="Tampilkan / sembunyikan CAT"></button>
+      <button class="avatar-btn" id="avatarBtn" data-act="open-account" title="Akun">G</button>
+    </header>
+
+    <div class="stage" id="stage">
+
+      <!-- ================= CHAT / DEEP ================= -->
+      <section class="view is-active" data-view="chat" id="view-chat">
+        <aside class="chat-history-panel" id="chatHistoryPanel" aria-label="Panel riwayat chat" aria-hidden="true">
+          <div class="chat-panel-head">
+            <div><span class="eyebrow">RIWAYAT</span><h3>Obrolan kamu</h3></div>
+            <button type="button" class="icon-btn" data-act="toggle-chat-panel" data-icon="x" aria-label="Tutup panel riwayat"></button>
+          </div>
+          <button type="button" class="new-chat panel-new-chat" data-act="new-chat"><span class="ico" data-icon="plus"></span>Chat Baru</button>
+          <div class="history panel-history" id="chatPanelHistory"></div>
+        </aside>
+        <button type="button" class="chat-panel-scrim" data-act="toggle-chat-panel" aria-label="Tutup panel riwayat" hidden></button>
+        <div class="deep-banner" id="deepBanner" hidden>
+          <span class="rec-dot"></span>
+          <strong>ISOLATED SESSION</strong>
+          <span>Tidak tersimpan di chat utama. Konteks terpisah.</span>
+          <div class="grow"></div>
+          <button class="chip danger" data-act="burn-session" data-icon="flame">WIPE / BURN</button>
+          <button class="icon-btn deep-banner-close" data-act="dismiss-deep-banner" data-icon="x" aria-label="Tutup info sesi terisolasi" title="Tutup info sesi"></button>
+        </div>
+
+        <div class="chat-scroll" id="chatScroll">
+          <div class="empty-state" id="emptyState">
+            <div class="hero">
+              <div class="hero-copy">
+                <span class="eyebrow" id="welcomeLine">SELAMAT DATANG</span>
+                <h1 id="heroTitle">Halo, saya <span class="hl">ASYAAI</span>.</h1>
+                <p id="heroSub">AI Assistant buatan BSD-SYBER. Coding, STEAM, riset, image, dan 25 tools — dalam satu portal.</p>
+                <div class="hero-actions">
+                  <button class="btn primary" data-prompt="/code bikin REST API Node.js + SQLite lengkap dengan test dan deploy" data-icon="code">Mulai Coding</button>
+                  <button class="btn" data-prompt="/steam jelaskan cara kerja panel surya + hitung efisiensinya" data-icon="flask">Coba STEAM</button>
+                  <button class="btn" data-act="open-tools" data-icon="grid">Lihat 25 Tools</button>
+                </div>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="orb"></div>
+                <div class="hero-card c1"><b>25</b><span>Tools</span></div>
+                <div class="hero-card c2"><b>4</b><span>Tier</span></div>
+                <div class="hero-card c3"><b>4.1</b><span>Flash</span></div>
+              </div>
+            </div>
+
+            <div class="chip-grid">
+              <button class="quick" data-prompt="/image poster neobrutalism bertema kucing robot, palette biru">
+                <span class="q-ico" data-icon="image"></span>
+                <b>Generate Image</b><small>Poster neobrutalism kucing robot</small>
+              </button>
+              <button class="quick" data-prompt="/plan roadmap launch produk SaaS 3 bulan">
+                <span class="q-ico" data-icon="map"></span>
+                <b>Engineer Plan</b><small>Roadmap launch SaaS 3 bulan</small>
+              </button>
+              <button class="quick" data-prompt="/bug TypeError: Cannot read properties of undefined (reading 'map') di React">
+                <span class="q-ico" data-icon="bug"></span>
+                <b>Bug Hunter</b><small>Debug error React 'undefined.map'</small>
+              </button>
+              <button class="quick" data-prompt="/tutorial setup Cloudflare Worker + Supabase dari nol">
+                <span class="q-ico" data-icon="book"></span>
+                <b>Tutorial</b><small>Worker + Supabase dari nol</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <div class="scroll-anchor" id="scrollAnchor"></div>
+        </div>
+
+        <div class="composer-dock">
+          <div class="slash-palette" id="slashPalette" hidden></div>
+          <div class="attach-row" id="attachRow" hidden></div>
+          <div class="agent-bar" aria-label="Pilih agent">
+            <span class="agent-label">Agent</span>
+            <div class="agent-list" id="agentList" role="group" aria-label="Daftar agent"></div>
+            <label class="model-select-wrap"><span class="sr-only">Model aktif</span><select id="modelSelect" aria-label="Model AI"></select></label>
+          </div>
+          <form class="composer" id="composer" autocomplete="off">
+            <button type="button" class="icon-btn" data-act="attach" data-icon="clip" title="Lampirkan file"></button>
+            <label class="sr-only" for="chatInput">Pesan untuk ASYAAI</label>
+            <textarea id="chatInput" rows="1" placeholder="Tanya apa saja… ketik / untuk command"></textarea>
+            <button type="button" class="icon-btn" data-act="mic" data-icon="mic" title="Voice input"></button>
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Kirim">
+              <span data-icon="send"></span>
+            </button>
+          </form>
+          <div class="composer-meta">
+            <span id="composerHint">ASYAAI • Mode Utama</span>
+            <span id="limitHint" class="limit-hint"></span>
+          </div>
+        </div>
+
+        <input type="file" id="fileInput" hidden accept="image/*,.pdf,.txt,.md,.json,.csv,.zip,.js,.ts,.py,.php,.html,.htm,.css,.xml" />
+      </section>
+
+      <!-- ================= IMAGE STUDIO ================= -->
+      <section class="view" data-view="image" id="view-image">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">IMAGE STUDIO</span>
+            <h2>Generate & Draw</h2>
+            <p>Text-to-image, 2D rendering, poster, dan concept art.</p>
+          </div>
+          <span class="badge" id="imageQuotaBadge">Kuota tersedia</span>
+        </div>
+
+        <div class="studio">
+          <form class="studio-form card" id="imageForm">
+            <label class="field">
+              <span>Prompt</span>
+              <textarea id="imagePrompt" rows="4" placeholder="Contoh: kucing robot neon, poster neobrutalism, tebal outline hitam, palette biru"></textarea>
+            </label>
+            <div class="grid-2">
+              <label class="field">
+                <span>Style</span>
+                <select id="imageStyle">
+                  <option value="neobrutalism poster">Neobrutalism</option>
+                  <option value="cinematic photo">Cinematic</option>
+                  <option value="anime illustration">Anime</option>
+                  <option value="3d render, octane">3D Render</option>
+                  <option value="flat vector illustration">Flat Vector</option>
+                  <option value="cyberpunk neon">Cyberpunk Neon</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Rasio</span>
+                <select id="imageRatio">
+                  <option value="1:1">1:1 Square</option>
+                  <option value="16:9">16:9 Landscape</option>
+                  <option value="9:16">9:16 Portrait</option>
+                  <option value="4:3">4:3</option>
+                </select>
+              </label>
+            </div>
+            <button class="btn primary block" type="submit" id="generateBtn">
+              <span data-icon="sparkle"></span> Generate
+            </button>
+            <p class="fine" id="imageNote">Render lokal (demo) aktif. Hubungkan endpoint image di Owner Panel untuk model produksi.</p>
+          </form>
+
+          <div class="studio-gallery card">
+            <div class="section-head"><span>Galeri</span><button class="mini-btn" data-act="clear-gallery">Hapus semua</button></div>
+            <div class="gallery" id="gallery">
+              <div class="gallery-empty" id="galleryEmpty">
+                <span data-icon="image"></span>
+                <p>Belum ada gambar. Tulis prompt lalu Generate.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TOOLS ================= -->
+      <section class="view" data-view="tools" id="view-tools">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">KAPABILITAS</span>
+            <h2>25 Tools ASYAAI</h2>
+            <p>Klik tool untuk langsung memakai template prompt-nya.</p>
+          </div>
+        </div>
+        <div class="tool-grid" id="toolGrid"></div>
+      </section>
+
+      <!-- ================= PLUGINS ================= -->
+      <section class="view" data-view="plugins" id="view-plugins">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">EKOSISTEM</span>
+            <h2>Plugins & Integrations</h2>
+            <p>Hubungkan ASYAAI ke tools kerja harianmu. Status koneksi disimpan per akun.</p>
+          </div>
+          <span class="badge" id="pluginCount">0 aktif</span>
+        </div>
+        <div class="plugin-grid" id="pluginGrid"></div>
+        <div class="card note-card">
+          <span data-icon="info" class="ico"></span>
+          <div>
+            <b>Catatan integrasi</b>
+            <p>Koneksi plugin produksi butuh OAuth resmi dari masing-masing vendor (Google, Figma, Canva, Autodesk, CapCut). Di mode demo, tombol Connect hanya menyimpan preferensi lokal. Endpoint OAuth disiapkan di <code>worker/src/index.js</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PRICING ================= -->
+      <section class="view" data-view="pricing" id="view-pricing">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">MEMBERSHIP</span>
+            <h2>Pilih Paket</h2>
+            <p>Harga & limit dibaca langsung dari database owner. Aktivasi instan via license key.</p>
+          </div>
+        </div>
+        <div class="price-grid" id="priceGrid"></div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="section-head"><span>Aktivasi License Key</span><span class="badge">INSTAN</span></div>
+            <form id="licenseForm" class="inline-form">
+              <input id="licenseInput" placeholder="ASYAAI-PRO-XXXX" autocomplete="off" />
+              <button class="btn primary" type="submit">Aktifkan</button>
+            </form>
+            <p class="fine">Key tersimpan di database owner. Satu key untuk satu akun.</p>
+          </div>
+          <div class="card">
+            <div class="section-head"><span>Metode Pembayaran</span></div>
+            <div class="pay-methods" id="payMethods"></div>
+            <p class="fine" id="payNote"></p>
+          </div>
+        </div>
+
+        <div class="card compare-card">
+          <div class="section-head"><span>Perbandingan Fitur</span></div>
+          <div class="table-wrap">
+            <table class="table" id="compareTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ACCOUNT ================= -->
+      <section class="view" data-view="account" id="view-account">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">PENGATURAN</span>
+            <h2>Akun</h2>
+            <p>Profil, keamanan, membership, dan usage pribadi.</p>
+          </div>
+        </div>
+        <div id="accountBody"></div>
+      </section>
+
+      <!-- ================= OWNER ================= -->
+      <section class="view" data-view="owner" id="view-owner">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">BSD-SYBER</span>
+            <h2>Owner Panel</h2>
+            <p>Semua perubahan langsung berlaku ke frontend tanpa deploy ulang.</p>
+          </div>
+          <span class="badge danger" id="ownerBadge">PRIVATE</span>
+        </div>
+        <div id="ownerBody"></div>
+      </section>
+
+      <!-- ================= ABOUT ================= -->
+      <section class="view" data-view="about" id="view-about">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">IDENTITY</span>
+            <h2>Tentang ASYAAI</h2>
+            <p>AI Assistant buatan BSD-SYBER. Bukan ChatGPT, bukan Claude, bukan Gemini.</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <h3>Identitas</h3>
+            <p><b>ASYAAI</b> — dibuat oleh <b>BSD-SYBER</b>. Robot pendamping: <b>CAT PET ASYAAI</b> yang bisa diklik, digeser, dan disembunyikan.</p>
+            <ul class="clean">
+              <li>Website: <a href="https://sy1ah.pages.dev" target="_blank" rel="noopener">sy1ah.pages.dev</a></li>
+              <li>Tools: <a href="https://sy1ahtools.pages.dev" target="_blank" rel="noopener">sy1ahtools.pages.dev</a></li>
+              <li>Blog: <a href="https://sy1ahblog.pages.dev" target="_blank" rel="noopener">sy1ahblog.pages.dev</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Build & Deploy</h3>
+            <p>Web app statis (tanpa build step) → bisa dibungkus jadi APK lewat Capacitor dan EXE lewat Electron. Konfigurasi ada di folder project.</p>
+            <pre class="mini-code">web/        frontend (PWA)
+worker/     Cloudflare Worker + Supabase schema
+desktop/    Electron main process
+capacitor   android / ios shell</pre>
+          </div>
+          <div class="card">
+            <h3>Keamanan</h3>
+            <ul class="clean">
+              <li>API key LLM hanya di Worker / Edge Function.</li>
+              <li>RLS Supabase aktif — user hanya lihat datanya sendiri.</li>
+              <li>Video diblokir untuk non-Owner, file maks 45MB.</li>
+              <li>Token & usage hanya tampil di Pengaturan Akun.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Referensi</h3>
+            <ul class="clean">
+              <li><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Cloudflare Workers Docs</a></li>
+              <li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener">Supabase RLS</a></li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events" target="_blank" rel="noopener">MDN — Server-sent events</a></li>
+              <li><a href="https://capacitorjs.com/docs" target="_blank" rel="noopener">Capacitor Docs</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="fine center">ASYAAI v1.0.0 • License (C) BSD-SYBER • <span id="buildStamp"></span></p>
+      </section>
+
+    </div><!-- /stage -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<div class="mascot-layer" id="mascotLayer"></div>
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script src="assets/js/util.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/mascot.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/owner.js"></script>
+<script src="assets/js/image.js"></script>
+<script src="assets/js/chat.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

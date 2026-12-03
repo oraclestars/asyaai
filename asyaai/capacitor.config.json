@@ -1,0 +1,20 @@
+{
+  "appId": "dev.bsdsyber.asyaai",
+  "appName": "ASYAAI",
+  "webDir": "web",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#f2f3f9"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "backgroundColor": "#4d6bfe",
+      "showSpinner": false
+    }
+  }
+}
