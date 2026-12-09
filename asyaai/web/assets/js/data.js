@@ -95,7 +95,7 @@
     { id: 'gcal', name: 'Google Calendar', desc: 'Jadwal & reminder', color: '#4285f4', icon: 'calendar', url: 'https://calendar.google.com' },
     { id: 'gdrive', name: 'Google Drive', desc: 'Baca & simpan dokumen', color: '#0f9d58', icon: 'drive', url: 'https://drive.google.com' },
     { id: 'github', name: 'GitHub', desc: 'Repo, issue, pull request', color: '#24292f', icon: 'code', url: 'https://github.com' },
-    { id: 'notion', name: 'Notion', desc: 'Notes & knowledge base', color: '#111', icon: 'book', url: 'https://www.notion.so' }
+    { id: 'gmaps', name: 'Google Maps', desc: 'Rute, lokasi & place', color: '#34a853', icon: 'map', url: 'https://maps.google.com' }
   ];
 
   /* ---------------- Slash commands ---------------- */

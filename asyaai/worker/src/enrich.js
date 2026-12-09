@@ -73,7 +73,7 @@ const PLUGIN_HINTS = {
   gcal: 'bantu susun judul, waktu, dan deskripsi event kalender yang tinggal dibuat',
   gdrive: 'bantu strukturkan dokumen/ringkasan siap simpan ke Drive',
   github: 'bantu tulis commit message, issue, PR description, atau langkah git yang presisi',
-  notion: 'bantu susun catatan/knowledge base dengan struktur heading siap tempel di Notion'
+  gmaps: 'bantu siapkan alamat, rute, dan detail lokasi yang tinggal dicari atau dibuka di Google Maps'
 };
 
 export async function buildPluginContext(db, userId) {
