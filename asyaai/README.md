@@ -148,6 +148,20 @@ Tombol connect plugin saat ini hanya menyimpan preferensi lokal; OAuth produksi 
    where email='your-verified-owner@example.com';
    ```
 
+**Supabase lokal (opsional, untuk pengembangan):** Worker memanggil Supabase murni lewat REST (`/rest/v1`), jadi selain project remote kamu bisa memakai Supabase lokal gratis:
+
+```bash
+npm i -g supabase        # atau: npx supabase
+supabase init
+supabase start           # perlu Docker; API di http://127.0.0.1:54321
+supabase status          # salin anon key & service_role key
+# apply skema:
+psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" \
+  -f worker/schema.sql -f worker/migrations/*.sql
+```
+
+Lalu isi `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY` di `worker/.dev.vars` dengan nilai lokal tersebut. Tanpa DB sama sekali pun worker tetap jalan (fitur akun/usage/BYOK yang butuh DB nonaktif otomatis). Alternatif lain harus kompatibel PostgREST API karena worker tidak memakai koneksi Postgres langsung.
+
 ### 4.2 Cloudflare Worker
 ```bash
 cd worker

@@ -94,6 +94,16 @@ OWNER_PANEL_ENABLED="false"
 # Optional HMAC secret for guest quota identifiers. If empty, SUPABASE_SERVICE_KEY is used.
 USAGE_HASH_SECRET=""
 
+# Supabase: biarkan kosong untuk demo lokal tanpa DB (worker jalan, fitur DB nonaktif).
+# Untuk `wrangler dev` dengan DB, pilih salah satu:
+#  (a) Remote: isi dari project Supabase (Dashboard → Project Settings → API):
+#      SUPABASE_URL = Project URL, SUPABASE_SERVICE_KEY/ANON_KEY = service/anon key.
+#  (b) Lokal (gratis, offline, perlu Docker): `supabase init && supabase start`
+#      → SUPABASE_URL = http://127.0.0.1:54321, ambil anon/service key dari
+#      `supabase status`, lalu apply worker/schema.sql + worker/migrations/*.sql
+#      (mis. `supabase db reset` atau psql ke port 54322).
+#      Catatan: worker memanggil Supabase via REST (/rest/v1), jadi hanya
+#      endpoint PostgREST-compatible yang bisa dipakai tanpa ubah kode.
 SUPABASE_URL=""
 IMAGE_PROVIDER=""
 IMAGE_ENDPOINT=""

@@ -1233,9 +1233,12 @@ async function handleChat(request, env, ctx, cors, appSettings) {
   }
 
   if (!upstream) {
+    const byokFailed = Boolean(byok) && failures.some(f => f.provider === byok.provider);
     return json({
       error: 'provider_unavailable',
-      message: 'Semua provider LLM yang dikonfigurasi gagal. Periksa kuota, model, dan API key.',
+      message: byokFailed
+        ? 'Key BYOK (' + byok.provider + ') gagal dipakai dan semua fallback ASYAAI juga habis. Periksa kuota/validitas key BYOK di Pengaturan, atau coba lagi nanti.'
+        : 'Semua provider LLM yang dikonfigurasi gagal. Periksa kuota, model, dan API key.',
       failures
     }, 502, cors);
   }
@@ -1376,21 +1379,26 @@ function toGeminiParts(message) {
   });
 }
 
+/* Base URL harus publik HTTPS (dipakai route BYOK dan override env DEEPSEEK_BASE). */
+function publicHttpsBase(raw, label) {
+  let endpoint;
+  try { endpoint = new URL(raw); } catch { throw new Error(label + ' is invalid.'); }
+  if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash ||
+    /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(endpoint.hostname) ||
+    /\.(local|internal)$/i.test(endpoint.hostname)) throw new Error(label + ' must be a public HTTPS endpoint.');
+  return endpoint.origin + endpoint.pathname.replace(/\/+$/, '');
+}
+
 function providerRequest(route, options, env) {
   const config = PROVIDERS[route.provider];
   const apiKey = route.apiKey || env[config.key];
   const headers = { 'content-type': 'application/json' };
   let url;
   if (route.baseURL && route.provider !== 'cloudflare_workers_ai' && route.provider !== 'cloudflare_gateway') {
-    let endpoint;
-    try { endpoint = new URL(route.baseURL); } catch { throw new Error('Provider base URL is invalid.'); }
-    if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.search || endpoint.hash ||
-      /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(endpoint.hostname) ||
-      /\.(local|internal)$/i.test(endpoint.hostname)) throw new Error('Provider base URL must be a public HTTPS endpoint.');
-    url = endpoint.origin + endpoint.pathname.replace(/\/+$/, '');
+    url = publicHttpsBase(route.baseURL, 'Provider base URL');
   } else {
     url = route.provider === 'deepseek' && env.DEEPSEEK_BASE
-      ? env.DEEPSEEK_BASE.replace(/\/$/, '')
+      ? publicHttpsBase(env.DEEPSEEK_BASE, 'DEEPSEEK_BASE')
       : providerBase(route.provider, env);
   }
   let payload;
