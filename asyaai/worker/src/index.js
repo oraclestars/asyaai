@@ -151,8 +151,8 @@ export default {
               image: PROVIDER_CONFIG.access.profiles.image
             },
             providers: publicProviderList(env),
-            llm_sources: (appSettings && appSettings.free_catalog && Array.isArray(appSettings.free_catalog.llm_sources))
-              ? appSettings.free_catalog.llm_sources
+            sources: (appSettings && appSettings.free_catalog && Array.isArray(appSettings.free_catalog.sources))
+              ? appSettings.free_catalog.sources
               : [],
             provider_endpoints: publicProviderEndpoints(pubEnv),
             capabilities: CAPABILITIES,
