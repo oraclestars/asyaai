@@ -1277,3 +1277,56 @@ test('Cloudflare Workers AI image routes use the account API and return its base
     globalThis.fetch = originalFetch;
   }
 });
+
+test('intent detection maps request text to code/image/table/research/chat', () => {
+  const d = worker._detectIntent;
+  assert.equal(d('buatkan kode python untuk scraper berita'), 'code');
+  assert.equal(d('/code refactor fungsi ini'), 'code');
+  assert.equal(d('tolong debug error di javascript saya'), 'code');
+  assert.equal(d('buatkan gambar logo kucing yang lucu'), 'image');
+  assert.equal(d('generate poster promosi untuk cafe'), 'image');
+  assert.equal(d('buatkan tabel perbandingan paket harga'), 'table');
+  assert.equal(d('buat plan konten dalam bentuk tabel'), 'table');
+  assert.equal(d('lakukan riset literatur tentang transformer'), 'research');
+  assert.equal(d('halo, apa kabar?'), 'chat');
+  assert.equal(d(''), 'chat');
+});
+
+test('code intent autoroutes to the coding chain without /code prefix', async () => {
+  const calls = [];
+  const response = await postChat({
+    LLM_ROUTES_MAIN: JSON.stringify([{ provider: 'groq', model: 'main-chat' }]),
+    LLM_ROUTES_CODE: JSON.stringify([{ provider: 'cerebras', model: 'code-chat' }]),
+    GROQ_API_KEY: 'groq-test-key',
+    CEREBRAS_API_KEY: 'cerebras-test-key'
+  }, {
+    mode: 'main',
+    messages: [{ role: 'user', content: 'buatkan kode python untuk membaca csv' }]
+  }, async (url) => {
+    calls.push(String(url));
+    return sseResponse('coded');
+  });
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(calls, ['https://api.cerebras.ai/v1/chat/completions']);
+});
+
+test('chat intent event is emitted with the detected intent and profile', async () => {
+  const response = await postChat({
+    LLM_ROUTES_MAIN: JSON.stringify([{ provider: 'groq', model: 'main-chat' }]),
+    GROQ_API_KEY: 'groq-test-key'
+  }, {
+    mode: 'main',
+    messages: [{ role: 'user', content: 'buatkan tabel jadwal belajar mingguan' }]
+  }, async () => sseResponse('tabled'));
+
+  assert.equal(response.status, 200);
+  const text = await response.text();
+  const intentEvent = text.split('\n')
+    .map(line => line.replace(/^data: /, '').trim())
+    .filter(Boolean)
+    .map(line => { try { return JSON.parse(line); } catch { return null; } })
+    .find(event => event && event.event === 'intent');
+  assert.ok(intentEvent, 'intent event missing from stream');
+  assert.equal(intentEvent.intent, 'table');
+});

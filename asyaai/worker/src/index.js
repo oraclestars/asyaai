@@ -93,11 +93,49 @@ function requestedCapabilities(body) {
     .filter((c, index, list) => list.indexOf(c) === index);
 }
 
+/* ---------- Deteksi intent (autoroute per jenis permintaan) ----------
+ * Intent dipakai untuk: memilih chain (code -> coding), memprioritaskan
+ * provider multimodal (image -> vision), dan memecah pencatatan usage
+ * per jenis permintaan (usage_logs.fitur_yang_dipakai = 'chat:code' dst).
+ * Client bisa memaksa intent lewat body.intent; otherwise dari teks. */
+const INTENT_KEYS = ['code', 'image', 'table', 'research', 'chat'];
+const INTENT_PATTERNS = [
+  ['code',
+    /(?:^|\s)\/code\b/i,
+    /\b(?:buat|bikin|tulis|perbaiki|perbaikin|fix|debug|jelaskan|review|optimasi|optimalkan|refactor|generate|bikinkan|buatkan)\b[\s\S]{0,60}?\b(?:kode|coding|program|script|fungsi|function|class|api|endpoint|query|sql|regex|komponen|component|crud|login|scraper|bot)\b/i,
+    /\b(?:kode|coding|program|script|debug|refactor|compile|deploy|error\s(?:di|pada|in))\b/i,
+    /\b(?:javascript|typescript|python|php|golang|rust|java|kotlin|swift|c\+\+|c#|react|vue|svelte|laravel|nextjs|next\.js|node\.js|tailwind)\b/i
+  ],
+  ['image',
+    /\b(?:buat|bikin|generate|gambarkan|render|desain|bikinkan|buatkan)\b[\s\S]{0,60}?\b(?:gambar|image|foto|ilustrasi|logo|poster|banner|ikon|icon|sketsa|meme|wallpaper|avatar)\b/i,
+    /\b(?:gambar|image|foto|logo|poster|ilustrasi|wallpaper)\b[\s\S]{0,40}?\b(?:dengan|pakai|berisi|tema|bergaya)\b/i
+  ],
+  ['table',
+    /\b(?:tabel|table|spreadsheet|tabel perbandingan|bentuk tabel|format tabel|jadwal)\b/i,
+    /\b(?:plan|rencana|perbandingan|compare|daftar|list|data)\b[\s\S]{0,60}?\b(?:tabel|table)\b/i
+  ],
+  ['research',
+    /\b(?:riset|research|litreview|literatur|referensi|studi|analisis mendalam|deeplearn|deep.learn|paper|jurnal)\b/i
+  ]
+];
+
+function detectIntent(text) {
+  const s = String(text || '').slice(0, 2000);
+  for (const entry of INTENT_PATTERNS) {
+    const intent = entry[0];
+    for (let i = 1; i < entry.length; i++) {
+      if (entry[i].test(s)) return intent;
+    }
+  }
+  return 'chat';
+}
+
 export default {
   // Reset bucket rate limit per-IP (dipakai test harness antar kasus).
   _resetRateLimits() {
     ipHitMap.clear();
   },
+  _detectIntent: (text) => detectIntent(text),
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const cors = corsHeaders(request, env);
@@ -1078,6 +1116,10 @@ async function logUsage(env, ctx, userId, actorKey, input, output, model, mode, 
   const db = sb(env);
   if (!db || (!userId && !actorKey)) return;
   const meta = telemetry || {};
+  // Pemakaian per jenis permintaan: 'chat', 'chat:code', 'chat:table',
+  // 'deep-chat:research', dst — dasar pembagian limit per intent di konsol owner.
+  const feature = (mode === 'deep' ? 'deep-chat' : 'chat') +
+    (meta.intent && meta.intent !== 'chat' ? ':' + meta.intent : '');
   const p = db.post('usage_logs', {
     user_id: userId || null,
     actor_key: actorKey || null,
@@ -1086,8 +1128,8 @@ async function logUsage(env, ctx, userId, actorKey, input, output, model, mode, 
     token_output: output,
     token_total: input + output,
     fitur_yang_dipakai: meta.test
-      ? (mode === 'deep' ? 'owner-test:deep-chat' : 'owner-test:chat')
-      : (mode === 'deep' ? 'deep-chat' : 'chat'),
+      ? 'owner-test:' + feature
+      : feature,
     model_yang_dipakai: model,
     provider: meta.provider || null,
     status: meta.status || 'ok',
@@ -1323,9 +1365,15 @@ async function handleChat(request, env, ctx, cors, appSettings) {
     }
   }
 
+  const intentInput = INTENT_KEYS.includes(String(body.intent || '').trim().toLowerCase())
+    ? String(body.intent).trim().toLowerCase()
+    : null;
+  const intent = intentInput || detectIntent(
+    messageText(msgs[msgs.length - 1] || { role: 'user', content: '' })
+  );
   const requestedProfile = mode === 'deep'
     ? 'deep'
-    : body.profile === 'coding' || /^\/code\b/i.test(String(body.messages && body.messages[body.messages.length - 1] && body.messages[body.messages.length - 1].content || ''))
+    : body.profile === 'coding' || /^\/code\b/i.test(String(body.messages && body.messages[body.messages.length - 1] && body.messages[body.messages.length - 1].content || '')) || intent === 'code'
       ? 'coding'
       : 'general';
   let routes;
@@ -1463,10 +1511,17 @@ async function handleChat(request, env, ctx, cors, appSettings) {
   // hidup di rantai (fallback tetap jalan bila route awal gagal). Acak per
   // request, bukan counter isolate — isolate baru selalu mulai dari 0.
   // Route pilihan user dan BYOK selalu dicoba lebih dulu tanpa rotasi.
+  // Bila intent terdeteksi, urutan prioritas intent menang di atas rotasi.
   if (!byok && (!preferredModel || preferredModel === 'auto' || preferredModel === 'custom') &&
-    routes.length > 1 && routeEnv.CHAT_ROUTE_ROTATE !== 'false') {
+    routes.length > 1 && intent === 'chat' && routeEnv.CHAT_ROUTE_ROTATE !== 'false') {
     const start = Math.floor(Math.random() * routes.length);
     routes = routes.slice(start).concat(routes.slice(0, start));
+  }
+  // Intent image: provider multimodal (vision) dicoba lebih dulu.
+  if (!byok && intent === 'image' && routes.length > 1) {
+    routes = routes.slice().sort((a, b) =>
+      (routeCaps(b.provider, b.model).includes('vision') ? 1 : 0) -
+      (routeCaps(a.provider, a.model).includes('vision') ? 1 : 0));
   }
   for (const route of routes) {
     try {
@@ -1530,6 +1585,12 @@ async function handleChat(request, env, ctx, cors, appSettings) {
 
   const stream = new ReadableStream({
     async start(controller) {
+      // Event intent: jenis permintaan yang terdeteksi server (autoroute).
+      controller.enqueue(encoder.encode('data: ' + JSON.stringify({
+        event: 'intent',
+        intent,
+        profile: requestedProfile
+      }) + '\n\n'));
       // Event rute: UI memakai ini untuk animasi status fallback provider.
       controller.enqueue(encoder.encode('data: ' + JSON.stringify({
         event: 'route',
@@ -1570,7 +1631,8 @@ async function handleChat(request, env, ctx, cors, appSettings) {
         logUsage(env, ctx, profile.user && profile.user.id, actorKey, estInput, outTok, selectedRoute.model, mode, {
           provider: selectedRoute.provider,
           status: 'ok',
-          test: ownerTest
+          test: ownerTest,
+          intent
         });
         if (profile.user && profile.user.id && !ownerTest) {
           logActivity(
