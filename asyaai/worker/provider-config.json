@@ -1,0 +1,1766 @@
+{
+  "chat": {
+    "deepseek": {
+      "base": "https://api.deepseek.com",
+      "key": "DEEPSEEK_API_KEY",
+      "protocol": "openai",
+      "label": "DeepSeek",
+      "hint": "deepseek-chat"
+    },
+    "groq": {
+      "base": "https://api.groq.com/openai/v1",
+      "key": "GROQ_API_KEY",
+      "protocol": "openai",
+      "label": "Groq",
+      "hint": "llama-3.3-70b-versatile"
+    },
+    "cerebras": {
+      "base": "https://api.cerebras.ai/v1",
+      "key": "CEREBRAS_API_KEY",
+      "protocol": "openai",
+      "label": "Cerebras",
+      "hint": "llama3.1-70b"
+    },
+    "cohere": {
+      "base": "https://api.cohere.ai/compatibility/v1",
+      "key": "COHERE_API_KEY",
+      "protocol": "openai",
+      "label": "Cohere",
+      "hint": "command-a-plus-05-2026"
+    },
+    "openrouter": {
+      "base": "https://openrouter.ai/api/v1",
+      "key": "OPENROUTER_API_KEY",
+      "protocol": "openai",
+      "label": "OpenRouter",
+      "hint": "openrouter/model-id"
+    },
+    "openai": {
+      "base": "https://api.openai.com/v1",
+      "key": "OPENAI_API_KEY",
+      "protocol": "openai",
+      "label": "OpenAI",
+      "hint": "gpt-4o-mini"
+    },
+    "ai21": {
+      "base": "https://api.ai21.com/studio/v1",
+      "key": "AI21_API_KEY",
+      "protocol": "openai",
+      "label": "AI21 Labs",
+      "hint": "jamba-large"
+    },
+    "anthropic": {
+      "base": "https://api.anthropic.com",
+      "key": "ANTHROPIC_API_KEY",
+      "protocol": "anthropic",
+      "label": "Claude (Anthropic)",
+      "hint": "claude-3-5-haiku-latest"
+    },
+    "gemini": {
+      "base": "https://generativelanguage.googleapis.com/v1beta",
+      "key": "GEMINI_API_KEY",
+      "protocol": "gemini",
+      "label": "Gemini",
+      "hint": "gemini-2.0-flash"
+    },
+    "mistral": {
+      "base": "https://api.mistral.ai/v1",
+      "key": "MISTRAL_API_KEY",
+      "protocol": "openai",
+      "label": "Mistral",
+      "hint": "mistral-small-latest"
+    },
+    "xai": {
+      "base": "https://api.x.ai/v1",
+      "key": "XAI_API_KEY",
+      "protocol": "openai",
+      "label": "xAI",
+      "hint": "grok-2-latest"
+    },
+    "together": {
+      "base": "https://api.together.xyz/v1",
+      "key": "TOGETHER_API_KEY",
+      "protocol": "openai",
+      "label": "Together AI",
+      "hint": "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo"
+    },
+    "fireworks": {
+      "base": "https://api.fireworks.ai/inference/v1",
+      "key": "FIREWORKS_API_KEY",
+      "protocol": "openai",
+      "label": "Fireworks AI",
+      "hint": "accounts/fireworks/models/llama-v3p1-70b-instruct"
+    },
+    "friendli": {
+      "base": "https://api.friendli.ai/serverless/v1",
+      "key": "FRIENDLI_API_KEY",
+      "protocol": "openai",
+      "label": "FriendliAI",
+      "hint": "zai-org/GLM-5.4"
+    },
+    "deepinfra": {
+      "base": "https://api.deepinfra.com/v1/openai",
+      "key": "DEEPINFRA_API_KEY",
+      "protocol": "openai",
+      "label": "DeepInfra",
+      "hint": "meta-llama/Meta-Llama-3.1-70B-Instruct"
+    },
+    "sambanova": {
+      "base": "https://api.sambanova.ai/v1",
+      "key": "SAMBANOVA_API_KEY",
+      "protocol": "openai",
+      "label": "SambaNova",
+      "hint": "Meta-Llama-3.1-70B-Instruct"
+    },
+    "nvidia": {
+      "base": "https://integrate.api.nvidia.com/v1",
+      "key": "NVIDIA_API_KEY",
+      "protocol": "openai",
+      "label": "NVIDIA NIM",
+      "hint": "meta/llama-3.1-70b-instruct"
+    },
+    "siliconflow": {
+      "base": "https://api.siliconflow.com/v1",
+      "key": "SILICONFLOW_API_KEY",
+      "protocol": "openai",
+      "label": "SiliconFlow",
+      "hint": "Qwen/Qwen2.5-72B-Instruct"
+    },
+    "nebius": {
+      "base": "https://api.tokenfactory.nebius.com/v1",
+      "key": "NEBIUS_API_KEY",
+      "protocol": "openai",
+      "label": "Nebius",
+      "hint": "meta-llama/Meta-Llama-3.1-70B-Instruct"
+    },
+    "perplexity": {
+      "base": "https://api.perplexity.ai",
+      "key": "PERPLEXITY_API_KEY",
+      "protocol": "openai",
+      "label": "Perplexity",
+      "hint": "sonar"
+    },
+    "novita": {
+      "base": "https://api.novita.ai/v3/openai",
+      "key": "NOVITA_API_KEY",
+      "protocol": "openai",
+      "label": "Novita",
+      "hint": "meta-llama/llama-3.1-70b-instruct"
+    },
+    "huggingface": {
+      "base": "https://router.huggingface.co/v1",
+      "key": "HUGGINGFACE_API_KEY",
+      "protocol": "openai",
+      "label": "Hugging Face",
+      "hint": "deepseek-ai/DeepSeek-R1"
+    },
+    "hyperbolic": {
+      "base": "https://api.hyperbolic.xyz/v1",
+      "key": "HYPERBOLIC_API_KEY",
+      "protocol": "openai",
+      "label": "Hyperbolic",
+      "hint": "meta-llama/Meta-Llama-3.1-70B-Instruct"
+    },
+    "featherless": {
+      "base": "https://api.featherless.ai/v1",
+      "key": "FEATHERLESS_API_KEY",
+      "protocol": "openai",
+      "label": "Featherless AI",
+      "hint": "meta-llama/Meta-Llama-3.1-70B-Instruct"
+    },
+    "moonshot": {
+      "base": "https://api.moonshot.ai/v1",
+      "key": "MOONSHOT_API_KEY",
+      "protocol": "openai",
+      "label": "Moonshot AI",
+      "hint": "kimi-k2-0711-preview"
+    },
+    "zai": {
+      "base": "https://open.bigmodel.cn/api/paas/v4",
+      "key": "ZAI_API_KEY",
+      "protocol": "openai",
+      "label": "Z.ai / GLM",
+      "hint": "glm-4.5"
+    },
+    "dashscope": {
+      "base": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "key": "DASHSCOPE_API_KEY",
+      "protocol": "openai",
+      "label": "Alibaba DashScope",
+      "hint": "qwen-plus"
+    },
+    "tencent": {
+      "base": "https://api.hunyuan.cloud.tencent.com/v1",
+      "key": "TENCENT_HUNYUAN_API_KEY",
+      "protocol": "openai",
+      "label": "Tencent Hunyuan",
+      "hint": "hunyuan-turbos-latest"
+    },
+    "minimax": {
+      "base": "https://api.minimax.io/v1",
+      "key": "MINIMAX_API_KEY",
+      "protocol": "openai",
+      "label": "MiniMax",
+      "hint": "MiniMax-M4"
+    },
+    "vercel": {
+      "base": "https://ai-gateway.vercel.sh/v1",
+      "key": "VERCEL_AI_GATEWAY_API_KEY",
+      "protocol": "openai",
+      "label": "Vercel AI Gateway",
+      "hint": "anthropic/claude-opus-5"
+    },
+    "sarvam": {
+      "base": "https://api.sarvam.ai/v1",
+      "key": "SARVAM_API_KEY",
+      "protocol": "openai",
+      "authHeaders": [
+        {
+          "name": "Authorization",
+          "prefix": "Bearer "
+        },
+        {
+          "name": "api-subscription-key",
+          "prefix": ""
+        }
+      ],
+      "label": "Sarvam AI",
+      "hint": "sarvam-105b"
+    },
+    "upstage": {
+      "base": "https://api.upstage.ai/v1",
+      "key": "UPSTAGE_API_KEY",
+      "protocol": "openai",
+      "label": "Upstage",
+      "hint": "solar-pro-4"
+    },
+    "azure_openai": {
+      "baseEnv": "AZURE_OPENAI_ENDPOINT",
+      "apiVersionEnv": "AZURE_OPENAI_API_VERSION",
+      "key": "AZURE_OPENAI_API_KEY",
+      "protocol": "azure-openai",
+      "label": "Azure OpenAI",
+      "hint": "deployment-name"
+    },
+    "custom_openai": {
+      "baseEnv": "CUSTOM_OPENAI_BASE_URL",
+      "key": "CUSTOM_OPENAI_API_KEY",
+      "protocol": "openai",
+      "label": "Custom OpenAI-compatible",
+      "hint": "model-id"
+    },
+    "cloudflare_workers_ai": {
+      "base": "https://api.cloudflare.com/client/v4/accounts",
+      "accountIdEnv": "CLOUDFLARE_ACCOUNT_ID",
+      "basePath": "/ai/v1",
+      "key": "CLOUDFLARE_API_TOKEN",
+      "protocol": "openai",
+      "label": "Cloudflare Workers AI",
+      "hint": "@cf/meta/llama-3.1-8b-instruct",
+      "freeTier": true
+    },
+    "cloudflare_gateway": {
+      "base": "https://api.cloudflare.com/client/v4/accounts",
+      "accountIdEnv": "CLOUDFLARE_ACCOUNT_ID",
+      "basePath": "/ai/v1",
+      "gatewayIdEnv": "CLOUDFLARE_AI_GATEWAY_ID",
+      "key": "CLOUDFLARE_API_TOKEN",
+      "protocol": "openai",
+      "label": "Cloudflare AI Gateway",
+      "hint": "@cf/meta/llama-3.1-8b-instruct"
+    },
+    "custom_anthropic": {
+      "baseEnv": "CUSTOM_ANTHROPIC_BASE_URL",
+      "key": "CUSTOM_ANTHROPIC_API_KEY",
+      "protocol": "anthropic",
+      "label": "Custom Anthropic-compatible",
+      "hint": "model-id"
+    },
+    "pollinations": {
+      "base": "https://text.pollinations.ai",
+      "protocol": "openai",
+      "label": "Pollinations",
+      "hint": "openai | openai-fast | mistral | qwen-coder",
+      "authHeaders": [],
+      "freeTier": true,
+      "chatPath": "/openai"
+    },
+    "cosmosrp": {
+      "base": "https://api.pawan.krd/cosmosrp/v1",
+      "key": "",
+      "protocol": "openai",
+      "label": "CosmosRP Free Proxy",
+      "hint": "cosmosrp",
+      "authHeaders": [],
+      "freeTier": true
+    },
+    "github_models": {
+      "base": "https://models.inference.ai.azure.com",
+      "key": "GITHUB_MODELS_API_KEY",
+      "protocol": "openai",
+      "label": "GitHub Models",
+      "hint": "gpt-4o"
+    },
+    "glhf": {
+      "base": "https://glhf.chat/api/openai/v1",
+      "key": "GLHF_API_KEY",
+      "protocol": "openai",
+      "label": "GLHF.chat",
+      "hint": "hf:meta-llama/Llama-3.3-70B-Instruct"
+    },
+    "arliai": {
+      "base": "https://api.arliai.com/v1",
+      "key": "ARLIAI_API_KEY",
+      "protocol": "openai",
+      "label": "ArliAI",
+      "hint": "Mistral-Nemo-12B-Instruct-2407"
+    },
+    "chutes": {
+      "base": "https://llm.chutes.ai/v1",
+      "key": "CHUTES_API_KEY",
+      "protocol": "openai",
+      "label": "Chutes AI",
+      "hint": "deepseek-ai/DeepSeek-R1"
+    },
+    "kluster": {
+      "base": "https://api.kluster.ai/v1",
+      "key": "KLUSTER_API_KEY",
+      "protocol": "openai",
+      "label": "Kluster AI",
+      "hint": "klusterai/Meta-Llama-3.3-70B-Instruct-Turbo"
+    },
+    "aimlapi": {
+      "base": "https://api.aimlapi.com/v1",
+      "key": "AIMLAPI_API_KEY",
+      "protocol": "openai",
+      "label": "AI/ML API",
+      "hint": "gpt-4o-mini"
+    },
+    "lepton": {
+      "base": "https://llama3-3-70b.lepton.run/api/v1",
+      "key": "LEPTON_API_TOKEN",
+      "protocol": "openai",
+      "label": "Lepton AI",
+      "hint": "llama3-3-70b"
+    },
+    "scaleway": {
+      "base": "https://api.scaleway.ai/v1",
+      "key": "SCALEWAY_API_KEY",
+      "protocol": "openai",
+      "label": "Scaleway Generative APIs",
+      "hint": "llama-3.3-70b-instruct"
+    },
+    "ovh": {
+      "base": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "key": "OVH_AI_ENDPOINTS_API_KEY",
+      "protocol": "openai",
+      "label": "OVHcloud AI Endpoints",
+      "hint": "Meta-Llama-3_3-70B-Instruct"
+    },
+    "ionos": {
+      "base": "https://openai.inference.de-txl.ionos.com/v1",
+      "key": "IONOS_API_KEY",
+      "protocol": "openai",
+      "label": "IONOS AI Model Hub",
+      "hint": "meta-llama/Llama-3.3-70B-Instruct"
+    },
+    "writer": {
+      "base": "https://api.writer.com/v1",
+      "key": "WRITER_API_KEY",
+      "protocol": "openai",
+      "label": "Writer Palmyra",
+      "hint": "palmyra-x-004"
+    },
+    "reka": {
+      "base": "https://api.reka.ai/v1",
+      "key": "REKA_API_KEY",
+      "protocol": "openai",
+      "label": "Reka AI",
+      "hint": "reka-flash"
+    },
+    "yi": {
+      "base": "https://api.lingyiwanwu.com/v1",
+      "key": "YI_API_KEY",
+      "protocol": "openai",
+      "label": "Yi / Lingyi Wanwu",
+      "hint": "yi-lightning"
+    },
+    "baichuan": {
+      "base": "https://api.baichuan-ai.com/v1",
+      "key": "BAICHUAN_API_KEY",
+      "protocol": "openai",
+      "label": "Baichuan AI",
+      "hint": "Baichuan4"
+    },
+    "stepfun": {
+      "base": "https://api.stepfun.com/v1",
+      "key": "STEPFUN_API_KEY",
+      "protocol": "openai",
+      "label": "StepFun",
+      "hint": "step-2-16k"
+    },
+    "octoai": {
+      "base": "https://text.octoai.run/v1",
+      "key": "OCTOAI_API_TOKEN",
+      "protocol": "openai",
+      "label": "OctoAI",
+      "hint": "meta-llama-3.1-70b-instruct"
+    },
+    "anyscale": {
+      "base": "https://api.endpoints.anyscale.com/v1",
+      "key": "ANYSCALE_API_KEY",
+      "protocol": "openai",
+      "label": "Anyscale",
+      "hint": "meta-llama/Meta-Llama-3-70B-Instruct"
+    },
+    "avian": {
+      "base": "https://api.avian.io/v1",
+      "key": "AVIAN_API_KEY",
+      "protocol": "openai",
+      "label": "Avian.io",
+      "hint": "deepseek/deepseek-r1"
+    },
+    "venice": {
+      "base": "https://api.venice.ai/api/v1",
+      "key": "VENICE_API_KEY",
+      "protocol": "openai",
+      "label": "Venice AI",
+      "hint": "llama-3.3-70b"
+    },
+    "aethercomputee": {
+      "base": "https://api.aethercomputee.com/v1",
+      "key": "AETHERCOMPUTEE_API_KEY",
+      "protocol": "openai",
+      "label": "AetherComputee",
+      "hint": "deepseek-v4.1-flash"
+    },
+    "ai_horde": {
+      "base": "https://oai.aihorde.net/v1",
+      "key": "AIHORDE_API_KEY",
+      "protocol": "openai",
+      "label": "AI Horde (komunitas)",
+      "hint": "koboldcpp/Qwen3-4B",
+      "freeTier": true
+    },
+    "aion_labs": {
+      "base": "https://api.aionlabs.ai/v1",
+      "key": "AIONLABS_API_KEY",
+      "protocol": "openai",
+      "label": "Aion Labs",
+      "hint": "aion-labs/aion-3.5-mini"
+    },
+    "freeinference": {
+      "base": "https://freeinference.org/v1",
+      "key": "FREEINFERENCE_API_KEY",
+      "protocol": "openai",
+      "label": "FreeInference",
+      "hint": "deepseek-v4-flash"
+    },
+    "inpherio": {
+      "base": "https://inpherio.co.uk/v1",
+      "key": "INPHERIO_API_KEY",
+      "protocol": "openai",
+      "label": "Inpherio",
+      "hint": "qwen3.5:2b"
+    },
+    "meganova": {
+      "base": "https://api.meganova.ai/v1",
+      "key": "MEGANOVA_API_KEY",
+      "protocol": "openai",
+      "label": "MegaNova AI",
+      "hint": "meganova-ai/manta-flash-1.0"
+    },
+    "opentyphoon": {
+      "base": "https://api.opentyphoon.ai/v1",
+      "key": "OPENTYPHOON_API_KEY",
+      "protocol": "openai",
+      "label": "OpenTyphoon",
+      "hint": "typhoon-v2.5-30b-a3b-instruct"
+    },
+    "plugsky": {
+      "base": "https://api.plugsky.com/v1",
+      "key": "PLUGSKY_API_KEY",
+      "protocol": "openai",
+      "label": "Plugsky",
+      "hint": "plugsky-lite"
+    },
+    "runcrate": {
+      "base": "https://api.runcrate.ai/v1",
+      "key": "RUNCRATE_API_KEY",
+      "protocol": "openai",
+      "label": "Runcrate",
+      "hint": "deepseek-ai/DeepSeek-V4.1-Flash"
+    },
+    "sea_lion": {
+      "base": "https://api.sea-lion.ai/v1",
+      "key": "SEALION_API_KEY",
+      "protocol": "openai",
+      "label": "SEA-LION API (AI Singapore)",
+      "hint": "aisingapore/Qwen-SEA-LION-v4.5-27B-IT"
+    },
+    "zro": {
+      "base": "https://zro.moonmath.ai/v1",
+      "key": "ZRO_API_KEY",
+      "protocol": "openai",
+      "label": "Zro (MoonMath)",
+      "hint": "deepseek-v4.1-flash"
+    }
+  },
+  "capabilities": {
+    "deepseek": [
+      "text",
+      "reasoning"
+    ],
+    "groq": [
+      "text",
+      "tools",
+      "vision"
+    ],
+    "cerebras": [
+      "text",
+      "tools"
+    ],
+    "cohere": [
+      "text",
+      "tools"
+    ],
+    "openrouter": [
+      "text",
+      "vision",
+      "tools",
+      "reasoning"
+    ],
+    "openai": [
+      "text",
+      "vision",
+      "tools",
+      "reasoning"
+    ],
+    "ai21": [
+      "text"
+    ],
+    "anthropic": [
+      "text",
+      "vision",
+      "document",
+      "tools",
+      "reasoning"
+    ],
+    "gemini": [
+      "text",
+      "vision",
+      "document",
+      "tools",
+      "reasoning"
+    ],
+    "mistral": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "xai": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "together": [
+      "text",
+      "vision"
+    ],
+    "fireworks": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "friendli": [
+      "text"
+    ],
+    "deepinfra": [
+      "text",
+      "vision"
+    ],
+    "sambanova": [
+      "text",
+      "tools"
+    ],
+    "nvidia": [
+      "text",
+      "vision"
+    ],
+    "siliconflow": [
+      "text",
+      "vision"
+    ],
+    "nebius": [
+      "text",
+      "vision"
+    ],
+    "perplexity": [
+      "text",
+      "tools"
+    ],
+    "novita": [
+      "text",
+      "vision"
+    ],
+    "huggingface": [
+      "text"
+    ],
+    "hyperbolic": [
+      "text",
+      "vision"
+    ],
+    "featherless": [
+      "text"
+    ],
+    "moonshot": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "zai": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "dashscope": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "tencent": [
+      "text",
+      "vision"
+    ],
+    "minimax": [
+      "text",
+      "vision"
+    ],
+    "vercel": [
+      "text",
+      "vision",
+      "tools",
+      "reasoning"
+    ],
+    "sarvam": [
+      "text"
+    ],
+    "upstage": [
+      "text",
+      "vision"
+    ],
+    "azure_openai": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "custom_openai": [
+      "text"
+    ],
+    "cloudflare_workers_ai": [
+      "text",
+      "reasoning"
+    ],
+    "cloudflare_gateway": [
+      "text",
+      "reasoning"
+    ],
+    "custom_anthropic": [
+      "text",
+      "vision",
+      "document",
+      "tools",
+      "reasoning"
+    ],
+    "pollinations": [
+      "text"
+    ],
+    "cosmosrp": [
+      "text"
+    ],
+    "github_models": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "glhf": [
+      "text"
+    ],
+    "arliai": [
+      "text"
+    ],
+    "chutes": [
+      "text"
+    ],
+    "kluster": [
+      "text"
+    ],
+    "aimlapi": [
+      "text"
+    ],
+    "lepton": [
+      "text"
+    ],
+    "scaleway": [
+      "text"
+    ],
+    "ovh": [
+      "text"
+    ],
+    "ionos": [
+      "text"
+    ],
+    "writer": [
+      "text"
+    ],
+    "reka": [
+      "text"
+    ],
+    "yi": [
+      "text"
+    ],
+    "baichuan": [
+      "text"
+    ],
+    "stepfun": [
+      "text"
+    ],
+    "octoai": [
+      "text"
+    ],
+    "anyscale": [
+      "text"
+    ],
+    "avian": [
+      "text"
+    ],
+    "venice": [
+      "text"
+    ],
+    "aethercomputee": [
+      "text"
+    ],
+    "ai_horde": [
+      "text"
+    ],
+    "aion_labs": [
+      "text"
+    ],
+    "freeinference": [
+      "text"
+    ],
+    "inpherio": [
+      "text"
+    ],
+    "meganova": [
+      "text"
+    ],
+    "opentyphoon": [
+      "text"
+    ],
+    "plugsky": [
+      "text"
+    ],
+    "runcrate": [
+      "text"
+    ],
+    "sea_lion": [
+      "text"
+    ],
+    "zro": [
+      "text"
+    ]
+  },
+  "image": {
+    "cloudflare_workers_ai": {
+      "endpoint": "https://api.cloudflare.com/client/v4/accounts",
+      "accountIdEnv": "CLOUDFLARE_ACCOUNT_ID",
+      "key": "CLOUDFLARE_API_TOKEN",
+      "protocol": "cloudflare-ai",
+      "authScheme": "Bearer",
+      "imageMime": "image/jpeg",
+      "freeTier": true
+    },
+    "openai": {
+      "endpoint": "https://api.openai.com/v1/images/generations",
+      "key": "OPENAI_API_KEY",
+      "protocol": "openai-image",
+      "authScheme": "Bearer"
+    },
+    "together": {
+      "endpoint": "https://api.together.xyz/v1/images/generations",
+      "key": "TOGETHER_API_KEY",
+      "protocol": "openai-image",
+      "authScheme": "Bearer"
+    },
+    "fal": {
+      "endpoint": "https://fal.run/fal-ai/flux/schnell",
+      "key": "FAL_API_KEY",
+      "protocol": "fal",
+      "authScheme": "Key"
+    },
+    "pollinations": {
+      "endpoint": "https://image.pollinations.ai/prompt",
+      "protocol": "pollinations-image",
+      "key": "",
+      "authScheme": "Bearer",
+      "imageMime": "image/jpeg",
+      "freeTier": true
+    }
+  },
+  "access": {
+    "policy": "free-tier-allowlist",
+    "_modelCapabilitiesNote": "Per-model override. When a provider appears here, models not listed fall back to text-only so an unverified model never inherits vision/document.",
+    "modelCapabilities": {
+      "openrouter": {
+        "openrouter/free": [
+          "text",
+          "vision"
+        ],
+        "recursive/flint-latest:free": [
+          "text"
+        ],
+        "recursive/flint-v1.1:free": [
+          "text"
+        ],
+        "scaledown/toolcall:free": [
+          "text",
+          "tools"
+        ],
+        "baidu/ernie-5.5-flash-preview:free": [
+          "text"
+        ],
+        "liquid/lfm-3-1.7b:free": [
+          "text"
+        ],
+        "particle-ai/particle-1:free": [
+          "text",
+          "vision"
+        ],
+        "nvidia/nemotron-3.5-super-vl:free": [
+          "text",
+          "vision"
+        ],
+        "nvidia/nemotron-3.5-lightning:free": [
+          "text"
+        ],
+        "nvidia/nemotron-3-ultra-550b-a55b:free": [
+          "text"
+        ],
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "google/gemma-4-26b-a4b-it:free": [
+          "text",
+          "vision"
+        ],
+        "google/gemma-4-31b-it:free": [
+          "text",
+          "vision"
+        ],
+        "stealth/tinsel-alpha": [
+          "text",
+          "vision"
+        ]
+      },
+      "cloudflare_workers_ai": {
+        "@cf/aisingapore/gemma-sea-lion-v4-27b-it": [
+          "text"
+        ],
+        "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b": [
+          "text",
+          "reasoning"
+        ],
+        "@cf/google/gemma-4-26b-a4b-it": [
+          "text"
+        ],
+        "@cf/ibm-granite/granite-4.0-h-micro": [
+          "text"
+        ],
+        "@cf/meta/llama-3.1-8b-instruct-fp8": [
+          "text"
+        ],
+        "@cf/meta/llama-3.2-1b-instruct": [
+          "text"
+        ],
+        "@cf/meta/llama-3.2-3b-instruct": [
+          "text"
+        ],
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast": [
+          "text"
+        ],
+        "@cf/meta/llama-4-scout-17b-16e-instruct": [
+          "text",
+          "vision"
+        ],
+        "@cf/mistralai/mistral-small-3.1-24b-instruct": [
+          "text",
+          "vision"
+        ],
+        "@cf/qwen/qwen2.5-coder-32b-instruct": [
+          "text"
+        ],
+        "@cf/qwen/qwen3-30b-a3b-fp8": [
+          "text",
+          "reasoning"
+        ],
+        "@cf/qwen/qwen3.8-27b": [
+          "text"
+        ],
+        "@cf/qwen/qwq-32b": [
+          "text",
+          "reasoning"
+        ],
+        "@cf/swiss-ai/apertus-v1.5-8b": [
+          "text"
+        ],
+        "@cf/zai-org/glm-4.7-flash": [
+          "text"
+        ]
+      },
+      "gemini": {
+        "gemini-2.0-flash": [
+          "text",
+          "vision"
+        ],
+        "gemini-2.0-flash-lite": [
+          "text",
+          "vision"
+        ],
+        "gemini-2.5-flash": [
+          "text",
+          "vision"
+        ],
+        "gemini-2.5-flash-lite": [
+          "text",
+          "vision"
+        ]
+      },
+      "github_models": {
+        "gpt-4o": [
+          "text",
+          "vision",
+          "tools"
+        ],
+        "gpt-4o-mini": [
+          "text",
+          "vision",
+          "tools"
+        ]
+      },
+      "groq": {
+        "openai/gpt-oss-120b": [
+          "text",
+          "reasoning"
+        ],
+        "openai/gpt-oss-20b": [
+          "text",
+          "reasoning"
+        ],
+        "qwen/qwen3.8-27b": [
+          "text"
+        ],
+        "allam-2-7b": [
+          "text"
+        ]
+      },
+      "sambanova": {
+        "gpt-oss-120b": [
+          "text",
+          "reasoning"
+        ],
+        "GLM-5.3": [
+          "text"
+        ],
+        "MiniMax-M3.1-Flash": [
+          "text"
+        ],
+        "gemma-4-31B-it": [
+          "text"
+        ]
+      },
+      "cohere": {
+        "command-r7b-12-2024": [
+          "text"
+        ],
+        "c4ai-aya-expanse-32b": [
+          "text"
+        ],
+        "c4ai-aya-vision-32b": [
+          "text",
+          "vision"
+        ]
+      },
+      "zai": {
+        "glm-5.3-flash": [
+          "text"
+        ],
+        "glm-5.3-flashx": [
+          "text"
+        ]
+      },
+      "huggingface": {
+        "Amazon-FMR/Ergo": [
+          "text",
+          "reasoning"
+        ],
+        "ByteDance-Seed/UI-TARS-1.5-7B": [
+          "text",
+          "vision"
+        ],
+        "CohereLabs/command-a-plus-05-2026-bf16": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Gryphe/MythoMax-L2-13b": [
+          "text"
+        ],
+        "LiquidAI/LFM2.5-24B-A2B": [
+          "text",
+          "reasoning"
+        ],
+        "LiquidAI/LFM3-1.7B": [
+          "text",
+          "reasoning"
+        ],
+        "MiniMaxAI/MiniMax-M2.5": [
+          "text",
+          "reasoning"
+        ],
+        "MiniMaxAI/MiniMax-M2.7": [
+          "text",
+          "reasoning"
+        ],
+        "MiniMaxAI/MiniMax-M3": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "MiniMaxAI/MiniMax-M3.1-Flash": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "NousResearch/Hermes-4-405B": [
+          "text",
+          "reasoning"
+        ],
+        "Qwen/Qwen2.5-72B-Instruct": [
+          "text"
+        ],
+        "Qwen/Qwen2.5-Coder-32B-Instruct": [
+          "text"
+        ],
+        "Qwen/Qwen2.5-VL-72B-Instruct": [
+          "text",
+          "vision"
+        ],
+        "Qwen/Qwen3-14B": [
+          "text",
+          "reasoning"
+        ],
+        "Qwen/Qwen3-235B-A22B-Instruct-2507": [
+          "text"
+        ],
+        "Qwen/Qwen3-30B-A3B": [
+          "text",
+          "reasoning"
+        ],
+        "Qwen/Qwen3-30B-A3B-Instruct-2507": [
+          "text"
+        ],
+        "Qwen/Qwen3-32B": [
+          "text",
+          "reasoning"
+        ],
+        "Qwen/Qwen3-Coder-30B-A3B-Instruct": [
+          "text"
+        ],
+        "Qwen/Qwen3-Coder-480B-A35B-Instruct": [
+          "text"
+        ],
+        "Qwen/Qwen3-Coder-Next": [
+          "text"
+        ],
+        "Qwen/Qwen3-Next-80B-A3B-Instruct": [
+          "text"
+        ],
+        "Qwen/Qwen3-VL-235B-A22B-Instruct": [
+          "text",
+          "vision"
+        ],
+        "Qwen/Qwen3-VL-30B-A3B-Instruct": [
+          "text",
+          "vision"
+        ],
+        "Qwen/Qwen3-VL-8B-Instruct": [
+          "text",
+          "vision"
+        ],
+        "Qwen/Qwen3.5-27B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.5-35B-A3B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.5-397B-A17B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.5-9B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.6-27B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.6-35B-A3B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.8-2.4T-A95B": [
+          "text",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.8-27B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen4-35B-A3B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "RadixArk/DaisyRose-27B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "RekaAI/reka-edge-2603": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Sao10K/L3-8B-Lunaris-v1": [
+          "text"
+        ],
+        "XiaomiMiMo/MiMo-V2.6-Flash-MOPD": [
+          "text",
+          "reasoning"
+        ],
+        "XiaomiMiMo/MiMo-V2.6-Flash-RL": [
+          "text",
+          "reasoning"
+        ],
+        "XiaomiMiMo/MiMo-V2.6-Pro-RL": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-R1-0528": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V3": [
+          "text"
+        ],
+        "deepseek-ai/DeepSeek-V3.1": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V3.2": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4-Flash": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4-Flash-0731": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4-Pro": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4-Pro-0813": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4.1-Flash": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "dphn/Dolphin-Mistral-24B-Venice-Edition": [
+          "text"
+        ],
+        "google/gemma-2-27b-it": [
+          "text"
+        ],
+        "google/gemma-3-12b-it": [
+          "text",
+          "vision"
+        ],
+        "google/gemma-3-27b-it": [
+          "text",
+          "vision"
+        ],
+        "google/gemma-3-4b-it": [
+          "text",
+          "vision"
+        ],
+        "google/gemma-4-26B-A4B-it": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "google/gemma-4-31B-it": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "inclusionAI/Ling-3.0-flash": [
+          "text",
+          "reasoning"
+        ],
+        "inclusionAI/Ling-3.0-flash-VL": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "inclusionAI/LingSante-3.1-air-VL": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "meta-llama/Llama-3.1-70B-Instruct": [
+          "text"
+        ],
+        "meta-llama/Llama-3.1-8B-Instruct": [
+          "text"
+        ],
+        "meta-llama/Llama-3.2-3B-Instruct": [
+          "text"
+        ],
+        "meta-llama/Llama-3.3-70B-Instruct": [
+          "text"
+        ],
+        "meta-llama/Llama-4-Maverick-17B-128E-Instruct": [
+          "text",
+          "vision"
+        ],
+        "meta-llama/Llama-4-Scout-17B-16E-Instruct": [
+          "text",
+          "vision"
+        ],
+        "meta-models/Muse-Glimmer-30B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "meta-models/Muse-Spark-Open-816B-A42B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "microsoft/phi-4": [
+          "text"
+        ],
+        "mistralai/Mistral-Large-4-1T-A52B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "moonshotai/Kimi-K2.5": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "moonshotai/Kimi-K2.6": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "moonshotai/Kimi-K2.7-Code": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "moonshotai/Kimi-K3": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "moonshotai/Kimi-K3.1-Pro": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": [
+          "text",
+          "reasoning"
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": [
+          "text",
+          "reasoning"
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16": [
+          "text",
+          "reasoning"
+        ],
+        "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": [
+          "text",
+          "reasoning"
+        ],
+        "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "openai/gpt-oss-120b": [
+          "text",
+          "reasoning"
+        ],
+        "openai/gpt-oss-20b": [
+          "text",
+          "reasoning"
+        ],
+        "reflection/Beam-1.0-501B-A23B": [
+          "text",
+          "reasoning"
+        ],
+        "tencent/Hy4": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "tencent/Hy4-flash": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "thinkingmachines/Inkling": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "thinkingmachines/Inkling-2-Mini": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "thinkingmachines/Inkling-2-Small": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "thinkingmachines/Inkling-Small": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "tngtech/DeepSeek-TNG-R1T2-Chimera": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-4.6": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-4.7": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-4.7-Flash": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-5.2": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-5.3": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-5.3-Flash": [
+          "text",
+          "vision",
+          "reasoning"
+        ]
+      },
+      "aethercomputee": {
+        "deepseek-v4.1-flash": [
+          "text"
+        ]
+      },
+      "ai_horde": {
+        "koboldcpp/Qwen3-4B": [
+          "text"
+        ]
+      },
+      "aion_labs": {
+        "aion-labs/aion-3.5-mini": [
+          "text"
+        ]
+      },
+      "freeinference": {
+        "deepseek-v4-flash": [
+          "text"
+        ]
+      },
+      "inpherio": {
+        "qwen3.5:2b": [
+          "text"
+        ]
+      },
+      "meganova": {
+        "meganova-ai/manta-flash-1.0": [
+          "text"
+        ]
+      },
+      "opentyphoon": {
+        "typhoon-v2.5-30b-a3b-instruct": [
+          "text"
+        ]
+      },
+      "plugsky": {
+        "plugsky-lite": [
+          "text"
+        ]
+      },
+      "runcrate": {
+        "deepseek-ai/DeepSeek-V4.1-Flash": [
+          "text"
+        ]
+      },
+      "sea_lion": {
+        "aisingapore/Qwen-SEA-LION-v4.5-27B-IT": [
+          "text"
+        ]
+      },
+      "zro": {
+        "deepseek-v4.1-flash": [
+          "text"
+        ]
+      }
+    },
+    "freeChatModels": {
+      "openrouter": [
+        "openrouter/free",
+        "recursive/flint-latest:free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "baidu/ernie-5.5-flash-preview:free",
+        "liquid/lfm-3-1.7b:free",
+        "particle-ai/particle-1:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "google/gemma-4-31b-it:free",
+        "stealth/tinsel-alpha"
+      ],
+      "cloudflare_workers_ai": [
+        "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
+        "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b",
+        "@cf/google/gemma-4-26b-a4b-it",
+        "@cf/ibm-granite/granite-4.0-h-micro",
+        "@cf/meta/llama-3.1-8b-instruct-fp8",
+        "@cf/meta/llama-3.2-1b-instruct",
+        "@cf/meta/llama-3.2-3b-instruct",
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "@cf/meta/llama-4-scout-17b-16e-instruct",
+        "@cf/mistralai/mistral-small-3.1-24b-instruct",
+        "@cf/qwen/qwen2.5-coder-32b-instruct",
+        "@cf/qwen/qwen3-30b-a3b-fp8",
+        "@cf/qwen/qwen3.8-27b",
+        "@cf/qwen/qwq-32b",
+        "@cf/swiss-ai/apertus-v1.5-8b",
+        "@cf/zai-org/glm-4.7-flash"
+      ],
+      "gemini": [
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite"
+      ],
+      "groq": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b",
+        "allam-2-7b"
+      ],
+      "sambanova": [
+        "gpt-oss-120b",
+        "GLM-5.3",
+        "MiniMax-M3.1-Flash",
+        "gemma-4-31B-it"
+      ],
+      "cohere": [
+        "command-r7b-12-2024",
+        "c4ai-aya-expanse-32b",
+        "c4ai-aya-vision-32b"
+      ],
+      "zai": [
+        "glm-5.3-flash",
+        "glm-5.3-flashx"
+      ],
+      "huggingface": [
+        "Amazon-FMR/Ergo",
+        "ByteDance-Seed/UI-TARS-1.5-7B",
+        "CohereLabs/command-a-plus-05-2026-bf16",
+        "Gryphe/MythoMax-L2-13b",
+        "LiquidAI/LFM2.5-24B-A2B",
+        "LiquidAI/LFM3-1.7B",
+        "MiniMaxAI/MiniMax-M2.5",
+        "MiniMaxAI/MiniMax-M2.7",
+        "MiniMaxAI/MiniMax-M3",
+        "MiniMaxAI/MiniMax-M3.1-Flash",
+        "NousResearch/Hermes-4-405B",
+        "Qwen/Qwen2.5-72B-Instruct",
+        "Qwen/Qwen2.5-Coder-32B-Instruct",
+        "Qwen/Qwen2.5-VL-72B-Instruct",
+        "Qwen/Qwen3-14B",
+        "Qwen/Qwen3-235B-A22B-Instruct-2507",
+        "Qwen/Qwen3-30B-A3B",
+        "Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "Qwen/Qwen3-32B",
+        "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+        "Qwen/Qwen3-Coder-Next",
+        "Qwen/Qwen3-Next-80B-A3B-Instruct",
+        "Qwen/Qwen3-VL-235B-A22B-Instruct",
+        "Qwen/Qwen3-VL-30B-A3B-Instruct",
+        "Qwen/Qwen3-VL-8B-Instruct",
+        "Qwen/Qwen3.5-27B",
+        "Qwen/Qwen3.5-35B-A3B",
+        "Qwen/Qwen3.5-397B-A17B",
+        "Qwen/Qwen3.5-9B",
+        "Qwen/Qwen3.6-27B",
+        "Qwen/Qwen3.6-35B-A3B",
+        "Qwen/Qwen3.8-2.4T-A95B",
+        "Qwen/Qwen3.8-27B",
+        "Qwen/Qwen4-35B-A3B",
+        "RadixArk/DaisyRose-27B",
+        "RekaAI/reka-edge-2603",
+        "Sao10K/L3-8B-Lunaris-v1",
+        "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+        "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+        "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+        "deepseek-ai/DeepSeek-R1-0528",
+        "deepseek-ai/DeepSeek-V3",
+        "deepseek-ai/DeepSeek-V3.1",
+        "deepseek-ai/DeepSeek-V3.2",
+        "deepseek-ai/DeepSeek-V4-Flash",
+        "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+        "deepseek-ai/DeepSeek-V4-Pro",
+        "deepseek-ai/DeepSeek-V4-Pro-0813",
+        "deepseek-ai/DeepSeek-V4.1-Flash",
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "dphn/Dolphin-Mistral-24B-Venice-Edition",
+        "google/gemma-2-27b-it",
+        "google/gemma-3-12b-it",
+        "google/gemma-3-27b-it",
+        "google/gemma-3-4b-it",
+        "google/gemma-4-26B-A4B-it",
+        "google/gemma-4-31B-it",
+        "inclusionAI/Ling-3.0-flash",
+        "inclusionAI/Ling-3.0-flash-VL",
+        "inclusionAI/LingSante-3.1-air-VL",
+        "meta-llama/Llama-3.1-70B-Instruct",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "meta-llama/Llama-3.2-3B-Instruct",
+        "meta-llama/Llama-3.3-70B-Instruct",
+        "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+        "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+        "meta-models/Muse-Glimmer-30B",
+        "meta-models/Muse-Spark-Open-816B-A42B",
+        "microsoft/phi-4",
+        "mistralai/Mistral-Large-4-1T-A52B",
+        "moonshotai/Kimi-K2.5",
+        "moonshotai/Kimi-K2.6",
+        "moonshotai/Kimi-K2.7-Code",
+        "moonshotai/Kimi-K3",
+        "moonshotai/Kimi-K3.1-Pro",
+        "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+        "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+        "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "reflection/Beam-1.0-501B-A23B",
+        "tencent/Hy4",
+        "tencent/Hy4-flash",
+        "thinkingmachines/Inkling",
+        "thinkingmachines/Inkling-2-Mini",
+        "thinkingmachines/Inkling-2-Small",
+        "thinkingmachines/Inkling-Small",
+        "tngtech/DeepSeek-TNG-R1T2-Chimera",
+        "zai-org/GLM-4.6",
+        "zai-org/GLM-4.7",
+        "zai-org/GLM-4.7-Flash",
+        "zai-org/GLM-5.2",
+        "zai-org/GLM-5.3",
+        "zai-org/GLM-5.3-Flash"
+      ],
+      "pollinations": [
+        "openai",
+        "openai-fast",
+        "mistral",
+        "qwen-coder"
+      ],
+      "aethercomputee": [
+        "deepseek-v4.1-flash"
+      ],
+      "ai_horde": [
+        "koboldcpp/Qwen3-4B"
+      ],
+      "aion_labs": [
+        "aion-labs/aion-3.5-mini"
+      ],
+      "freeinference": [
+        "deepseek-v4-flash"
+      ],
+      "inpherio": [
+        "qwen3.5:2b"
+      ],
+      "meganova": [
+        "meganova-ai/manta-flash-1.0"
+      ],
+      "opentyphoon": [
+        "typhoon-v2.5-30b-a3b-instruct"
+      ],
+      "plugsky": [
+        "plugsky-lite"
+      ],
+      "runcrate": [
+        "deepseek-ai/DeepSeek-V4.1-Flash"
+      ],
+      "sea_lion": [
+        "aisingapore/Qwen-SEA-LION-v4.5-27B-IT"
+      ],
+      "zro": [
+        "deepseek-v4.1-flash"
+      ]
+    },
+    "profiles": {
+      "general": [
+        {
+          "provider": "pollinations",
+          "model": "openai-fast"
+        },
+        {
+          "provider": "openrouter",
+          "model": "openrouter/free"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/meta/llama-3.1-8b-instruct-fp8"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/google/gemma-4-26b-a4b-it"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/aisingapore/gemma-sea-lion-v4-27b-it"
+        },
+        {
+          "provider": "ai_horde",
+          "model": "koboldcpp/Qwen3-4B"
+        }
+      ],
+      "coding": [
+        {
+          "provider": "pollinations",
+          "model": "qwen-coder"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/qwen/qwen2.5-coder-32b-instruct"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+        },
+        {
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free"
+        }
+      ],
+      "deep": [
+        {
+          "provider": "pollinations",
+          "model": "openai"
+        },
+        {
+          "provider": "openrouter",
+          "model": "openrouter/free"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/qwen/qwq-32b"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/meta/llama-4-scout-17b-16e-instruct"
+        },
+        {
+          "provider": "runcrate",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash"
+        },
+        {
+          "provider": "aethercomputee",
+          "model": "deepseek-v4.1-flash"
+        }
+      ],
+      "image": [
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/black-forest-labs/flux-1-schnell"
+        }
+      ]
+    },
+    "freeImageModels": {
+      "pollinations": [
+        "flux"
+      ]
+    }
+  }
+}

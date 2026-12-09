@@ -1,0 +1,14 @@
+# ============================================================================
+# ASYAAI — Cloudflare Pages (static frontend)
+# The LLM gateway is a separate deploy: worker/wrangler.toml.
+#
+#   npm run pages:dev      # local, emulates Pages headers/redirects
+#   npm run pages:deploy   # validate + stamp service worker + deploy
+# ============================================================================
+name = "asyaai"
+pages_build_output_dir = "web"
+compatibility_date = "2026-01-01"
+
+# No secrets here. The Worker URL and provider keys are configured elsewhere:
+# - Worker URL: sidebar -> Deployment (stored in the browser)
+# - Provider keys: `wrangler secret put` on the Worker

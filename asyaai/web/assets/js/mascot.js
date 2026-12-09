@@ -9,7 +9,7 @@
     '<b>Tips:</b> drag saya ke mana saja. Klik dua kali untuk buka panel Intel.',
     '<b>Intel:</b> usage token cuma kelihatan di Akun → Usage. Halaman chat bebas angka.',
     '<b>Tips:</b> <code>/plan</code> bikin roadmap + risiko + gate per fase.',
-    '<b>Tips:</b> lampirkan gambar/PDF maks 45MB. Video cuma untuk Owner.',
+    '<b>Tips:</b> file teks/source maks 5MB untuk FREE, 45MB untuk PRO/VIP/DEEP-AI. PDF/gambar belum diekstrak.',
     '<b>Intel:</b> tema bisa diganti lewat ikon matahari/bulan di kanan atas.',
     '<b>Tips:</b> <code>/bug</code> + stack trace = diagnosis lebih cepat.',
     '<b>Tips:</b> <code>/lanjut</code> kasih 3 arah chat berikutnya.',

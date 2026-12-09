@@ -10,3 +10,14 @@ android/
 ios/
 .env
 .env.local
+.wrangler/
+# Arsip API keys pribadi — jangan pernah dipublish
+asyaaiAPI-KEYLLMs.txt
+*.key
+
+# Artefak build & bekas tool AI
+dist-owner/
+.kilo/
+.kombai/
+skills/
+api-keys.env

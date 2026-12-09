@@ -1,0 +1,13 @@
+# ============================================================================
+# ASYAAI — owner console (separate Cloudflare Pages project)
+#
+# The owner panel is not reachable from the public app: the nav entry only
+# renders when <body data-owner-host>, which only this build sets. Deploy with
+#   npm run owner:deploy
+# which assembles dist-owner/ from web/ + owner-host/ and stamps the SW cache.
+# ============================================================================
+name = "asyaai-owner"
+pages_build_output_dir = "dist-owner"
+compatibility_date = "2026-01-01"
+
+# No secrets here. The Worker stays the only holder of OWNER_TOKEN.

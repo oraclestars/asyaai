@@ -1,0 +1,24 @@
+# ASYAAI by BSD-SYBER — https://asyaai.pages.dev
+User-agent: *
+Allow: /
+
+# Semua mesin pencari: Google, Bing/Edge, Yahoo, DuckDuckGo, Brave, Yandex
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Bravebot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+Sitemap: https://asyaai.pages.dev/sitemap.xml

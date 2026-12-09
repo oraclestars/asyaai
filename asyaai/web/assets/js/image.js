@@ -17,11 +17,53 @@
   function preview(url, alt) {
     const safeUrl = safeImageUrl(url);
     if (!safeUrl) { A.toast('URL gambar tidak valid.', 'bad'); return; }
+    const body = document.createElement('div');
+    body.innerHTML = '<div class="image-preview-wrap" id="imagePreviewScreen"><img class="image-preview-large" src="' +
+      A.esc(safeUrl) + '" alt="' + A.esc(alt || 'Hasil gambar') + '" /></div>';
     A.modal({
       title: 'Pratinjau gambar',
-      body: '<div class="image-preview-wrap"><img class="image-preview-large" src="' + A.esc(safeUrl) + '" alt="' + A.esc(alt || 'Hasil gambar') + '" /></div>',
-      actions: [{ label: 'Tutup', kind: 'primary' }]
+      body: body,
+      actions: [
+        {
+          label: 'Fullscreen',
+          close: false,
+          onClick: function (box) {
+            const screen = box.querySelector('#imagePreviewScreen');
+            if (!screen) return;
+            if (document.fullscreenElement === screen) {
+              document.exitFullscreen && document.exitFullscreen();
+              return;
+            }
+            const request = screen.requestFullscreen || screen.webkitRequestFullscreen;
+            if (request) {
+              try {
+                const result = request.call(screen);
+                if (result && result.catch) result.catch(function () { togglePreviewFallback(box); });
+                return;
+              } catch (error) {}
+            }
+            togglePreviewFallback(box);
+          }
+        },
+        { label: 'Unduh', close: false, onClick: function () { download(safeUrl, 'asyaai-preview'); } },
+        { label: 'Tutup', kind: 'primary' }
+      ],
+      onClose: function () {
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      }
     });
+    const modal = document.querySelector('.modal-back:last-child .modal');
+    const backdrop = modal && modal.parentElement;
+    if (modal) {
+      modal.classList.add('image-preview-modal', 'image-preview-fullscreen');
+      togglePreviewFallback(modal);
+    }
+    if (backdrop) backdrop.classList.add('image-preview-backdrop', 'image-preview-backdrop-fullscreen');
+  }
+
+  function togglePreviewFallback(box) {
+    box.classList.add('image-preview-fullscreen');
+    if (box.parentElement) box.parentElement.classList.add('image-preview-backdrop-fullscreen');
   }
 
   async function download(url, name) {
@@ -57,9 +99,98 @@
     return { unlimited: !isFinite(lim), left: isFinite(lim) ? Math.max(0, lim - used) : Infinity, used: used, lim: lim };
   }
 
+  function canRender3d() {
+    return S().isOwner() || S().membershipId() === 'VIP';
+  }
+
+  function isMember() {
+    return S().isOwner() || S().membershipId() !== 'FREE';
+  }
+
+  /* Label opsi selalu brand ASYAAI — nama LLM/provider tidak pernah tampil.
+   * Nilai value tetap route asli supaya pemilihan tetap berfungsi. Member
+   * boleh memilih opsi; FREE hanya jalur otomatis ASYAAI. */
+  function renderModelOptions() {
+    const select = document.getElementById('imageModel');
+    if (!select) return;
+    const config = A.api.imageConfig();
+    const member = isMember();
+    // Hanya jalur Worker /image — opsi render lokal (demo) dihapus.
+    let options = [];
+    if (config.enabled) {
+      if (member && config.routes && config.routes.length) {
+        config.routes.forEach(function (route, i) {
+          options.push([route.provider + '::' + route.model, 'ASYAAI Visual ' + (i + 1)]);
+        });
+      } else if (member && config.models && config.models.length) {
+        config.models.forEach(function (model, i) {
+          options.push([model, 'ASYAAI Visual ' + (i + 1)]);
+        });
+      } else {
+        options.push(['worker-auto', 'ASYAAI Visual — Otomatis']);
+      }
+    } else {
+      options.push(['worker-auto', 'ASYAAI Visual — Otomatis']);
+    }
+    if (!member) options = [options[0]];
+    select.innerHTML = options.map(function (item) {
+      return '<option value="' + A.esc(item[0]) + '">' + A.esc(item[1]) + '</option>';
+    }).join('');
+    let chosen = A.state.prefs.imageModel || '';
+    if (!chosen || !options.some(function (item) { return item[0] === chosen; })) {
+      chosen = member && config.enabled
+        ? (config.defaultProvider && config.defaultModel
+          ? config.defaultProvider + '::' + config.defaultModel
+          : options[0][0])
+        : 'worker-auto';
+      if (!options.some(function (item) { return item[0] === chosen; })) chosen = options[0][0];
+    }
+    select.value = chosen;
+    if (!select._bound) {
+      select._bound = true;
+      select.addEventListener('change', function () {
+        A.state.prefs.imageModel = select.value;
+        S().save();
+        renderNote();
+      });
+    }
+  }
+
+  function renderNote() {
+    const note = document.getElementById('imageNote');
+    const config = A.api.imageConfig();
+    if (!note) return;
+    if (config.enabled) {
+      note.textContent = isMember()
+        ? 'Visual engine ASYAAI aktif — pilih gaya render di atas. Route internal disembunyikan.'
+        : 'Visual engine ASYAAI aktif di jalur otomatis. Opsi visual penuh terbuka untuk member.';
+    } else {
+      note.textContent = 'Visual engine ASYAAI belum aktif. Hubungkan image model di Worker (Owner Panel → Model & API) untuk generate AI.';
+    }
+  }
+
+  function selectedModel() {
+    const select = document.getElementById('imageModel');
+    if (select) return select.value;
+    const config = A.api.imageConfig();
+    if (config.enabled && config.defaultProvider) return config.defaultProvider + '::' + (config.defaultModel || '');
+    return 'worker-auto';
+  }
+
   function render() {
     const grid = document.getElementById('gallery');
     if (!grid) return;
+    renderModelOptions();
+    renderNote();
+    const styleSelect = document.getElementById('imageStyle');
+    if (styleSelect) {
+      const option3d = styleSelect.querySelector('[data-tier="VIP"]');
+      if (option3d) {
+        option3d.disabled = !canRender3d();
+        option3d.hidden = !canRender3d();
+        if (!canRender3d() && styleSelect.value === option3d.value) styleSelect.value = styleSelect.options[0].value;
+      }
+    }
     const badge = document.getElementById('imageQuotaBadge');
     const q = quotaState(A.state.mode);
     if (badge) {
@@ -133,26 +264,34 @@
       return null;
     }
     if (p.length > 1200) { A.toast('Prompt maksimal 1200 karakter.', 'bad'); return null; }
+    if (/3d/i.test(style) && !canRender3d()) {
+      A.toast('3D Rendering tersedia untuk paket VIP.', 'warn');
+      return null;
+    }
 
     busy = true;
     const btn = document.getElementById('generateBtn');
     if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Merender…'; }
 
     try {
-      const res = await A.api.generateImage({ prompt: p, style: style, ratio: ratio });
+      const res = await A.api.generateImage({
+        prompt: p, style: style, ratio: ratio,
+        model: selectedModel(),
+        mode: mode
+      });
       const entry = {
         id: A.uid('img'), prompt: p, style: style, ratio: ratio,
-        url: res.url, demo: res.demo, ts: new Date().toISOString()
+        url: res.url, ts: new Date().toISOString()
       };
       addToGallery(entry);
       S().bumpImage(mode);
       S().log('image', 'generate', p.slice(0, 70) + ' • ' + style + ' • ' + ratio);
-      A.toast(res.demo ? 'Render lokal selesai (demo).' : 'Gambar berhasil dibuat.', 'good');
+      A.toast('Gambar berhasil dibuat.', 'good');
       render();
       return entry;
     } catch (err) {
       console.error(err);
-      A.toast('Gagal generate image. Coba lagi.', 'bad');
+      A.toast(err.message || 'Gagal generate image. Coba lagi.', 'bad', 5000);
       return null;
     } finally {
       busy = false;
@@ -171,10 +310,21 @@
       const ratio = document.getElementById('imageRatio').value;
       generate(prompt, style, ratio);
     });
-    const note = document.getElementById('imageNote');
-    if (note) note.textContent = A.api.hasEndpoint() && A.state.api.imageEndpoint
-      ? 'Endpoint image terhubung. Hasil mengikuti model yang dipilih Owner.'
-      : 'Render lokal (demo) aktif. Hubungkan endpoint image di Owner Panel untuk model produksi.';
+    const modelSelect = document.getElementById('imageModel');
+    if (modelSelect && !modelSelect._bound) {
+      modelSelect.addEventListener('change', function () {
+        A.state.prefs.imageModel = modelSelect.value;
+        S().save();
+        renderNote();
+      });
+      modelSelect._bound = true;
+    }
+    document.addEventListener('asyaai:config', render);
+    document.addEventListener('asyaai:auth', render);
+    document.addEventListener('asyaai:mode', render);
+    if (A.state.api.endpoint && !A.api.imageConfig().ready) {
+      A.api.config().catch(function (error) { console.warn('Image model config unavailable:', error.message); });
+    }
     render();
   }
 

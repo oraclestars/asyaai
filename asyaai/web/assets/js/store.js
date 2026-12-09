@@ -7,7 +7,7 @@
   const today = function () { return A.dayKey(); };
   const nowISO = function () { return new Date().toISOString(); };
 
-  /* Local demo hash — production uses Supabase Auth / bcrypt on the worker. */
+  /* Local demo hash — production uses bcrypt on the worker. */
   function hashPass(pass) {
     let h1 = 0x811c9dc5, h2 = 0x1000193;
     const s = 'asyaai::' + String(pass);
@@ -27,18 +27,7 @@
       mode: 'main',
       view: 'chat',
       user: null,
-      users: [{
-        id: 'usr_owner',
-        name: 'BSD-SYBER',
-        email: 'owner@bsd-syber.dev',
-        passHash: hashPass('bsd-syber'),
-        role: 'owner',
-        membership: 'VIP',
-        deep: true,
-        expiredAt: null,
-        createdAt: nowISO(),
-        prefs: {}
-      }],
+      users: [],
       usage: {},
       images: {},
       chats: { main: [], deep: [] },
@@ -74,21 +63,20 @@
           deep: 'Kamu adalah ASYAAI DEEP-AI, mode terisolasi BSD-SYBER. Fokus cyberlab, reverse engineering, dan eksperimen terkontrol. Tolak aktivitas ilegal. Konteks tidak boleh bocor ke chat utama.'
         },
         skills: [],
-        licenses: [
-          { key: 'ASYAAI-PRO-2026', membership: 'PRO', status: 'aktif', usedBy: null, exp: null, createdAt: nowISO() },
-          { key: 'ASYAAI-VIP-2026', membership: 'VIP', status: 'aktif', usedBy: null, exp: null, createdAt: nowISO() },
-          { key: 'ASYAAI-DEEP-2026', membership: 'DEEP-AI', status: 'aktif', usedBy: null, exp: null, createdAt: nowISO() },
-          { key: 'ASYAAI-Owner-2026', membership: 'OWNER', status: 'aktif', usedBy: null, exp: null, createdAt: nowISO() }
-        ],
+        licenses: [],
         payments: [],
         logs: [],
         maintenance: { active: false, chat: false, image: false, chatMain: false, chatDeep: false, imageMain: false, imageDeep: false, message: 'ASYAAI sedang maintenance. Coba lagi sebentar.', messageDeep: 'DEEP-AI sedang maintenance. Coba lagi sebentar.' },
         pay: {
           qris: true, transfer: true, lynk: true, admin: true, pro: true, vip: true, deep: true,
-          lynkUrl: 'https://lynk.id/bsd-syber',
+          lynkUrl: 'https://lynk.id/bagasy1ahdev',
           adminWa: '6281234567890',
           qris: 'QRIS-ASYAAI-BSD-SYBER'
         },
+        serverSettings: {},
+        announcement: '',
+        payment_bca: '',
+        payment_qris: '',
         api: { endpoint: '', imageEndpoint: '' }
       },
       api: { endpoint: '', imageEndpoint: '' }
@@ -106,9 +94,24 @@
       const merged = Object.assign(base, parsed);
       merged.owner = Object.assign(base.owner, parsed.owner || {});
       merged.owner.tiers = Object.assign(clone(A.DEFAULT_TIERS), (parsed.owner || {}).tiers || {});
+      Object.keys(A.DEFAULT_TIERS).forEach(function (id) {
+        if (merged.owner.tiers[id]) {
+          merged.owner.tiers[id].daily = A.DEFAULT_TIERS[id].daily;
+          merged.owner.tiers[id].tagline = A.DEFAULT_TIERS[id].tagline;
+          merged.owner.tiers[id].features = clone(A.DEFAULT_TIERS[id].features);
+        }
+      });
+      merged.users = (Array.isArray(parsed.users) ? parsed.users : []).filter(function (user) { return user.role !== 'owner'; });
+      merged.owner.licenses = (Array.isArray(merged.owner.licenses) ? merged.owner.licenses : []).filter(function (license) {
+        return license.membership !== 'OWNER' &&
+          !/^ASYAAI-(PRO|VIP|DEEP|OWNER)-2026$/i.test(String(license.key || ''));
+      });
+      merged.owner.pay = Object.assign(base.owner.pay, (parsed.owner || {}).pay || {});
+      if (merged.user && merged.user.role === 'owner') merged.user = null;
       merged.owner.agents = Array.isArray(merged.owner.agents) ? merged.owner.agents : clone(base.owner.agents);
       merged.prefs = Object.assign(base.prefs, parsed.prefs || {});
       merged.api = Object.assign(base.api, parsed.api || {});
+      merged.owner.pay.lynkUrl = 'https://lynk.id/bagasy1ahdev';
       return merged;
     } catch (e) {
       console.warn('ASYAAI: state load failed, resetting', e);
@@ -119,6 +122,7 @@
   const state = load();
   A.state = state;
   const AUTH_KEY = 'asyaai.auth-session.v1';
+  let verifiedOwnerId = null;
 
   function authSession() {
     try { return JSON.parse(sessionStorage.getItem(AUTH_KEY) || 'null'); }
@@ -137,7 +141,7 @@
     }));
   }
   function setRemoteSession(profile, session, action) {
-    if (!profile || !profile.id || !profile.email) throw new Error('Profil Supabase tidak lengkap.');
+    if (!profile || !profile.id || !profile.email) throw new Error('Profil tidak lengkap dari server ASYAAI.');
     const user = {
       id: profile.id,
       name: profile.name || profile.email.split('@')[0],
@@ -155,6 +159,7 @@
     if (index >= 0) state.users[index] = Object.assign(state.users[index], user);
     else state.users.push(user);
     state.user = sanitizeUser(user);
+    verifiedOwnerId = user.role === 'owner' ? user.id : null;
     setAuthSession(session);
     saveNow();
     log('auth', action || 'manual-login', user.email);
@@ -187,7 +192,7 @@
     return state.owner.tiers[id] || A.DEFAULT_TIERS[id] || A.DEFAULT_TIERS.FREE;
   }
   function isOwner() {
-    return !!(state.user && state.user.role === 'owner');
+    return !!(state.user && state.user.role === 'owner' && verifiedOwnerId === state.user.id);
   }
   function hasActiveMainTier(user) {
     return !!(user && (user.membership === 'PRO' || user.membership === 'VIP') &&
@@ -234,7 +239,7 @@
     return u.in + u.out;
   }
   function dailyLimit(mode) {
-    return isUnlimited() ? Infinity : Number(tierFor(mode).daily || 60000);
+    return isUnlimited() ? Infinity : Number(tierFor(mode).daily || 100000);
   }
   function usagePct(mode) {
     const lim = dailyLimit(mode);
@@ -311,6 +316,7 @@
     };
   }
   function setSession(u) {
+    verifiedOwnerId = null;
     state.user = sanitizeUser(u);
     saveNow();
   }
@@ -380,6 +386,7 @@
   function logout() {
     if (state.user) log('auth', 'logout', state.user.email);
     state.user = null;
+    verifiedOwnerId = null;
     setAuthSession(null);
     saveNow();
   }
@@ -414,10 +421,7 @@
     if (!u) return { ok: false, message: 'Akun tidak ditemukan.' };
 
     if (lic.membership === 'OWNER') {
-      u.role = 'owner';
-      u.membership = 'VIP';
-      u.deep = true;
-      u.expiredAt = null;
+      return { ok: false, message: 'Aktivasi OWNER hanya dapat dilakukan melalui Worker dengan akun BSD-SYBER terverifikasi.' };
     } else if (lic.membership === 'DEEP-AI') {
       u.deep = true;
       u.deepExpiredAt = new Date(Date.now() + 30 * 864e5).toISOString();
@@ -534,6 +538,23 @@
   A.store = {
     state: state,
     save: save,
+    /* Fingerprint browser per lapisan kuota: disimpan di localStorage, jadi
+       mode incognito/profil baru dapat identitas kuota tersendiri. */
+    fingerprint: function () {
+      let fp = null;
+      try { fp = localStorage.getItem('asyaai.fp.v1'); } catch (e) { /* private mode */ }
+      if (!fp) {
+        const raw = [
+          navigator.userAgent, navigator.language,
+          (screen.width || 0) + 'x' + (screen.height || 0) + 'x' + (screen.colorDepth || 0),
+          new Date().getTimezoneOffset(),
+          String(Date.now()) + String(Math.random())
+        ].join('|');
+        fp = hashPass(raw).slice(0, 32);
+        try { localStorage.setItem('asyaai.fp.v1', fp); } catch (e) { /* private mode */ }
+      }
+      return fp;
+    },
     saveNow: saveNow,
     seed: seed,
     resetAll: resetAll,

@@ -54,6 +54,4 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   console.log('\n  ASYAAI dev server');
   console.log('  → http://localhost:' + PORT + '\n');
-  console.log('  Akun demo owner : owner@bsd-syber.dev / bsd-syber');
-  console.log('  License demo    : ASYAAI-PRO-2026 | ASYAAI-VIP-2026 | ASYAAI-DEEP-2026\n');
 });

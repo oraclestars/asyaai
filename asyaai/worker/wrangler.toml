@@ -6,24 +6,89 @@ workers_dev = true
 # ---------------------------------------------------------------------------
 # Variabel publik (aman dilihat). API key JANGAN di sini — pakai secrets.
 #   npx wrangler secret put DEEPSEEK_API_KEY
+#   npx wrangler secret put AI21_API_KEY
+#   npx wrangler secret put COHERE_API_KEY
+#   npx wrangler secret put GROQ_API_KEY
+#   npx wrangler secret put CEREBRAS_API_KEY
+#   npx wrangler secret put OPENROUTER_API_KEY
+#   npx wrangler secret put OPENAI_API_KEY
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put MISTRAL_API_KEY
+#   npx wrangler secret put XAI_API_KEY
+#   npx wrangler secret put TOGETHER_API_KEY
+#   npx wrangler secret put FIREWORKS_API_KEY
+#   npx wrangler secret put FRIENDLI_API_KEY
+#   npx wrangler secret put DEEPINFRA_API_KEY
+#   npx wrangler secret put SAMBANOVA_API_KEY
+#   npx wrangler secret put NVIDIA_API_KEY
+#   npx wrangler secret put SILICONFLOW_API_KEY
+#   npx wrangler secret put NEBIUS_API_KEY
+#   npx wrangler secret put PERPLEXITY_API_KEY
+#   npx wrangler secret put NOVITA_API_KEY
+#   npx wrangler secret put HUGGINGFACE_API_KEY
+#   npx wrangler secret put HYPERBOLIC_API_KEY
+#   npx wrangler secret put FEATHERLESS_API_KEY
+#   npx wrangler secret put MOONSHOT_API_KEY
+#   npx wrangler secret put ZAI_API_KEY
+#   npx wrangler secret put DASHSCOPE_API_KEY
+#   npx wrangler secret put MINIMAX_API_KEY
+#   npx wrangler secret put VERCEL_AI_GATEWAY_API_KEY
+#   npx wrangler secret put TENCENT_HUNYUAN_API_KEY
+#   npx wrangler secret put SARVAM_API_KEY
+#   npx wrangler secret put UPSTAGE_API_KEY
+#   npx wrangler secret put AZURE_OPENAI_API_KEY
+#   npx wrangler secret put CUSTOM_OPENAI_API_KEY
+#   npx wrangler secret put CUSTOM_ANTHROPIC_API_KEY
+#   npx wrangler secret put CLOUDFLARE_API_TOKEN
 #   npx wrangler secret put IMAGE_API_KEY
+#   npx wrangler secret put FAL_API_KEY
 #   npx wrangler secret put SUPABASE_SERVICE_KEY
 #   npx wrangler secret put SUPABASE_ANON_KEY
 #   npx wrangler secret put OWNER_TOKEN
+#   npx wrangler secret put USAGE_HASH_SECRET
 # ---------------------------------------------------------------------------
+# Deprecated: BYOK_ENCRYPTION_KEY is no longer read. Since migration 005 the
+# browser seals the key with PBKDF2 + AES-GCM, so no server-side key exists
+# that could open a stored BYOK envelope.
 [vars]
-DEEPSEEK_BASE = "https://api.deepseek.com"
-MODEL_FREE = "deepseek-chat"
-MODEL_PRO = "deepseek-chat"
-MODEL_VIP = "deepseek-reasoner"
-MODEL_DEEP = "deepseek-reasoner"
+FREE_MODELS_ONLY = "false"
+MODEL_FREE = "openrouter/free"
+MODEL_PRO = "openrouter/free"
+MODEL_VIP = "openrouter/free"
+MODEL_DEEP = "openrouter/free"
 MAX_OUTPUT = "4096"
-ALLOWED_ORIGINS = "*"
-# SUPABASE_URL = "https://xxxx.supabase.co"
-# IMAGE_ENDPOINT = "https://api.example.com/v1/images/generations"
-# IMAGE_MODEL = "flux-schnell"
+GATEWAY_TIMEOUT_MS = "60000"
+GATEWAY_IP_RPM = "120"
+GATEWAY_IP_RPD = "5000"
+# Public app + the owner host, comma separated. The owner host must be listed
+# or the browser blocks its calls to this Worker.
+ALLOWED_ORIGINS = "https://asyaai.pages.dev,https://asyaai-owner.pages.dev"
+# Enabled so the panel works on the owner host. The public bundle never shows
+# the nav entry, so there is no route to it from asyaai.pages.dev.
+OWNER_PANEL_ENABLED = "true"
+# Public project URL (safe to commit; the service key stays a secret).
+SUPABASE_URL = "https://bogoynivuoyxsjchmgtn.supabase.co"
+# Optional route overrides must use model IDs in provider-config.json's free-tier allowlists.
+# LLM_ROUTES_MAIN = '[{"provider":"openrouter","model":"openrouter/free"},{"provider":"cloudflare_workers_ai","model":"@cf/meta/llama-3.1-8b-instruct-fp8"}]'
+# LLM_ROUTES_CODE = '[{"provider":"cloudflare_workers_ai","model":"@cf/qwen/qwen2.5-coder-32b-instruct"}]'
+# LLM_ROUTES_DEEP = '[{"provider":"openrouter","model":"openrouter/free"},{"provider":"cloudflare_workers_ai","model":"@cf/deepseek-ai/deepseek-r1-distill-qwen-32b"}]'
+# Workers AI: account id is public, the API token stays a secret.
+CLOUDFLARE_ACCOUNT_ID = "bc9a0b33f041dbc7882058d0e305e4e4"
+IMAGE_PROVIDER = "cloudflare_workers_ai"
+# AZURE_OPENAI_ENDPOINT = "https://<resource-name>.openai.azure.com"
+# AZURE_OPENAI_API_VERSION = "2024-10-21"
+# CUSTOM_OPENAI_BASE_URL = "https://<your-provider>/v1"
+# CUSTOM_ANTHROPIC_BASE_URL = "https://<your-provider>"
+# CLOUDFLARE_ACCOUNT_ID = "<32-character-account-id>"
+# CLOUDFLARE_AI_GATEWAY_ID = "<gateway-id>"
+# Set these under [vars] when using those providers; API keys remain Worker secrets.
+# SUPABASE_URL = "https://bogoynivuoyxsjchmgtn.supabase.co"
+# IMAGE_PROVIDER = "cloudflare_workers_ai"
+# Set CLOUDFLARE_ACCOUNT_ID to the 32-character account ID; keep CLOUDFLARE_API_TOKEN as a Worker secret.
 # SYSTEM_PROMPT_MAIN = "Kamu adalah ASYAAI..."
 # SYSTEM_PROMPT_DEEP = "Kamu adalah ASYAAI DEEP-AI..."
+# CUSTOM_OPENAI_BASE_URL = "https://rquytvb.abc-tunnel.us/v1"
 
 [observability]
 enabled = true

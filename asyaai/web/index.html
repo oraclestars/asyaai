@@ -6,8 +6,66 @@
 <meta name="description" content="ASYAAI — AI Assistant buatan BSD-SYBER. Chat, coding, STEAM, image generation, 25 tools. Web • Desktop • Tablet • Ponsel." />
 <meta name="theme-color" content="#4d6bfe" />
 <title>ASYAAI — AI Assistant by BSD-SYBER</title>
+
+<!-- ================= SEO / SEARCH ENGINE (all browsers) ================= -->
+<meta name="author" content="BSD-SYBER" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="googlebot" content="index, follow" />
+<meta name="bingbot" content="index, follow" />
+<meta name="keywords" content="ASYAAI, AI assistant, AI Indonesia, BSD-SYBER, chat AI, AI coding, image generation, Deep AI, LLM gateway, BYOK, smart AI" />
+<link rel="canonical" href="https://asyaai.pages.dev/" />
+<meta name="application-name" content="ASYAAI" />
+<!-- Verifikasi Search Console/Bing/Yandex: isi kode milikmu di bawah ini
+<meta name="google-site-verification" content="KODE_GOOGLE" />
+<meta name="msvalidate.01" content="KODE_BING" />
+<meta name="y_key" content="KODE_YAHOO" />
+<meta name="yandex-verification" content="KODE_YANDEX" />
+-->
+<!-- Open Graph (Facebook, Edge/Bing preview, WhatsApp, dst.) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ASYAAI by BSD-SYBER" />
+<meta property="og:title" content="ASYAAI — AI Assistant by BSD-SYBER" />
+<meta property="og:description" content="Chat, coding, riset STEAM, image generation & 25 tools. Gratis mulai, tanpa kartu kredit." />
+<meta property="og:url" content="https://asyaai.pages.dev/" />
+<meta property="og:image" content="https://asyaai.pages.dev/icons/icon-512.png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ASYAAI — AI Assistant by BSD-SYBER" />
+<meta name="twitter:description" content="Chat, coding, riset STEAM, image generation & 25 tools. Gratis mulai, tanpa kartu kredit." />
+<meta name="twitter:image" content="https://asyaai.pages.dev/icons/icon-512.png" />
+<!-- Edge / Windows tile -->
+<meta name="msapplication-TileColor" content="#4d6bfe" />
+<meta name="msapplication-TileImage" content="icons/icon-192.png" />
+<!-- Structured data untuk rich result di Google/Bing/Yahoo/DuckDuckGo/Brave -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ASYAAI",
+  "alternateName": "ASYAAI by BSD-SYBER",
+  "url": "https://asyaai.pages.dev/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+  "browserRequirements": "Requires JavaScript",
+  "description": "AI Assistant multimodal: chat, coding, riset STEAM, image generation, dan 25 tools. Dengan auto-route 200+ model dan opsi BYOK.",
+  "inLanguage": ["id", "en"],
+  "author": { "@type": "Organization", "name": "BSD-SYBER", "url": "https://asyaai.pages.dev/" },
+  "offers": [
+    { "@type": "Offer", "name": "FREE", "price": "0", "priceCurrency": "IDR" },
+    { "@type": "Offer", "name": "PRO", "price": "145000", "priceCurrency": "IDR" },
+    { "@type": "Offer", "name": "VIP", "price": "245000", "priceCurrency": "IDR" },
+    { "@type": "Offer", "name": "DEEP-AI", "price": "222000", "priceCurrency": "IDR" }
+  ]
+}
+</script>
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234d6bfe'/%3E%3Cpath d='M14 46 32 14l18 32H42l-3-6H25l-3 6z' fill='%23fff'/%3C/svg%3E" />
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml" />
+<link rel="alternate icon" href="icons/icon-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body>
@@ -34,15 +92,17 @@
     </button>
 
     <nav class="nav" aria-label="Menu">
-      <a href="#chat" class="nav-item" data-view="chat" data-icon="chat">Chat</a>
-      <a href="#deep" class="nav-item nav-deep" data-view="deep" data-icon="terminal">DEEP-AI <span class="pill iso">ISOLATED</span></a>
-      <a href="#image" class="nav-item" data-view="image" data-icon="image">Image Studio</a>
-      <a href="#tools" class="nav-item" data-view="tools" data-icon="grid">25 Tools</a>
-      <a href="#plugins" class="nav-item" data-view="plugins" data-icon="plug">Plugins</a>
-      <a href="#pricing" class="nav-item" data-view="pricing" data-icon="crown">Membership</a>
-      <a href="#account" class="nav-item" data-view="account" data-icon="user">Akun</a>
-      <a href="#owner" class="nav-item nav-owner" data-view="owner" data-icon="shield" hidden>Owner Panel</a>
-      <a href="#about" class="nav-item" data-view="about" data-icon="info">Tentang</a>
+      <a href="chat" class="nav-item" data-view="chat" data-icon="chat">Chat</a>
+      <a href="deep" class="nav-item nav-deep" data-view="deep" data-icon="terminal">DEEP-AI <span class="pill iso">ISOLATED</span></a>
+      <a href="image" class="nav-item" data-view="image" data-icon="image">Image Studio</a>
+      <a href="tools" class="nav-item" data-view="tools" data-icon="grid">25 Tools</a>
+      <a href="plugins" class="nav-item" data-view="plugins" data-icon="plug">Plugins</a>
+      <a href="pricing" class="nav-item" data-view="pricing" data-icon="crown">Membership</a>
+      <a href="deploy" class="nav-item nav-deploy" data-view="deploy" data-icon="cloud" hidden>Deployment</a>
+      <a href="gateway" class="nav-item" data-view="gateway" data-icon="plug">LLM Gateway / BYOK</a>
+      <a href="account" class="nav-item" data-view="account" data-icon="user">Akun</a>
+      <a href="owner" class="nav-item nav-owner" data-view="owner" data-icon="shield" hidden>Owner Panel</a>
+      <a href="about" class="nav-item" data-view="about" data-icon="info">Tentang</a>
     </nav>
 
     <div class="sidebar-section">
@@ -150,9 +210,9 @@
                 <span class="q-ico" data-icon="bug"></span>
                 <b>Bug Hunter</b><small>Debug error React 'undefined.map'</small>
               </button>
-              <button class="quick" data-prompt="/tutorial setup Cloudflare Worker + Supabase dari nol">
+              <button class="quick" data-prompt="/tutorial setup Cloudflare Worker + database ASYAAI dari nol">
                 <span class="q-ico" data-icon="book"></span>
-                <b>Tutorial</b><small>Worker + Supabase dari nol</small>
+                <b>Tutorial</b><small>Worker + database ASYAAI dari nol</small>
               </button>
             </div>
           </div>
@@ -164,9 +224,8 @@
         <div class="composer-dock">
           <div class="slash-palette" id="slashPalette" hidden></div>
           <div class="attach-row" id="attachRow" hidden></div>
-          <div class="agent-bar" aria-label="Pilih agent">
-            <span class="agent-label">Agent</span>
-            <div class="agent-list" id="agentList" role="group" aria-label="Daftar agent"></div>
+          <div class="model-bar" aria-label="Pilih model LLM">
+            <span class="model-label brand-label" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 50 32 10l22 40H44l-4-8H24l-4 8z" fill="currentColor"/><circle cx="32" cy="46" r="3" fill="currentColor"/></svg></span>
             <label class="model-select-wrap"><span class="sr-only">Model aktif</span><select id="modelSelect" aria-label="Model AI"></select></label>
           </div>
           <form class="composer" id="composer" autocomplete="off">
@@ -192,8 +251,8 @@
         <div class="page-head">
           <div>
             <span class="eyebrow">IMAGE STUDIO</span>
-            <h2>Generate & Draw</h2>
-            <p>Text-to-image, 2D rendering, poster, dan concept art.</p>
+            <h2>AI Image Studio</h2>
+            <p>Pilih model gambar Worker, render preview lokal gratis, lalu preview fullscreen atau unduh hasilnya.</p>
           </div>
           <span class="badge" id="imageQuotaBadge">Kuota tersedia</span>
         </div>
@@ -206,12 +265,16 @@
             </label>
             <div class="grid-2">
               <label class="field">
+                <span>Model gambar</span>
+                <select id="imageModel"></select>
+              </label>
+              <label class="field">
                 <span>Style</span>
                 <select id="imageStyle">
                   <option value="neobrutalism poster">Neobrutalism</option>
                   <option value="cinematic photo">Cinematic</option>
                   <option value="anime illustration">Anime</option>
-                  <option value="3d render, octane">3D Render</option>
+                  <option value="3d render, octane" data-tier="VIP">3D Render (VIP)</option>
                   <option value="flat vector illustration">Flat Vector</option>
                   <option value="cyberpunk neon">Cyberpunk Neon</option>
                 </select>
@@ -229,11 +292,11 @@
             <button class="btn primary block" type="submit" id="generateBtn">
               <span data-icon="sparkle"></span> Generate
             </button>
-            <p class="fine" id="imageNote">Render lokal (demo) aktif. Hubungkan endpoint image di Owner Panel untuk model produksi.</p>
+            <p class="fine" id="imageNote">Preview lokal gratis tersedia. AI image generation memerlukan model gambar yang dikonfigurasi di Worker.</p>
           </form>
 
           <div class="studio-gallery card">
-            <div class="section-head"><span>Galeri</span><button class="mini-btn" data-act="clear-gallery">Hapus semua</button></div>
+            <div class="section-head"><span>Galeri</span><button class="mini-btn" data-act="clear-gallery" data-icon="trash" aria-label="Hapus semua gambar" title="Hapus semua gambar"></button></div>
             <div class="gallery" id="gallery">
               <div class="gallery-empty" id="galleryEmpty">
                 <span data-icon="image"></span>
@@ -249,9 +312,12 @@
         <div class="page-head">
           <div>
             <span class="eyebrow">KAPABILITAS</span>
-            <h2>25 Tools ASYAAI</h2>
+            <h2>Tools &amp; Skills ASYAAI</h2>
             <p>Klik tool untuk langsung memakai template prompt-nya.</p>
           </div>
+        </div>
+        <div class="tools-search">
+          <input type="search" id="toolSearch" placeholder="Cari skill… (mis. terminal, translator, developer)" aria-label="Cari skill" autocomplete="off" />
         </div>
         <div class="tool-grid" id="toolGrid"></div>
       </section>
@@ -282,7 +348,7 @@
           <div>
             <span class="eyebrow">MEMBERSHIP</span>
             <h2>Pilih Paket</h2>
-            <p>Harga & limit dibaca langsung dari database owner. Aktivasi instan via license key.</p>
+            <p>Pilih paket membership. Status layanan tersedia; aktivasi melalui Lynk.id atau license key.</p>
           </div>
         </div>
         <div class="price-grid" id="priceGrid"></div>
@@ -291,7 +357,7 @@
           <div class="card">
             <div class="section-head"><span>Aktivasi License Key</span><span class="badge">INSTAN</span></div>
             <form id="licenseForm" class="inline-form">
-              <input id="licenseInput" placeholder="ASYAAI-PRO-XXXX" autocomplete="off" />
+              <input id="licenseInput" placeholder="License key dari Owner" autocomplete="off" />
               <button class="btn primary" type="submit">Aktifkan</button>
             </form>
             <p class="fine">Key tersimpan di database owner. Satu key untuk satu akun.</p>
@@ -323,13 +389,38 @@
         <div id="accountBody"></div>
       </section>
 
+      <!-- ================= DEPLOYMENT ================= -->
+      <section class="view" data-view="deploy" id="view-deploy">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">DEPLOYMENT</span>
+            <h2>Worker &amp; Gateway Connection</h2>
+            <p>Pengaturan deployment terpisah dari BYOK dan Owner Panel. API keys hanya berada di backend.</p>
+          </div>
+        </div>
+        <div id="deploymentBody"></div>
+      </section>
+
+      <!-- ================= LLM GATEWAY / BYOK ================= -->
+      <section class="view" data-view="gateway" id="view-gateway">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">LLM GATEWAY</span>
+            <h2>Model & BYOK</h2>
+            <p>Pilih auto-route/model manual; BYOK dikelola aman oleh Worker.</p>
+          </div>
+          <span class="badge" id="gatewayModeBadge">ASYAAI • UTAMA</span>
+        </div>
+        <div id="gatewayBody"></div>
+      </section>
+
       <!-- ================= OWNER ================= -->
       <section class="view" data-view="owner" id="view-owner">
         <div class="page-head">
           <div>
             <span class="eyebrow">BSD-SYBER</span>
             <h2>Owner Panel</h2>
-            <p>Semua perubahan langsung berlaku ke frontend tanpa deploy ulang.</p>
+            <p>Pengaturan Owner bersifat privat; deployment Worker dikelola di halaman terpisah.</p>
           </div>
           <span class="badge danger" id="ownerBadge">PRIVATE</span>
         </div>
@@ -356,29 +447,24 @@
             </ul>
           </div>
           <div class="card">
-            <h3>Build & Deploy</h3>
-            <p>Web app statis (tanpa build step) → bisa dibungkus jadi APK lewat Capacitor dan EXE lewat Electron. Konfigurasi ada di folder project.</p>
-            <pre class="mini-code">web/        frontend (PWA)
-worker/     Cloudflare Worker + Supabase schema
-desktop/    Electron main process
-capacitor   android / ios shell</pre>
-          </div>
-          <div class="card">
             <h3>Keamanan</h3>
             <ul class="clean">
               <li>API key LLM hanya di Worker / Edge Function.</li>
-              <li>RLS Supabase aktif — user hanya lihat datanya sendiri.</li>
-              <li>Video diblokir untuk non-Owner, file maks 45MB.</li>
+              <li>RLS database aktif — user hanya lihat datanya sendiri.</li>
+              <li>File teks/source: FREE maks 5MB, paket berbayar maks 45MB. PDF/gambar belum diekstrak.</li>
               <li>Token & usage hanya tampil di Pengaturan Akun.</li>
             </ul>
           </div>
           <div class="card">
-            <h3>Referensi</h3>
+            <h3>Credit Sources</h3>
             <ul class="clean">
-              <li><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Cloudflare Workers Docs</a></li>
-              <li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener">Supabase RLS</a></li>
-              <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events" target="_blank" rel="noopener">MDN — Server-sent events</a></li>
-              <li><a href="https://capacitorjs.com/docs" target="_blank" rel="noopener">Capacitor Docs</a></li>
+              <li><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT (OpenAI)</a> — referensi jawaban &amp; arsitektur</li>
+              <li><a href="https://www.deepseek.com" target="_blank" rel="noopener">DeepSeek</a> — model riset &amp; reasoning</li>
+              <li><a href="https://dev.to" target="_blank" rel="noopener">Dev.to</a> — artikel &amp; tutorial komunitas</li>
+              <li><a href="https://www.google.com" target="_blank" rel="noopener">Google Search</a> — pencarian web</li>
+              <li><a href="https://www.wikipedia.org" target="_blank" rel="noopener">Web Browser Wikipedia</a> — ensiklopedia</li>
+              <li><a href="https://github.com" target="_blank" rel="noopener">GitHub Repo</a> — source code &amp; dokumentasi</li>
+              <li>All data research internet — sumber pendukung riset ASYAAI</li>
             </ul>
           </div>
         </div>

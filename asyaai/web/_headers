@@ -1,0 +1,28 @@
+# ASYAAI — Cloudflare Pages headers
+# Applied by Pages at the edge. Keep the API origin reachable: the browser
+# talks to the Worker directly, so connect-src must allow https.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: microphone=(self), geolocation=(self), camera=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+# The app shell must revalidate so a new deploy is picked up immediately.
+/index.html
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Cache-Control: no-cache
+
+# The service worker controls cache invalidation; never cache it long.
+/sw.js
+  Cache-Control: no-cache
+
+# Assets are unhashed, so they must revalidate rather than be immutable.
+/assets/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/icons/*
+  Cache-Control: public, max-age=86400

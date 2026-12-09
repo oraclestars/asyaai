@@ -1,403 +1,127 @@
-/* ASYAAI — API client (Worker) + local demo engine + image renderer */
+/* ASYAAI — API client (Worker). Semua mode chat & image lewat Worker, tanpa demo lokal. */
 (function () {
   const A = (window.A = window.A || {});
+  const byokByMode = { main: null, deep: null };
+  // Plaintext keys unlocked for this page session only. Never persisted.
+  const byokUnlocked = { main: null, deep: null };
+  let byokLoaded = false;
+  let byokLoading = null;
+  let byokGeneration = 0;
+  let byokLoadError = null;
+  let publicConfig = null;
+  let publicConfigAt = 0;
+  let publicConfigEndpoint = '';
+  let publicConfigGeneration = 0;
+  let publicConfigLoading = null;
+  let publicConfigLoadingEndpoint = '';
+  const BYOK_PROVIDERS = [
+    { id: 'openai', label: 'OpenAI', hint: 'gpt-4o-mini' },
+    { id: 'ai21', label: 'AI21 Labs', hint: 'jamba-large' },
+    { id: 'anthropic', label: 'Claude (Anthropic)', hint: 'claude-3-5-haiku-latest' },
+    { id: 'gemini', label: 'Gemini', hint: 'gemini-2.0-flash' },
+    { id: 'cohere', label: 'Cohere', hint: 'command-a-plus-05-2026' },
+    { id: 'deepseek', label: 'DeepSeek', hint: 'deepseek-chat' },
+    { id: 'groq', label: 'Groq', hint: 'llama-3.3-70b-versatile' },
+    { id: 'cerebras', label: 'Cerebras', hint: 'llama3.1-70b' },
+    { id: 'openrouter', label: 'OpenRouter', hint: 'openrouter/model-id' },
+    { id: 'mistral', label: 'Mistral', hint: 'mistral-small-latest' },
+    { id: 'xai', label: 'xAI', hint: 'grok-2-latest' },
+    { id: 'together', label: 'Together AI', hint: 'meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo' },
+    { id: 'fireworks', label: 'Fireworks AI', hint: 'accounts/fireworks/models/llama-v3p1-70b-instruct' },
+    { id: 'friendli', label: 'FriendliAI', hint: 'zai-org/GLM-5.4' },
+    { id: 'deepinfra', label: 'DeepInfra', hint: 'meta-llama/Meta-Llama-3.1-70B-Instruct' },
+    { id: 'sambanova', label: 'SambaNova', hint: 'Meta-Llama-3.1-70B-Instruct' },
+    { id: 'nvidia', label: 'NVIDIA NIM', hint: 'meta/llama-3.1-70b-instruct' },
+    { id: 'siliconflow', label: 'SiliconFlow', hint: 'Qwen/Qwen2.5-72B-Instruct' },
+    { id: 'nebius', label: 'Nebius', hint: 'meta-llama/Meta-Llama-3.1-70B-Instruct' },
+    { id: 'perplexity', label: 'Perplexity', hint: 'sonar' },
+    { id: 'novita', label: 'Novita', hint: 'meta-llama/llama-3.1-70b-instruct' },
+    { id: 'huggingface', label: 'Hugging Face', hint: 'deepseek-ai/DeepSeek-R1' },
+    { id: 'hyperbolic', label: 'Hyperbolic', hint: 'meta-llama/Meta-Llama-3.1-70B-Instruct' },
+    { id: 'featherless', label: 'Featherless AI', hint: 'meta-llama/Meta-Llama-3.1-70B-Instruct' },
+    { id: 'moonshot', label: 'Moonshot AI', hint: 'kimi-k2-0711-preview' },
+    { id: 'zai', label: 'Z.ai / GLM', hint: 'glm-4.5' },
+    { id: 'dashscope', label: 'Alibaba DashScope', hint: 'qwen-plus' },
+    { id: 'minimax', label: 'MiniMax', hint: 'MiniMax-M4' },
+    { id: 'vercel', label: 'Vercel AI Gateway', hint: 'anthropic/claude-opus-5' },
+    { id: 'tencent', label: 'Tencent Hunyuan', hint: 'hunyuan-turbos-latest' },
+    { id: 'sarvam', label: 'Sarvam AI', hint: 'sarvam-105b' },
+    { id: 'upstage', label: 'Upstage', hint: 'solar-pro-4' },
+    { id: 'azure_openai', label: 'Azure OpenAI', hint: 'deployment-name' },
+    { id: 'custom_openai', label: 'Custom OpenAI-compatible', hint: 'model-id' },
+    { id: 'cloudflare_gateway', label: 'Cloudflare AI Gateway', hint: '@cf/meta/llama-3.1-8b-instruct' },
+    { id: 'custom_anthropic', label: 'Custom Anthropic-compatible', hint: 'model-id' }
+  ];
 
-  const fence = function (lang, code) { return '```' + lang + '\n' + code + '\n```'; };
-  const refs = function (list) {
-    return '\n\n**Referensi**\n' + list.map(function (r) { return '- [' + r[0] + '](' + r[1] + ')'; }).join('\n');
-  };
-
-  /* =====================================================================
-     Local demo engine — selalu jalan tanpa API key, jawaban terstruktur.
-     ===================================================================== */
-  function demoGeneral(prompt, mode) {
-    const topic = prompt.replace(/^\/\w+\s*/, '').trim() || 'topik ini';
-    const deepNote = mode === 'deep'
-      ? '> Mode **DEEP-AI (isolated)** — konteks ini tidak masuk ke chat utama.\n\n'
-      : '';
-    return deepNote +
-      '### Jawaban\n' +
-      'Untuk **' + topic + '**, pendekatan paling aman adalah memecahnya jadi tiga lapis: tujuan yang terukur, batasan nyata (waktu, biaya, akses), lalu eksperimen kecil yang bisa dibuktikan hari ini.\n\n' +
-      '### Alasan\n' +
-      '- Tanpa tujuan terukur, hasil sulit dinilai dan mudah melebar.\n' +
-      '- Batasan yang ditulis di awal mencegah solusi "terlalu mahal" atau "terlalu ribet".\n' +
-      '- Eksperimen kecil memberi umpan balik cepat sebelum komitmen besar.\n\n' +
-      '### Langkah Berikutnya\n' +
-      '1. Tulis definisi selesai dalam 1 kalimat.\n' +
-      '2. Catat 3 batasan utama (waktu, biaya, tools).\n' +
-      '3. Jalankan versi paling kecil dalam 30–60 menit.\n' +
-      '4. Evaluasi hasil, lalu putuskan: lanjut, ubah, atau hentikan.\n\n' +
-      'Kalau kamu kirim detail konteksnya (target, platform, deadline), saya bisa susun rencana yang lebih spesifik.' +
-      refs(A.REFERENCES.generic);
-  }
-
-  function demoCode(prompt) {
-    const p = prompt.toLowerCase();
-    const isPy = /python|flask|django|fastapi/.test(p);
-    const isPhp = /php|laravel/.test(p);
-    const topic = prompt.replace(/^\/code\s*/, '').trim() || 'REST API sederhana';
-
-    if (isPy) {
-      return '### Struktur Project\n' +
-        '```text\napp/\n├─ main.py\n├─ models.py\n├─ requirements.txt\n└─ test_app.py\n```\n\n' +
-        '### Full Code — `main.py`\n' +
-        fence('python', [
-          'from flask import Flask, jsonify, request',
-          '',
-          'app = Flask(__name__)',
-          'DB = {}  # ganti dengan SQLite/Postgres di produksi',
-          '',
-          '@app.get("/health")',
-          'def health():',
-          '    return {"ok": True}',
-          '',
-          '@app.get("/items")',
-          'def list_items():',
-          '    return jsonify(list(DB.values()))',
-          '',
-          '@app.post("/items")',
-          'def create_item():',
-          '    data = request.get_json(silent=True) or {}',
-          '    name = (data.get("name") or "").strip()',
-          '    if not name:',
-          '        return {"error": "name wajib diisi"}, 400',
-          '    item = {"id": len(DB) + 1, "name": name}',
-          '    DB[item["id"]] = item',
-          '    return item, 201',
-          '',
-          'if __name__ == "__main__":',
-          '    app.run(port=8000, debug=True)'
-        ].join('\n')) + '\n\n' +
-        '### Tes — `test_app.py`\n' +
-        fence('python', [
-          'from main import app',
-          '',
-          'def test_health():',
-          '    c = app.test_client()',
-          '    assert c.get("/health").status_code == 200',
-          '',
-          'def test_create_item():',
-          '    c = app.test_client()',
-          '    r = c.post("/items", json={"name": "kopi"})',
-          '    assert r.status_code == 201',
-          '    assert r.get_json()["name"] == "kopi"'
-        ].join('\n')) + '\n\n' +
-        '### Cara Jalanin\n' +
-        '```bash\npython -m venv .venv && source .venv/bin/activate\npip install flask pytest\npython main.py\npytest -q\n```\n\n' +
-        '### Deploy\n' +
-        'Pakai **Railway/Fly.io/Render**: set start command `gunicorn main:app`, health check `/health`, lalu pasang environment `PORT`. Untuk serverless, bungkus handler dengan adapter WSGI.\n\n' +
-        '**Catatan**: `DB = {}` hanya untuk lab. Produksi wajib pakai database + validasi + rate limit.\n' +
-        refs(A.REFERENCES.coding);
-    }
-
-    if (isPhp) {
-      return '### Struktur Project\n```text\npublic/index.php\nsrc/ItemRepository.php\ntests/ItemTest.php\ncomposer.json\n```\n\n' +
-        '### Full Code — `public/index.php`\n' +
-        fence('php', [
-          '<?php',
-          'declare(strict_types=1);',
-          'header("Content-Type: application/json");',
-          '',
-          '$path = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);',
-          '$method = $_SERVER["REQUEST_METHOD"];',
-          '$file = __DIR__ . "/../data.json";',
-          '$items = file_exists($file) ? json_decode(file_get_contents($file), true) : [];',
-          '',
-          'if ($path === "/health") { echo json_encode(["ok" => true]); exit; }',
-          '',
-          'if ($path === "/items" && $method === "GET") {',
-          '    echo json_encode(array_values($items)); exit;',
-          '}',
-          '',
-          'if ($path === "/items" && $method === "POST") {',
-          '    $body = json_decode(file_get_contents("php://input"), true) ?? [];',
-          '    $name = trim($body["name"] ?? "");',
-          '    if ($name === "") { http_response_code(400); echo json_encode(["error" => "name wajib"]); exit; }',
-          '    $item = ["id" => count($items) + 1, "name" => $name];',
-          '    $items[] = $item;',
-          '    file_put_contents($file, json_encode($items));',
-          '    http_response_code(201); echo json_encode($item); exit;',
-          '}',
-          '',
-          'http_response_code(404);',
-          'echo json_encode(["error" => "not found"]);'
-        ].join('\n')) + '\n\n' +
-        '### Tes cepat\n```bash\nphp -S localhost:8000 -t public\ncurl -X POST localhost:8000/items -H "Content-Type: application/json" -d \'{"name":"kopi"}\'\n```\n\n' +
-        '### Deploy\nShared hosting cukup upload folder; untuk VPS pakai Nginx + PHP-FPM. Jangan taruh `data.json` di dalam `public/`.\n' +
-        refs(A.REFERENCES.coding);
-    }
-
-    return '### Struktur Project\n' +
-      '```text\nasyaai-api/\n├─ src/server.js        # HTTP server + routing\n├─ src/store.js         # data layer (in-memory → SQLite)\n├─ test/server.test.js  # tes otomatis\n├─ package.json\n└─ wrangler.toml        # deploy edge (opsional)\n```\n\n' +
-      '### Full Code — `src/server.js`\n' +
-      fence('js', [
-        "import http from 'node:http';",
-        "import { listItems, createItem } from './store.js';",
-        '',
-        'const json = (res, code, data) => {',
-        '  res.writeHead(code, { "content-type": "application/json", "access-control-allow-origin": "*" });',
-        '  res.end(JSON.stringify(data));',
-        '};',
-        '',
-        'export function handler(req, res) {',
-        '  const url = new URL(req.url, "http://localhost");',
-        '',
-        '  if (url.pathname === "/health") return json(res, 200, { ok: true });',
-        '  if (url.pathname === "/items" && req.method === "GET") return json(res, 200, listItems());',
-        '',
-        '  if (url.pathname === "/items" && req.method === "POST") {',
-        '    let body = "";',
-        '    req.on("data", c => { body += c; if (body.length > 1e6) req.destroy(); });',
-        '    req.on("end", () => {',
-        '      try {',
-        '        const data = JSON.parse(body || "{}");',
-        '        if (!data.name || typeof data.name !== "string") return json(res, 400, { error: "name wajib" });',
-        '        return json(res, 201, createItem(data.name.trim()));',
-        '      } catch { return json(res, 400, { error: "JSON tidak valid" }); }',
-        '    });',
-        '    return;',
-        '  }',
-        '  return json(res, 404, { error: "not found" });',
-        '}',
-        '',
-        'if (import.meta.url === `file://${process.argv[1].replace(/\\\\/g, "/")}`) {',
-        '  http.createServer(handler).listen(process.env.PORT || 3000, () =>',
-        '    console.log("ASYAAI API on :" + (process.env.PORT || 3000)));',
-        '}'
-      ].join('\n')) + '\n\n' +
-      '### Full Code — `src/store.js`\n' +
-      fence('js', [
-        'let seq = 0;',
-        'const items = [];',
-        'export const listItems = () => [...items];',
-        'export const createItem = (name) => {',
-        '  const item = { id: ++seq, name, createdAt: new Date().toISOString() };',
-        '  items.push(item);',
-        '  return item;',
-        '};'
-      ].join('\n')) + '\n\n' +
-      '### Tes — `test/server.test.js`\n' +
-      fence('js', [
-        "import test from 'node:test';",
-        "import assert from 'node:assert/strict';",
-        "import { listItems, createItem } from '../src/store.js';",
-        '',
-        "test('create + list item', () => {",
-        "  const before = listItems().length;",
-        "  const item = createItem('kopi');",
-        "  assert.equal(item.name, 'kopi');",
-        "  assert.equal(listItems().length, before + 1);",
-        '});'
-      ].join('\n')) + '\n\n' +
-      '### Cara Jalanin\n' +
-      '```bash\nnpm init -y && npm pkg set type=module\nnode src/server.js\nnode --test\n```\n\n' +
-      '### Deploy\n' +
-      '- **Node VPS/Render**: start command `node src/server.js`, health check `/health`.\n' +
-      '- **Cloudflare Workers**: pindahkan routing ke `export default { fetch }`, ganti `node:http` dengan Web API, lalu `npx wrangler deploy`.\n' +
-      '- Tambahkan rate limit + validasi + database sebelum publik.\n\n' +
-      '**Request:** ' + topic + '\n' +
-      refs(A.REFERENCES.coding);
-  }
-
-  function demoSteam(prompt) {
-    const p = prompt.toLowerCase();
-    if (/panel surya|solar|efisiensi/.test(p)) {
-      return '### Masalah\n' +
-        'Berapa efisiensi panel surya jika luas 2 m², iradiasi 1000 W/m², dan output terukur 400 W?\n\n' +
-        '### Reason / Logika\n' +
-        'Efisiensi = energi listrik keluar ÷ energi matahari masuk. Daya matahari masuk = iradiasi × luas panel.\n\n' +
-        '### Perhitungan\n' +
-        '```text\nP_in  = 1000 W/m² × 2 m² = 2000 W\nη     = P_out / P_in = 400 / 2000 = 0,20\nη     = 20%\n```\n\n' +
-        '### Result\n' +
-        'Efisiensi panel = **20%**. Artinya 80% energi matahari hilang sebagai panas/refleksi.\n\n' +
-        '### Kesimpulan\n' +
-        '20% masih wajar untuk panel silikon komersial (15–22%). Naikkan output dengan orientasi, kemiringan, MPPT, dan pendinginan — bukan hanya menambah luas.\n\n' +
-        '**Referensi**\n- [NREL — Solar Cell Efficiency](https://www.nrel.gov/pv/cell-efficiency.html)\n- [NIST Engineering Statistics](https://www.itl.nist.gov/div898/handbook/)';
-    }
-    return '### Masalah\n' + prompt.replace(/^\/steam\s*/, '') + '\n\n' +
-      '### Reason / Logika\n' +
-      'Pecah soal menjadi besaran yang diketahui, besaran yang dicari, dan hukum/rumus yang menghubungkan keduanya. Tulis asumsi eksplisit supaya hasil bisa diverifikasi.\n\n' +
-      '### Perhitungan\n' +
-      '```text\nDiketahui : ...\nRumus     : ...\nSubstitusi: ...\nHasil     : ...\n```\n\n' +
-      '### Result\n' +
-      'Hasil numerik + satuan + rentang ketidakpastian.\n\n' +
-      '### Kesimpulan\n' +
-      'Interpretasi hasil dalam konteks soal, plus faktor yang paling mempengaruhi sensitivitas.\n\n' +
-      'Kirim angka-angkanya, saya isi perhitungan lengkapnya.' +
-      refs(A.REFERENCES.steam);
-  }
-
-  function demoPlan(prompt) {
-    return '### Ringkasan\nRencana eksekusi untuk **' + prompt.replace(/^\/plan\s*/, '') + '**.\n\n' +
-      '### Fase & Milestone\n' +
-      '| Fase | Durasi | Output | Gate |\n|---|---|---|---|\n' +
-      '| Discovery | 3 hari | Problem statement, user, batasan | Disetujui owner |\n' +
-      '| Arsitektur | 2 hari | Diagram, stack, risiko | Review teknis |\n' +
-      '| Build MVP | 10 hari | Fitur inti jalan | Demo internal |\n' +
-      '| Test & Hardening | 4 hari | Test suite, load test | Bug kritikal = 0 |\n' +
-      '| Launch | 2 hari | Deploy, monitoring, rollback | Runbook siap |\n\n' +
-      '### Kebutuhan Teknis\n' +
-      '- Repo + CI (lint, test, build).\n' +
-      '- Environment terpisah: dev / staging / prod.\n' +
-      '- Monitoring: error tracking + uptime + log terpusat.\n' +
-      '- Backup harian + prosedur restore yang sudah dites.\n\n' +
-      '### Risiko Utama\n' +
-      '1. Scope creep → kunci daftar fitur MVP.\n' +
-      '2. Ketergantungan vendor → siapkan fallback.\n' +
-      '3. Data loss → backup + restore drill.\n\n' +
-      '### Langkah Berikutnya\n' +
-      '1. Setujui definisi MVP (1 halaman).\n' +
-      '2. Buat backlog + estimasi kasar.\n' +
-      '3. Mulai fase discovery besok.' +
-      refs(A.REFERENCES.cloud);
-  }
-
-  function demoTutorial(prompt) {
-    const topic = prompt.replace(/^\/tutorial\s*/, '') || 'topik ini';
-    return '### Tujuan\nBisa menyelesaikan **' + topic + '** dari nol, dengan hasil yang bisa dicek.\n\n' +
-      '### Prasyarat\n- Komputer dengan Node.js 20+ atau Python 3.11+.\n- Akun Git + editor (VS Code).\n- Koneksi internet stabil.\n\n' +
-      '### Langkah 1 — Siapkan workspace\n```bash\nmkdir latihan && cd latihan\ngit init\nnpm init -y\n```\nPastikan `node -v` menampilkan versi 20+.\n\n' +
-      '### Langkah 2 — Buat file pertama\n```js\n// index.js\nconsole.log("ASYAAI siap");\n```\nJalankan `node index.js`. Kalau muncul teksnya, environment beres.\n\n' +
-      '### Langkah 3 — Tambah fitur kecil\nBuat satu fungsi, satu input, satu output. Jangan lebih.\n\n' +
-      '### Langkah 4 — Tes\n```bash\nnode --test\n```\nTulis minimal 1 tes untuk perilaku utama.\n\n' +
-      '### Langkah 5 — Simpan & publikasikan\n```bash\ngit add . && git commit -m "feat: init"\ngit push\n```\n\n' +
-      '### Cek Keberhasilan\n- [ ] Perintah jalan tanpa error.\n- [ ] Tes lulus.\n- [ ] Bisa diulang dari awal oleh orang lain.\n\n' +
-      'Mau saya lanjutkan ke versi produksi (deploy + monitoring)?' +
-      refs(A.REFERENCES.cloud);
-  }
-
-  function demoBug(prompt) {
-    const err = prompt.replace(/^\/bug\s*/, '').trim();
-    const isMap = /\.map|undefined/.test(err);
-    return '### Diagnosis\nError: `' + (err || 'tidak disebutkan') + '`\n\n' +
-      'Penyebab paling umum: nilai yang diakses masih `undefined` saat render pertama, biasanya karena data async belum selesai atau nama field salah.\n\n' +
-      '### Reproduksi Cepat\n' +
-      fence('js', [
-        'const data = undefined;',
-        '// ini yang bikin crash:',
-        'data.map(x => x.id);'
-      ].join('\n')) + '\n\n' +
-      '### Patch\n' +
-      fence('js', [
-        '// 1) guard default value',
-        'const list = Array.isArray(data) ? data : [];',
-        'return list.map(item => <Row key={item.id} item={item} />);',
-        '',
-        '// 2) optional chaining + fallback UI',
-        'if (!data?.length) return <EmptyState />;'
-      ].join('\n')) + '\n\n' +
-      (isMap ? 'Karena error menyebut `.map`, fokus pada tiga hal: tipe data (array?), waktu (data belum datang?), dan nama field (typo?).\n\n' : '') +
-      '### Langkah Berikutnya\n' +
-      '1. `console.log(typeof data, data)` tepat sebelum `.map`.\n' +
-      '2. Pastikan fetch punya `await` dan state di-set array.\n' +
-      '3. Tambahkan error boundary + loading state.\n' +
-      '4. Tulis tes untuk kasus data kosong.\n\n' +
-      'Tempel stack trace lengkap kalau mau saya lacak sampai baris spesifik.' +
-      refs(A.REFERENCES.coding);
-  }
-
-  function demoOsint(prompt) {
-    return '### Batas Etis\nOSINT hanya untuk **data publik** dan tujuan legal (due diligence, verifikasi, riset). Tanpa doxing, tanpa akses paksa, tanpa data pribadi sensitif.\n\n' +
-      '### Target\n' + prompt.replace(/^\/osint\s*/, '') + '\n\n' +
-      '### Sumber Publik yang Sah\n' +
-      '1. Website resmi + halaman "about" + sitemap.\n' +
-      '2. Registry domain (WHOIS) dan sertifikat TLS (crt.sh).\n' +
-      '3. Profil organisasi di media sosial resmi.\n' +
-      '4. Arsip publik (Wayback Machine).\n' +
-      '5. Dokumen terbuka: laporan tahunan, press release, job posting.\n\n' +
-      '### Matriks Verifikasi\n' +
-      '| Temuan | Sumber A | Sumber B | Status |\n|---|---|---|---|\n' +
-      '| Nama organisasi | Website | Registry | ... |\n' +
-      '| Kontak resmi | Website | Dokumen publik | ... |\n\n' +
-      '### Pelaporan\n' +
-      'Tulis temuan + URL sumber + waktu akses + tingkat keyakinan. Jangan simpan data pribadi yang tidak relevan.\n\n' +
-      'Sebutkan target publiknya (domain/organisasi), saya susun checklist yang lebih spesifik.' +
-      refs([['Bellingcat — OSINT Guide', 'https://www.bellingcat.com/resources/'], ['OSINT Framework', 'https://osintframework.com']]);
-  }
-
-  function demoAuto(prompt) {
-    return '### Otomasi yang Disarankan\n' + prompt.replace(/^\/auto\s*/, '') + '\n\n' +
-      '### Desain Alur\n```text\ntrigger → validasi → aksi → notifikasi → log\n```\n\n' +
-      '### Contoh Implementasi (Node)\n' +
-      fence('js', [
-        "import { setTimeout as sleep } from 'node:timers/promises';",
-        '',
-        'async function run() {',
-        '  const items = await fetchSource();',
-        '  for (const item of items) {',
-        '    if (!isValid(item)) continue;',
-        '    await process(item);',
-        '    await sleep(250); // hindari rate limit',
-        '  }',
-        '  await notify({ ok: true, count: items.length });',
-        '}',
-        '',
-        'run().catch(err => { console.error(err); process.exit(1); });'
-      ].join('\n')) + '\n\n' +
-      '### Aturan Aman\n' +
-      '- Idempotent: aman dijalankan ulang.\n' +
-      '- Retry dengan backoff, maksimal 3×.\n' +
-      '- Log setiap langkah + alert saat gagal.\n' +
-      '- Dry-run sebelum produksi.\n\n' +
-      '### Langkah Berikutnya\n1. Tentukan trigger (cron/webhook/manual).\n2. Tulis 1 aksi terkecil.\n3. Tambah log + notifikasi.\n4. Baru tambah aksi lain.' +
-      refs(A.REFERENCES.cloud);
-  }
-
-  function demoDeep(prompt) {
-    return '```text\n[ DEEP-AI // ISOLATED SESSION ]\n[ scope: lab / authorized only ]\n```\n\n' +
-      '### Ringkasan\nPermintaan: **' + prompt.replace(/^\/deep\s*/, '') + '**\n\n' +
-      '### Scope & Legal\n' +
-      '- Wajib ada izin tertulis (rules of engagement) untuk target apa pun.\n' +
-      '- Di luar itu, saya hanya membantu untuk lab lokal, CTF, atau hardening.\n\n' +
-      '### Checklist Lab\n' +
-      '1. Siapkan VM terisolasi + snapshot.\n' +
-      '2. Catat hipotesis, tool, dan waktu.\n' +
-      '3. Uji pada aset sendiri (`127.0.0.1`, `lab.local`).\n' +
-      '4. Simpan bukti (log, screenshot, hash).\n' +
-      '5. Tulis remediation + verifikasi patch.\n\n' +
-      '### Tooling Umum\n' +
-      '```bash\n# recon lokal\nnmap -sV -p- 127.0.0.1\n# web proxy\n# burp / zap (manual)\n# dependency audit\nnpm audit --omit=dev\n```\n\n' +
-      '### Catatan Isolasi\nSesi ini punya konteks & counter terpisah. Gunakan **WIPE / BURN** untuk menghapus konteks sekarang.\n\n' +
-      'Sebutkan lingkungan lab-mu (OS, service, tujuan), saya bantu susun langkah uji yang aman.' +
-      refs([['OWASP Testing Guide', 'https://owasp.org/www-project-web-security-testing-guide/'], ['MITRE ATT&CK', 'https://attack.mitre.org']]);
-  }
-
-  function demoLanjut(prompt) {
-    return '### 3 Saran Lanjutan\n' +
-      '1. **Perdalam teknis** — minta saya bedah arsitektur, trade-off, dan edge case.\n' +
-      '2. **Bikin versi produksi** — tambah auth, database, monitoring, dan deployment.\n' +
-      '3. **Uji & amankan** — buat test suite + audit keamanan dasar.\n\n' +
-      'Ketik salah satu, atau minta saya pilihkan yang paling relevan dengan progresmu.';
-  }
-
-  function demoImagePrompt(prompt) {
-    return '### Image Prompt\n' + prompt.replace(/^\/image\s*/, '') + '\n\n' +
-      'Gambar sedang dirender di **Image Studio**. Buka tab Image untuk hasil penuh, unduh, atau regenerasi.\n\n' +
-      '**Tips prompt**: subjek + gaya + pencahayaan + komposisi + warna. Contoh: "kucing robot, neobrutalism poster, outline hitam tebal, palette biru, ruang negatif luas".';
-  }
-
-  function demoAnswer(prompt, mode) {
-    const p = (prompt || '').trim();
-    const low = p.toLowerCase();
-    if (mode === 'deep') return demoDeep(p);
-    if (/^\/image\b/.test(low)) return demoImagePrompt(p);
-    if (/^\/code\b/.test(low) || /\b(kode|code|coding|buat aplikasi|buat web|api|function|script)\b/.test(low)) return demoCode(p);
-    if (/^\/steam\b/.test(low) || /\b(hitung|efisiensi|fisika|matematika|rumus)\b/.test(low)) return demoSteam(p);
-    if (/^\/plan\b/.test(low) || /\b(rencana|roadmap|planning|plan)\b/.test(low)) return demoPlan(p);
-    if (/^\/tutorial\b/.test(low) || /\b(tutorial|cara|langkah|setup|install)\b/.test(low)) return demoTutorial(p);
-    if (/^\/bug\b/.test(low) || /\b(error|bug|traceback|exception|gagal)\b/.test(low)) return demoBug(p);
-    if (/^\/osint\b/.test(low)) return demoOsint(p);
-    if (/^\/auto\b/.test(low) || /\b(automation|otomasi|otomatis)\b/.test(low)) return demoAuto(p);
-    if (/^\/lanjut\b/.test(low)) return demoLanjut(p);
-    return demoGeneral(p, mode);
-  }
-  A.demoAnswer = demoAnswer;
 
   /* =====================================================================
      Chat transport
      ===================================================================== */
   function endpoint() {
     return (A.state.api.endpoint || '').trim().replace(/\/$/, '');
+  }
+
+  function requireEndpoint() {
+    const ep = endpoint();
+    if (!ep) throw new Error('Endpoint Worker belum diatur. Isi URL Cloudflare Worker di Owner Panel → Model & API terlebih dahulu.');
+    return ep;
+  }
+
+  function secureEndpoint(value) {
+    if (!value) return false;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' || url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* Fetch JSON generik ke Worker; error dilempar dengan .code dan .status. */
+  async function workerFetch(path, init) {
+    const ep = requireEndpoint();
+    const res = await fetch(ep + path, init);
+    const data = await res.json().catch(function () { return {}; });
+    if (!res.ok) {
+      const error = new Error(data.message || data.error || ('HTTP ' + res.status));
+      error.code = data.error || 'request_failed';
+      error.status = res.status;
+      throw error;
+    }
+    return data;
+  }
+
+  /* Headers owner: JWT sesi + header x-owner-token (jika tersimpan di state). */
+  async function ownerTokenHeaders() {
+    const headers = Object.assign({}, await authHeaders());
+    const ownerToken = (A.state.api && A.state.api.ownerToken) || '';
+    if (ownerToken) headers['x-owner-token'] = ownerToken;
+    return headers;
+  }
+
+  /* Mapping field skills: kontrak worker {nama_skill,deskripsi,prompt_skill,icon,min_tier,aktif}
+     ke bentuk internal frontend {id,name,desc,prompt,icon,tier,active}. */
+  function skillFromServer(row) {
+    return {
+      id: row.nama_skill || row.id || ('skill_' + Math.random().toString(36).slice(2, 9)),
+      name: row.nama_skill || row.name || '',
+      desc: row.deskripsi || row.desc || '',
+      prompt: row.prompt_skill || row.prompt || '',
+      icon: row.icon || 'wand',
+      tier: row.min_tier || row.tier || 'FREE',
+      active: row.aktif !== undefined ? !!row.aktif : row.active !== false,
+      createdAt: row.created_at || row.createdAt || null
+    };
+  }
+  function skillToServer(skill) {
+    return {
+      nama_skill: skill.name || skill.id || '',
+      deskripsi: skill.desc || '',
+      prompt_skill: skill.prompt || '',
+      icon: skill.icon || 'wand',
+      min_tier: skill.tier || 'FREE',
+      aktif: skill.active !== false
+    };
   }
 
   async function authRequest(path, body, token) {
@@ -427,7 +151,7 @@
     });
     const data = await response.json().catch(function () { return {}; });
     if (!response.ok || !data.user) {
-      const error = new Error(data.message || 'Profil Supabase tidak dapat dimuat.');
+      const error = new Error(data.message || 'Profil tidak dapat dimuat dari server ASYAAI.');
       error.code = data.error || 'auth_profile_failed';
       throw error;
     }
@@ -445,8 +169,9 @@
   }
 
   async function authHeaders() {
+    const headers = { 'x-asyaai-fp': A.store.fingerprint() };
     let session = A.store.authSession();
-    if (!session || !session.access_token) return {};
+    if (!session || !session.access_token) return headers;
     if (session.refresh_token && session.expires_at && session.expires_at <= Math.floor(Date.now() / 1000) + 60) {
       try {
         session = await authRequest('/auth/refresh', { refresh_token: session.refresh_token });
@@ -460,7 +185,7 @@
     return { Authorization: 'Bearer ' + session.access_token };
   }
 
-  function sseParse(chunk, onEvent) {
+  function sseParse(chunk, onEvent, onMeta) {
     chunk.split('\n').forEach(function (line) {
       line = line.trim();
       if (!line.startsWith('data:')) return;
@@ -468,6 +193,7 @@
       if (!data || data === '[DONE]') return;
       try {
         const obj = JSON.parse(data);
+        if (obj.event && onMeta) { onMeta(obj); return; }
         const delta = obj.delta || obj.content || (obj.choices && obj.choices[0] && obj.choices[0].delta && obj.choices[0].delta.content) || '';
         if (delta) onEvent(delta);
       } catch (e) {
@@ -477,6 +203,320 @@
   }
 
   A.api = {
+    config: async function (force) {
+      const ep = endpoint();
+      if (!ep) throw new Error('Worker ASYAAI belum dikonfigurasi.');
+      if (!force && publicConfig && publicConfigEndpoint === ep && Date.now() - publicConfigAt < 30000) return publicConfig;
+      if (!force && publicConfigLoading && publicConfigLoadingEndpoint === ep) return publicConfigLoading;
+      const generation = ++publicConfigGeneration;
+      const request = (async function () {
+        const response = await fetch(ep + '/config');
+        const data = await response.json().catch(function () { return {}; });
+        if (!response.ok) {
+          const error = new Error(data.message || data.error || ('HTTP ' + response.status));
+          error.code = data.error || 'config_failed';
+          throw error;
+        }
+        if (generation === publicConfigGeneration) {
+          publicConfig = data;
+          publicConfigAt = Date.now();
+          publicConfigEndpoint = ep;
+          document.dispatchEvent(new CustomEvent('asyaai:config'));
+        }
+        return data;
+      })();
+      publicConfigLoading = request;
+      publicConfigLoadingEndpoint = ep;
+      try { return await request; }
+      finally {
+        if (publicConfigLoading === request) {
+          publicConfigLoading = null;
+          publicConfigLoadingEndpoint = '';
+        }
+      }
+    },
+    ownerPanelEnabled: function () {
+      return !!(publicConfig && publicConfig.features && publicConfig.features.ownerPanel);
+    },
+    imageConfig: function () {
+      return publicConfig && publicConfig.image
+        ? Object.assign({ ready: true }, publicConfig.image)
+        : { ready: false, enabled: false, models: [], defaultModel: '' };
+    },
+    get byokProviders() {
+      return publicConfig && Array.isArray(publicConfig.providers) && publicConfig.providers.length
+        ? publicConfig.providers
+        : BYOK_PROVIDERS;
+    },
+    setByok: function (mode, provider, model) {
+      byokGeneration++;
+      byokLoading = null;
+      byokLoadError = null;
+      byokByMode[mode === 'deep' ? 'deep' : 'main'] = {
+        provider: provider,
+        model: model
+      };
+    },
+    clearByok: function (mode) {
+      byokGeneration++;
+      byokLoading = null;
+      byokByMode[mode === 'deep' ? 'deep' : 'main'] = null;
+    },
+    clearAllByok: function () {
+      byokByMode.main = null;
+      byokByMode.deep = null;
+      byokLoaded = false;
+      byokLoadError = null;
+      byokGeneration++;
+      byokLoading = null;
+    },
+    byokStatusLoaded: function () { return byokLoaded; },
+    byokStatusError: function () { return byokLoadError; },
+    invalidateByokStatus: function () {
+      byokLoaded = false;
+      byokLoadError = null;
+      byokByMode.main = null;
+      byokByMode.deep = null;
+      byokGeneration++;
+      byokLoading = null;
+    },
+    // Owner-only: issues keys that are written to license_keys, so activation
+    // can actually find them.
+    generateLicenses: async function (input) {
+      const ep = endpoint();
+      if (!ep) throw new Error('Layanan gateway sedang tidak terhubung. Muat ulang halaman.');
+      const headers = await authHeaders();
+      headers['content-type'] = 'application/json';
+      const ownerToken = (A.state.api && A.state.api.ownerToken) || '';
+      if (ownerToken) headers['x-owner-token'] = ownerToken;
+      const response = await fetch(ep + '/admin/licenses', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify(input || {})
+      });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) throw new Error(data.message || data.error || ('HTTP ' + response.status));
+      return data;
+    },
+    // Fire-and-forget trail for the owner console. Never blocks a user action.
+    activity: async function (action, detail) {
+      const ep = endpoint();
+      const session = A.store && A.store.authSession && A.store.authSession();
+      if (!ep || !session || !session.access_token) return;
+      try {
+        const headers = await authHeaders();
+        headers['content-type'] = 'application/json';
+        await fetch(ep + '/activity', {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify({ action: action, detail: detail || '' })
+        });
+      } catch (error) {
+        console.warn('activity log skipped:', error.message);
+      }
+    },
+    byokStatus: function (mode) {
+      const saved = byokByMode[mode === 'deep' ? 'deep' : 'main'];
+      return saved ? { provider: saved.provider, model: saved.model } : null;
+    },
+    loadByokStatus: async function (force) {
+      if (!force && byokLoaded) return byokByMode;
+      if (!force && byokLoading) return byokLoading;
+      const session = A.store && A.store.authSession && A.store.authSession();
+      if (!session || !session.access_token) {
+        byokByMode.main = null;
+        byokByMode.deep = null;
+        byokLoaded = true;
+        byokLoadError = null;
+        return byokByMode;
+      }
+      const ep = endpoint();
+      if (!ep) throw new Error('Gateway belum terhubung — status BYOK tidak dapat dimuat.');
+      if (!secureEndpoint(ep)) throw new Error('BYOK hanya dikirim melalui HTTPS (localhost diizinkan untuk development).');
+      const generation = ++byokGeneration;
+      const request = (async function () {
+        const headers = await authHeaders();
+        const response = await fetch(ep + '/byok', { headers: headers });
+        const data = await response.json().catch(function () { return {}; });
+        if (!response.ok) {
+          const error = new Error(data.message || data.error || ('HTTP ' + response.status));
+          error.code = data.error || 'byok_status_failed';
+          throw error;
+        }
+        if (generation !== byokGeneration) return byokByMode;
+        byokByMode.main = null;
+        byokByMode.deep = null;
+        (data.credentials || []).forEach(function (item) {
+          if (item.mode === 'main' || item.mode === 'deep') {
+            byokByMode[item.mode] = { provider: item.provider, model: item.model };
+          }
+        });
+        byokLoaded = true;
+        byokLoadError = null;
+        return byokByMode;
+      })();
+      byokLoading = request;
+      try { return await request; }
+      catch (error) {
+        if (generation === byokGeneration) {
+          byokLoaded = true;
+          byokLoadError = error;
+        }
+        throw error;
+      }
+      finally { if (byokLoading === request) byokLoading = null; }
+    },
+    saveByok: async function (mode, provider, apiKey, model, passphrase) {
+      const ep = endpoint();
+      if (!ep) throw new Error('Gateway belum terhubung — BYOK tidak dapat diaktifkan.');
+      if (!secureEndpoint(ep)) throw new Error('BYOK hanya dikirim melalui HTTPS (localhost diizinkan untuk development).');
+      if (!A.crypto.available()) throw new Error('Browser ini tidak mendukung Web Crypto untuk menyegel key.');
+      const phrase = String(passphrase || '');
+      if (phrase.length < 8) throw new Error('Passphrase BYOK minimal 8 karakter.');
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk menyimpan key di gateway.');
+      const selectedMode = mode === 'deep' ? 'deep' : 'main';
+      // Seal locally; only the sealed blob is stored. `testKey` is used once by
+      // the Worker for a reachability check and is never persisted.
+      const salt = A.crypto.randomSalt();
+      const iterations = 210000;
+      const wrapKey = await A.crypto.deriveKey(phrase, salt, iterations);
+      const sealed = await A.crypto.seal(wrapKey, apiKey);
+      const response = await fetch(ep + '/byok', {
+        method: 'POST',
+        headers: Object.assign({ 'content-type': 'application/json' }, headers),
+        body: JSON.stringify({
+          mode: selectedMode,
+          provider: provider,
+          model: model,
+          testKey: apiKey,
+          envelope: {
+            ciphertext: sealed.ciphertext,
+            iv: sealed.iv,
+            salt: salt,
+            iterations: iterations,
+          },
+        }),
+      });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        const error = new Error(data.message || data.error || ('HTTP ' + response.status));
+        error.code = data.error || 'byok_save_failed';
+        throw error;
+      }
+      this.setByok(selectedMode, data.provider, data.model);
+      byokUnlocked[selectedMode] = { provider: data.provider, model: data.model, key: apiKey };
+      byokLoadError = null;
+      return data;
+    },
+    byokUnlocked: function (mode) {
+      return byokUnlocked[mode === 'deep' ? 'deep' : 'main'];
+    },
+    unlockByok: async function (mode, passphrase) {
+      const ep = endpoint();
+      if (!ep) throw new Error('Worker belum dikonfigurasi.');
+      if (!A.crypto.available()) throw new Error('Browser ini tidak mendukung Web Crypto.');
+      const selectedMode = mode === 'deep' ? 'deep' : 'main';
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk membuka BYOK.');
+      const response = await fetch(ep + '/byok', { headers: headers });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) throw new Error(data.message || 'Status BYOK tidak dapat dimuat.');
+      const row = (data.credentials || []).find(function (item) { return item.mode === selectedMode; });
+      if (!row || !row.sealed) throw new Error('BYOK belum tersimpan untuk mode ini.');
+      const wrapKey = await A.crypto.deriveKey(passphrase, row.sealed.salt, row.sealed.iterations);
+      let plain;
+      try {
+        plain = await A.crypto.open(wrapKey, row.sealed.ciphertext, row.sealed.iv);
+      } catch (cause) {
+        throw new Error('Passphrase salah atau key tidak dapat dibuka.');
+      }
+      byokByMode[selectedMode] = { provider: row.provider, model: row.model };
+      byokUnlocked[selectedMode] = { provider: row.provider, model: row.model, key: plain };
+      return byokUnlocked[selectedMode];
+    },
+    setPlugin: async function (plugin, connected) {
+      const ep = endpoint();
+      if (!ep) throw new Error('Worker belum dikonfigurasi.');
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk menyinkronkan plugin.');
+      const response = await fetch(ep + '/plugins', {
+        method: 'POST',
+        headers: Object.assign({ 'content-type': 'application/json' }, headers),
+        body: JSON.stringify({ plugin: plugin, connected: !!connected })
+      });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        const error = new Error(data.message || data.error || ('HTTP ' + response.status));
+        error.code = data.error || 'plugin_sync_failed';
+        throw error;
+      }
+      return data;
+    },
+    deleteByok: async function (mode) {
+      const ep = endpoint();
+      if (!ep) throw new Error('Worker belum dikonfigurasi.');
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk menghapus BYOK.');
+      const selectedMode = mode === 'deep' ? 'deep' : 'main';
+      const response = await fetch(ep + '/byok?mode=' + selectedMode, {
+        method: 'DELETE',
+        headers: headers
+      });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        const error = new Error(data.message || data.error || ('HTTP ' + response.status));
+        error.code = data.error || 'byok_delete_failed';
+        throw error;
+      }
+      this.clearByok(selectedMode);
+      byokUnlocked[selectedMode] = null;
+      return data;
+    },
+    activateLicense: async function (key) {
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk aktivasi license produksi.');
+      const response = await fetch(endpoint() + '/license/activate', {
+        method: 'POST',
+        headers: Object.assign({ 'content-type': 'application/json' }, headers),
+        body: JSON.stringify({ key: key })
+      });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        const error = new Error(data.message || data.error || 'Aktivasi license gagal.');
+        error.code = data.error || 'license_activation_failed';
+        throw error;
+      }
+      return data;
+    },
+    submitPaymentProof: async function (membership, method, runtimeId, proof) {
+      const ep = endpoint();
+      if (!ep) throw new Error('Worker belum dikonfigurasi.');
+      if (!secureEndpoint(ep)) throw new Error('Bukti pembayaran hanya boleh dikirim melalui HTTPS.');
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk mengirim bukti pembayaran.');
+      const form = new FormData();
+      form.append('membership', membership);
+      form.append('method', method);
+      form.append('runtime_id', runtimeId);
+      form.append('proof', proof, proof.name || 'transaction-proof');
+      const response = await fetch(ep + '/payments/proof', {
+        method: 'POST',
+        headers: headers,
+        body: form
+      });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        const error = new Error(data.message || data.error || ('HTTP ' + response.status));
+        error.code = data.error || 'payment_submission_failed';
+        throw error;
+      }
+      return data;
+    },
+    canUseLocalDemo: function () {
+      return location.protocol === 'file:' || location.hostname === 'localhost' ||
+        location.hostname === '127.0.0.1' || location.hostname === '[::1]';
+    },
     authRegister: function (name, email, password) {
       return signIn('/auth/register', { name: name, email: email, password: password }, 'manual');
     },
@@ -487,7 +527,7 @@
     authHeaders: authHeaders,
     authUpdatePassword: async function (password) {
       const headers = await authHeaders();
-      if (!headers.Authorization) throw new Error('Sesi login Supabase sudah berakhir. Silakan masuk kembali.');
+      if (!headers.Authorization) throw new Error('Sesi login sudah berakhir. Silakan masuk kembali.');
       const response = await fetch(endpoint() + '/auth/password', {
         method: 'POST',
         headers: Object.assign({ 'content-type': 'application/json' }, headers),
@@ -501,11 +541,24 @@
       }
       return data;
     },
-    startGoogleAuth: function () {
+    startGoogleAuth: async function () {
       const ep = endpoint();
-      if (!ep) throw new Error('Isi URL Cloudflare Worker di Owner Panel → Model & API terlebih dahulu.');
+      if (!ep) throw new Error('Gateway belum terhubung. Muat ulang halaman, lalu coba lagi.');
       const callback = window.location.origin + window.location.pathname;
-      window.location.assign(ep + '/auth/google?redirect_to=' + encodeURIComponent(callback));
+      const target = ep + '/auth/google?redirect_to=' + encodeURIComponent(callback);
+      // Probe first: if Google OAuth is not enabled upstream, stay on page
+      // with a clear message instead of landing on a raw JSON error.
+      try {
+        const probe = await fetch(target, { redirect: 'manual' });
+        if (!probe.ok && probe.type !== 'opaqueredirect') {
+          const data = await probe.json().catch(function () { return {}; });
+          throw new Error(data.message || 'Google OAuth belum aktif. Pakai login email/password dulu.');
+        }
+      } catch (error) {
+        if (error.message && error.message.indexOf('belum aktif') !== -1) throw error;
+        // Network-level failure of the probe itself: still try the redirect.
+      }
+      window.location.assign(target);
     },
 
     hasEndpoint: function (agentId) {
@@ -514,25 +567,103 @@
     },
 
     /**
-     * Stream a chat completion. Falls back to the local demo engine.
+     * Owner-only telemetry for the monitoring console.
+     * Needs a verified owner session (JWT) or the stored owner token.
+     */
+    ownerOverview: async function (hours) {
+      const ep = endpoint();
+      if (!ep) throw new Error('Worker ASYAAI belum dikonfigurasi.');
+      const headers = Object.assign({}, await authHeaders());
+      const ownerToken = (A.state.api && A.state.api.ownerToken) || '';
+      if (ownerToken) headers['x-owner-token'] = ownerToken;
+      const response = await fetch(ep + '/admin/overview?hours=' + encodeURIComponent(hours || 24), { headers: headers });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        const error = new Error(data.message || data.error || 'HTTP ' + response.status);
+        error.code = data.error || 'admin_overview_failed';
+        throw error;
+      }
+      return data;
+    },
+
+    /** Owner CRUD for the live Cloudflare API Gateway control plane. */
+    gatewayAdmin: async function (resource, options) {
+      const ep = endpoint();
+      if (!ep) throw new Error('Worker ASYAAI belum dikonfigurasi.');
+      const opts = options || {};
+      const headers = Object.assign({}, await authHeaders());
+      let path = '/api/admin/' + encodeURIComponent(resource);
+      if (opts.id) path += '/' + encodeURIComponent(opts.id);
+      const query = new URLSearchParams();
+      Object.keys(opts.query || {}).forEach(function (key) {
+        if (opts.query[key] !== '' && opts.query[key] != null) query.set(key, String(opts.query[key]));
+      });
+      if (query.toString()) path += '?' + query.toString();
+      const init = { method: opts.method || 'GET', headers: headers };
+      if (opts.body !== undefined) {
+        headers['content-type'] = 'application/json';
+        init.body = JSON.stringify(opts.body);
+      }
+      const response = await fetch(ep + path, init);
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        const message = data.error && data.error.message || data.message || data.error || 'HTTP ' + response.status;
+        const error = new Error(message);
+        error.code = data.error && data.error.code || data.error || 'gateway_admin_failed';
+        throw error;
+      }
+      return data;
+    },
+
+    /**
+     * Stream a chat completion via the Worker. No local demo engine.
      * opts: { messages, mode, onDelta, onDone(fullText), onError, signal }
      */
     chat: async function (opts) {
       const mode = opts.mode === 'deep' ? 'deep' : 'main';
+      const activeByok = byokByMode[mode];
+      const modelChoice = opts.model && opts.model !== 'auto' && opts.model !== 'custom' ? String(opts.model) : '';
+      const isByokChoice = modelChoice.indexOf('byok::') === 0;
+      const byokChoiceParts = isByokChoice ? modelChoice.slice(6).split('::') : [];
+      const useByok = isByokChoice && byokChoiceParts.length === 2 && activeByok &&
+        activeByok.provider === byokChoiceParts[0] && activeByok.model === byokChoiceParts[1];
+      if (useByok) {
+        const unlocked = byokUnlocked[mode];
+        if (!unlocked || unlocked.provider !== byokChoiceParts[0] || unlocked.model !== byokChoiceParts[1]) {
+          const error = new Error('Buka kunci BYOK di LLM Gateway sebelum memakai key ini.');
+          error.code = 'byok_locked';
+          error.userMessage = error.message;
+          throw error;
+        }
+      }
       const messages = opts.messages || [];
-      const last = messages[messages.length - 1] || { content: '' };
       const chosenAgent = (A.state.owner.agents || []).find(function (agent) { return agent.id === opts.agent; });
       const customAgentEndpoint = chosenAgent && chosenAgent.endpoint ? chosenAgent.endpoint.trim().replace(/\/$/, '') : '';
-      const activeEndpoint = customAgentEndpoint || endpoint();
-      const fallback = async function (reason) {
-        const text = demoAnswer(last.content, mode);
-        if (reason) opts.onMeta && opts.onMeta({ demo: true, reason: reason });
-        await streamLocal(text, opts);
-        return text;
-      };
+      const activeEndpoint = useByok ? endpoint() : (customAgentEndpoint || endpoint());
 
+      if (isByokChoice && !useByok) {
+        const error = new Error('Status BYOK tidak cocok. Muat ulang konfigurasi gateway.');
+        error.code = 'byok_status_mismatch';
+        error.userMessage = error.message;
+        throw error;
+      }
+      if (!activeEndpoint && useByok) {
+        const error = new Error('BYOK perlu gateway Worker yang terhubung.');
+        error.code = 'byok_gateway_missing';
+        error.userMessage = error.message;
+        throw error;
+      }
+      if (useByok && !secureEndpoint(activeEndpoint)) {
+        const error = new Error('BYOK hanya dikirim melalui HTTPS (localhost diizinkan untuk development).');
+        error.code = 'insecure_byok_gateway';
+        error.userMessage = error.message;
+        throw error;
+      }
       if (!activeEndpoint) {
-        return fallback('demo');
+        const error = new Error('Endpoint Worker belum diatur. Isi URL Cloudflare Worker di Owner Panel → Model & API terlebih dahulu.');
+        error.code = 'endpoint_not_configured';
+        error.userMessage = error.message;
+        throw error;
       }
 
       const controller = new AbortController();
@@ -540,19 +671,54 @@
       if (opts.signal) opts.signal.addEventListener('abort', onAbort);
 
       try {
-        const useWorker = !customAgentEndpoint && activeEndpoint === (A.state.api.endpoint || '').trim().replace(/\/$/, '');
+        const useWorker = useByok || (!customAgentEndpoint && activeEndpoint === (A.state.api.endpoint || '').trim().replace(/\/$/, ''));
         const modelKey = mode === 'deep' ? 'DEEP-AI' : A.store.modeTierId('main');
+        const byokModelChoice = useByok ? byokChoiceParts[1] : '';
+        const splitChoice = modelChoice.indexOf('::');
+        const preferredProvider = useByok ? byokChoiceParts[0] : splitChoice > 0 ? modelChoice.slice(0, splitChoice) : '';
+        const preferredModel = useByok ? byokModelChoice : splitChoice > 0 ? modelChoice.slice(splitChoice + 2) : modelChoice;
+        const media = Array.isArray(opts.attachments)
+          ? opts.attachments.filter(function (a) { return a && a.data && a.mimeType; })
+          : [];
+        const mediaCaps = media.map(function (a) {
+          return a.kind === 'document' ? 'document' : 'vision';
+        });
+        const wantsCaps = Array.from(new Set(
+          (Array.isArray(opts.capabilities) ? opts.capabilities : []).concat(mediaCaps)
+        ));
         const body = {
           mode: mode,
+          profile: opts.profile === 'coding' ? 'coding' : mode === 'deep' ? 'deep' : 'general',
           agent: opts.agent || 'asyaai',
-          messages: messages.map(function (m) { return { role: m.role, content: m.content }; }),
-          model: opts.model && opts.model !== 'auto' && opts.model !== 'custom' ? opts.model : (A.state.owner.models || {})[modelKey],
+          messages: messages.map(function (m, index) {
+            const isLast = index === messages.length - 1 && m.role === 'user';
+            if (!isLast || !media.length) return { role: m.role, content: m.content };
+            return {
+              role: m.role,
+              content: [{ type: 'text', text: m.content }].concat(media.map(function (a) {
+                return {
+                  type: a.kind === 'document' ? 'document' : 'image',
+                  mimeType: a.mimeType,
+                  data: a.data,
+                };
+              })),
+            };
+          }),
+          language: opts.language === 'en' ? 'en' : 'id',
+          model: preferredModel
+            ? preferredModel
+            : (useWorker ? 'auto' : (A.state.owner.models || {})[modelKey]),
+          provider: preferredProvider || undefined,
+          capabilities: wantsCaps.length ? wantsCaps : undefined,
+          useByok: useByok,
+          byokKey: useByok ? byokUnlocked[mode].key : undefined,
           temperature: Number(A.state.owner.temperature || 0.7),
           stream: true
         };
         const headers = { 'content-type': 'application/json' };
         if (useWorker) {
-          headers['x-asyaai-tier'] = A.store.modeTierId(mode);
+          // Owner tier test: the Worker only honours this header for a verified owner session.
+          headers['x-asyaai-tier'] = opts.tier || A.store.modeTierId(mode);
           headers['x-asyaai-mode'] = mode;
           Object.assign(headers, await authHeaders());
         }
@@ -583,9 +749,9 @@
             buf += dec.decode(r.value, { stream: true });
             const parts = buf.split('\n\n');
             buf = parts.pop() || '';
-            parts.forEach(function (p) { sseParse(p, function (d) { full += d; opts.onDelta && opts.onDelta(d); }); });
+            parts.forEach(function (p) { sseParse(p, function (d) { full += d; opts.onDelta && opts.onDelta(d); }, opts.onMeta); });
           }
-          if (buf) sseParse(buf, function (d) { full += d; opts.onDelta && opts.onDelta(d); });
+          if (buf) sseParse(buf, function (d) { full += d; opts.onDelta && opts.onDelta(d); }, opts.onMeta);
         } else {
           const data = await res.json();
           full = data.content || data.text || (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
@@ -598,195 +764,228 @@
       } catch (err) {
         if (opts.signal) opts.signal.removeEventListener('abort', onAbort);
         if (err && err.name === 'AbortError') throw err;
-        const hard = ['limit_reached', 'deep_locked', 'main_chat_locked', 'prompt_too_long', 'unauthorized', 'forbidden'].indexOf(err && err.code) >= 0;
-        if (hard) throw err;
-        console.warn('ASYAAI worker error:', err);
-        const text = await fallback('worker-error');
-        opts.onDone && opts.onDone(text);
-        return text;
+        if (!err.userMessage) {
+          err.userMessage = 'Koneksi Worker/provider gagal: ' + (err.message || 'kesalahan jaringan') +
+            '. Periksa URL Worker, CORS, dan konfigurasi provider.';
+        }
+        throw err;
       }
     },
 
-    generateImage: async function (opts) {
-      const ep = (A.state.api.imageEndpoint || '').trim().replace(/\/$/, '');
-      if (ep) {
-        try {
-          const res = await fetch(ep, {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ prompt: opts.prompt, style: opts.style, ratio: opts.ratio })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            const url = data.url || (data.b64 ? 'data:image/png;base64,' + data.b64 : '');
-            if (url) return { url: url, demo: false, note: 'Rendered by image endpoint' };
-          }
-        } catch (e) { console.warn('image endpoint failed', e); }
+    /* ================= Kontrak API ASYAAI (Worker) ================= */
+
+    /* GET /plugins — status koneksi plugin milik user yang login. */
+    restorePlugins: async function () {
+      const headers = await authHeaders();
+      if (!headers.Authorization) return [];
+      const data = await workerFetch('/plugins', { headers: headers });
+      return data.plugins || [];
+    },
+
+    /* GET /chats — ringkasan chat per akun (tanpa isi pesan). */
+    listChats: async function () {
+      const headers = await authHeaders();
+      if (!headers.Authorization) return [];
+      const data = await workerFetch('/chats', { headers: headers });
+      return data.chats || [];
+    },
+
+    /* GET /chats?id=<chat_id> — satu chat lengkap dengan messages. */
+    getChat: async function (id) {
+      const headers = await authHeaders();
+      if (!headers.Authorization) return null;
+      const data = await workerFetch('/chats?id=' + encodeURIComponent(id), { headers: headers });
+      return data.chat || null;
+    },
+
+    /* POST /chats — upsert chat per (user_id, id). */
+    saveChat: async function (chat) {
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk sinkronisasi chat.');
+      return await workerFetch('/chats', {
+        method: 'POST',
+        headers: Object.assign({ 'content-type': 'application/json' }, headers),
+        body: JSON.stringify({
+          id: chat.id,
+          title: chat.title || 'Chat baru',
+          mode: chat.mode === 'deep' ? 'deep' : 'main',
+          messages: chat.messages || []
+        })
+      });
+    },
+
+    /* DELETE /chats?id=<chat_id> */
+    deleteChat: async function (id) {
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk menghapus chat di akun.');
+      return await workerFetch('/chats?id=' + encodeURIComponent(id), { method: 'DELETE', headers: headers });
+    },
+
+    /* POST /suggest — 3 saran lanjutan dari <=12 pesan terakhir. */
+    suggest: async function (messages) {
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk saran lanjutan.');
+      const tail = (messages || [])
+        .filter(function (m) { return m && m.role && m.content; })
+        .slice(-12)
+        .map(function (m) { return { role: m.role, content: String(m.content).slice(0, 4000) }; });
+      const data = await workerFetch('/suggest', {
+        method: 'POST',
+        headers: Object.assign({ 'content-type': 'application/json' }, headers),
+        body: JSON.stringify({ messages: tail })
+      });
+      return data.suggestions || [];
+    },
+
+    /* POST /voice multipart — transkripsi audio (whisper-1 di Worker). */
+    transcribeVoice: async function (blob, lang) {
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk voice input.');
+      const form = new FormData();
+      form.append('audio', blob, blob && blob.name ? blob.name : 'voice.webm');
+      if (lang) form.append('lang', lang);
+      try {
+        return await workerFetch('/voice', { method: 'POST', headers: headers, body: form });
+      } catch (error) {
+        if (error.status === 503) error.code = 'voice_not_configured';
+        throw error;
       }
-      const url = renderLocalArt(opts.prompt, opts.style, opts.ratio);
-      return { url: url, demo: true, note: 'Render lokal (demo)' };
+    },
+
+    /* POST /voice JSON — TTS (tts-1 di Worker) → { audioBase64, mime }. */
+    speakServer: async function (text) {
+      const headers = await authHeaders();
+      if (!headers.Authorization) throw new Error('Login diperlukan untuk TTS server.');
+      try {
+        return await workerFetch('/voice', {
+          method: 'POST',
+          headers: Object.assign({ 'content-type': 'application/json' }, headers),
+          body: JSON.stringify({ text: String(text || '').slice(0, 700) })
+        });
+      } catch (error) {
+        if (error.status === 503) error.code = 'voice_not_configured';
+        throw error;
+      }
+    },
+
+    /* GET /skills — user biasa hanya aktif; owner (requireOwner) melihat semua. */
+    listSkills: async function () {
+      const headers = await authHeaders();
+      const data = await workerFetch('/skills', { headers: headers });
+      return (data.skills || []).map(skillFromServer);
+    },
+
+    /* POST /mcp/call — jalankan tool MCP terdaftar; butuh login. */
+    mcpCall: async function (server, tool, args) {
+      const headers = await authHeaders();
+      headers['content-type'] = 'application/json';
+      return await workerFetch('/mcp/call', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({ server: server, tool: tool, arguments: args || {} })
+      });
+    },
+
+    /* POST /skills (owner) — upsert per PK nama_skill. */
+    saveSkill: async function (skill) {
+      const headers = await ownerTokenHeaders();
+      headers['content-type'] = 'application/json';
+      return await workerFetch('/skills', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify(skillToServer(skill))
+      });
+    },
+
+    /* DELETE /skills?nama=<x> (owner). */
+    deleteSkill: async function (nama) {
+      const headers = await ownerTokenHeaders();
+      return await workerFetch('/skills?nama=' + encodeURIComponent(nama), { method: 'DELETE', headers: headers });
+    },
+
+    /* GET /admin/byok — ringkasan metadata BYOK user + log aktif (owner). */
+    adminByok: async function () {
+      const headers = await ownerTokenHeaders();
+      const response = await workerFetch('/admin/byok', { headers: headers });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        const error = new Error(data.message || 'Ringkasan BYOK gagal dimuat.');
+        error.code = data.error || 'byok_overview_failed';
+        throw error;
+      }
+      return data;
+    },
+
+    /* GET /settings — PUBLIK (tanpa auth): harga tier, maintenance, pengumuman, rekening. */
+    getSettings: async function () {
+      const data = await workerFetch('/settings', {});
+      return data.settings || {};
+    },
+
+    /* PUT /settings (owner) — upsert app_settings dari object {<key>:<value>}. */
+    saveSettings: async function (obj) {
+      const headers = await ownerTokenHeaders();
+      headers['content-type'] = 'application/json';
+      return await workerFetch('/settings', { method: 'PUT', headers: headers, body: JSON.stringify(obj || {}) });
+    },
+
+    /* GET /payments (owner). */
+    listPayments: async function () {
+      const headers = await ownerTokenHeaders();
+      const data = await workerFetch('/payments', { headers: headers });
+      return data.payments || [];
+    },
+
+    /* POST /payments/review (owner) — approve/reject bukti pembayaran. */
+    reviewPayment: async function (id, approve) {
+      const headers = await ownerTokenHeaders();
+      headers['content-type'] = 'application/json';
+      return await workerFetch('/payments/review', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({ id: id, approve: !!approve })
+      });
+    },
+
+    /* GET /admin/licenses (owner) — key sudah di-mask di sisi Worker. */
+    listLicenses: async function () {
+      const headers = await ownerTokenHeaders();
+      return await workerFetch('/admin/licenses', { headers: headers });
+    },
+
+    generateImage: async function (opts) {
+      const workerEndpoint = requireEndpoint();
+      const imageConfig = A.api.imageConfig();
+      if (!imageConfig.enabled) {
+        throw new Error('Image model Worker belum aktif. Hubungkan image model di Worker (Owner Panel → Model & API) terlebih dahulu.');
+      }
+      const selectedModel = opts.model || 'worker-auto';
+      const selectedRoute = selectedModel.indexOf('::') > 0 ? selectedModel.split('::') : [];
+      const imageProvider = selectedRoute.length === 2 ? selectedRoute[0] : imageConfig.defaultProvider || '';
+      const imageModel = selectedRoute.length === 2
+        ? selectedRoute[1]
+        : selectedModel === 'worker-auto' ? '' : selectedModel;
+      const headers = Object.assign({ 'content-type': 'application/json' }, await authHeaders());
+      const res = await fetch(workerEndpoint + '/image', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({
+          prompt: opts.prompt, style: opts.style, ratio: opts.ratio,
+          provider: imageProvider,
+          model: imageModel,
+          mode: opts.mode || 'main'
+        })
+      });
+      const data = await res.json().catch(function () { return {}; });
+      if (!res.ok) {
+        const error = new Error(data.message || data.error || ('HTTP ' + res.status));
+        error.code = data.error || 'image_generation_failed';
+        throw error;
+      }
+      const url = data.url || (data.b64 ? 'data:image/png;base64,' + data.b64 : '');
+      if (!url) throw new Error('Worker tidak mengembalikan gambar.');
+      return { url: url, note: 'Rendered by Worker image model' };
     }
   };
 
-  function streamLocal(text, opts) {
-    return new Promise(function (resolve) {
-      const reduce = A.state.prefs.reduceMotion || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      if (reduce || !opts.onDelta) {
-        opts.onDelta && opts.onDelta(text);
-        resolve(text);
-        return;
-      }
-      let i = 0;
-      const step = function () {
-        if (opts.signal && opts.signal.aborted) { resolve(text.slice(0, i)); return; }
-        const size = 2 + Math.floor(Math.random() * 5);
-        const chunk = text.slice(i, i + size);
-        i += size;
-        if (chunk) opts.onDelta && opts.onDelta(chunk);
-        if (i >= text.length) { resolve(text); return; }
-        setTimeout(step, 8 + Math.random() * 10);
-      };
-      step();
-    });
-  }
-
-  /* =====================================================================
-     Local procedural image renderer (demo mode, always available)
-     ===================================================================== */
-  function renderLocalArt(prompt, style, ratio) {
-    const dims = {
-      '1:1': [768, 768], '16:9': [896, 504], '9:16': [504, 896], '4:3': [800, 600]
-    }[ratio || '1:1'] || [768, 768];
-    const W = dims[0], H = dims[1];
-    const canvas = document.createElement('canvas');
-    canvas.width = W; canvas.height = H;
-    const ctx = canvas.getContext('2d');
-
-    let h = 2166136261;
-    const seedStr = (prompt || '') + '|' + (style || '');
-    for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
-    const rnd = function () {
-      h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
-      return ((h >>> 0) / 4294967296);
-    };
-
-    const palettes = [
-      ['#0b1220', '#4d6bfe', '#ffd166', '#ff5c8a', '#f5f7ff'],
-      ['#0a1b2a', '#00c2ff', '#ffd166', '#ff5c8a', '#eaf6ff'],
-      ['#1a0b2e', '#a855f7', '#22d3ee', '#f472b6', '#f5f0ff'],
-      ['#2b0b12', '#ff2d55', '#ffb703', '#8ecae6', '#fff1f4'],
-      ['#0b1f16', '#10b981', '#a3e635', '#fbbf24', '#f0fff8']
-    ];
-    const pal = palettes[Math.floor(rnd() * palettes.length)];
-    const [bg, c1, c2, c3, light] = pal;
-    const deep = A.state.mode === 'deep';
-
-    // background
-    const g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, deep ? '#140309' : bg);
-    g.addColorStop(1, deep ? '#3a0714' : '#111a2e');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    // grid
-    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1;
-    const gap = Math.max(28, Math.round(W / 26));
-    for (let x = 0; x < W; x += gap) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y < H; y += gap) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-    // big shapes
-    for (let i = 0; i < 7; i++) {
-      const cx = rnd() * W, cy = rnd() * H;
-      const r = (0.12 + rnd() * 0.34) * Math.min(W, H);
-      ctx.globalAlpha = 0.18 + rnd() * 0.3;
-      ctx.fillStyle = [c1, c2, c3][i % 3];
-      if (i % 3 === 0) {
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-      } else if (i % 3 === 1) {
-        ctx.save(); ctx.translate(cx, cy); ctx.rotate(rnd() * Math.PI);
-        ctx.fillRect(-r / 2, -r / 2, r, r); ctx.restore();
-      } else {
-        ctx.beginPath(); ctx.moveTo(cx, cy - r / 2);
-        ctx.lineTo(cx + r / 2, cy + r / 2); ctx.lineTo(cx - r / 2, cy + r / 2);
-        ctx.closePath(); ctx.fill();
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    // robot cat silhouette
-    const catX = W * (0.28 + rnd() * 0.44), catY = H * 0.52;
-    const s = Math.min(W, H) * 0.14;
-    ctx.save();
-    ctx.translate(catX, catY);
-    ctx.fillStyle = deep ? '#ff2d55' : c1;
-    ctx.strokeStyle = '#0b1220'; ctx.lineWidth = Math.max(3, s * 0.05);
-    // ears
-    ctx.beginPath();
-    ctx.moveTo(-s * .95, -s * .35); ctx.lineTo(-s * .62, -s * 1.05); ctx.lineTo(-s * .18, -s * .55); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(s * .95, -s * .35); ctx.lineTo(s * .62, -s * 1.05); ctx.lineTo(s * .18, -s * .55); ctx.closePath(); ctx.fill(); ctx.stroke();
-    // head
-    roundRect(ctx, -s, -s * .55, s * 2, s * 1.55, s * .38); ctx.fill(); ctx.stroke();
-    // visor
-    ctx.fillStyle = '#0b1220';
-    roundRect(ctx, -s * .72, -s * .22, s * 1.44, s * .62, s * .28); ctx.fill();
-    // eyes
-    ctx.fillStyle = light;
-    ctx.beginPath(); ctx.arc(-s * .33, s * .09, s * .1, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(s * .33, s * .09, s * .1, 0, Math.PI * 2); ctx.fill();
-    // antenna
-    ctx.strokeStyle = '#0b1220'; ctx.lineWidth = Math.max(2, s * .04);
-    ctx.beginPath(); ctx.moveTo(0, -s * .55); ctx.lineTo(0, -s * 1.0); ctx.stroke();
-    ctx.fillStyle = c2; ctx.beginPath(); ctx.arc(0, -s * 1.1, s * .1, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-
-    // overlay title
-    const words = (prompt || 'ASYAAI').split(/\s+/).slice(0, 9);
-    let title = words.join(' ');
-    if (title.length > 52) title = title.slice(0, 52).trim() + '…';
-    ctx.fillStyle = 'rgba(6,10,20,.78)';
-    roundRect(ctx, 18, H - 126, W - 36, 108, 18); ctx.fill();
-    ctx.fillStyle = light;
-    const titleSize = Math.round(Math.min(W, H) * 0.038);
-    ctx.font = '800 ' + titleSize + 'px "Segoe UI", system-ui, sans-serif';
-    wrapText(ctx, title, 34, H - 92, W - 68, Math.round(titleSize * 1.18), 2);
-    ctx.fillStyle = c2;
-    ctx.font = '700 ' + Math.round(Math.min(W, H) * 0.024) + 'px "Segoe UI", system-ui, sans-serif';
-    ctx.fillText('ASYAAI • ' + (style || 'demo render'), 34, H - 30);
-
-    // corner badge
-    ctx.fillStyle = c3;
-    roundRect(ctx, W - 132, 20, 112, 34, 10); ctx.fill();
-    ctx.fillStyle = '#0b1220';
-    ctx.font = '800 15px "Segoe UI", system-ui, sans-serif';
-    ctx.fillText('DEMO RENDER', W - 122, 42);
-
-    return canvas.toDataURL('image/jpeg', 0.85);
-  }
-
-  function roundRect(ctx, x, y, w, h, r) {
-    r = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-  function wrapText(ctx, text, x, y, maxW, lineH, maxLines) {
-    const words = text.split(' ');
-    let line = '', lines = 0;
-    for (let i = 0; i < words.length; i++) {
-      const test = line + words[i] + ' ';
-      if (ctx.measureText(test).width > maxW && line) {
-        ctx.fillText(line.trim(), x, y + lines * lineH);
-        line = words[i] + ' ';
-        lines++;
-        if (lines >= maxLines) return;
-      } else line = test;
-    }
-    if (line) ctx.fillText(line.trim(), x, y + lines * lineH);
-  }
-
-  A.renderLocalArt = renderLocalArt;
 })();

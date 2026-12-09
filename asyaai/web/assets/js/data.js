@@ -8,39 +8,39 @@
   A.DEFAULT_TIERS = {
     FREE: {
       id: 'FREE', name: 'FREE', price: 0,
-      daily: 60000, perSend: 3000, images: 2, imageMax: 1,
+      daily: 100000, perSend: 10000, images: 2, imageMax: 1,
       tagline: 'Mulai tanpa login', featured: false,
       features: [
         'Identity SYS ASYAAI', 'Chat Context', 'Research DeepLearn', 'Scientology',
         'Struktur Data', 'Engineering Plan', 'Coding', 'Generate All',
-        'Tutorial & Referensi', 'Voice / Translate Auto'
+        'Tutorial & Referensi', 'Voice / Translate Auto', 'Import file teks ≤ 5MB'
       ]
     },
     PRO: {
-      id: 'PRO', name: 'PRO', price: 199000,
-      daily: 300000, perSend: 8000, images: 10, imageMax: 1,
+      id: 'PRO', name: 'PRO', price: 145000,
+      daily: 500000, perSend: 20000, images: 10, imageMax: 1,
       tagline: 'Untuk produktivitas harian', featured: true,
       features: [
         'Semua fitur FREE', 'DeepLearn', 'MachineLearn', 'Context Multiple',
-        'LLMs Integrasi', 'Generate IMG 10× / hari', 'Import File / IMG ≤ 45MB'
+        'LLMs Integrasi',         'Generate IMG 10× / hari', 'Import file ≤ 45MB'
       ]
     },
     VIP: {
-      id: 'VIP', name: 'VIP', price: 399000,
-      daily: 650000, perSend: 15000, images: 30, imageMax: 1,
-      tagline: 'Full power + draw 2D', featured: false,
+      id: 'VIP', name: 'VIP', price: 245000,
+      daily: 1000000, perSend: 20000, images: 30, imageMax: 1,
+      tagline: 'Full power + 2D / 3D rendering', featured: false,
       features: [
         'Semua fitur PRO', 'Coding Multilanguage', 'LLMs Integrated',
-        'Draw 2D Rendering', 'Generate IMG 30× / hari', 'Priority queue'
+        'Draw 2D & 3D Rendering', 'Generate IMG 30× / hari', 'Import file ≤ 45MB', 'Priority queue'
       ]
     },
     'DEEP-AI': {
-      id: 'DEEP-AI', name: 'DEEP-AI', price: 345000,
-      daily: 500000, perSend: 20000, images: 30, imageMax: 1,
+      id: 'DEEP-AI', name: 'DEEP-AI', price: 222000,
+      daily: 1000000, perSend: 20000, images: 30, imageMax: 1,
       tagline: 'Mode terisolasi • cyberlab', featured: false, isolated: true,
       features: [
         'Sesi dan konteks terisolasi', 'Cyberlab & Prompt Lab',
-        'Agent DEEP-AI khusus', 'Chat ASYAAI utama tidak termasuk'
+        'Agent DEEP-AI khusus', 'Import file ≤ 45MB', 'Chat ASYAAI utama tidak termasuk'
       ]
     }
   };
@@ -62,7 +62,7 @@
     { id: 'tutorial', name: 'Tutorial Step-by-Step', icon: 'book', tier: 'FREE', desc: 'Panduan praktik dengan contoh nyata, bukan teori.', prompt: '/tutorial ' },
     { id: 'research', name: 'Scientology & Deep Research', icon: 'search', tier: 'FREE', desc: 'Riset mendalam, bandingkan sumber, tarik kesimpulan.', prompt: 'Lakukan riset mendalam tentang ' },
     { id: 'steam', name: 'STEAM Reasoning', icon: 'flask', tier: 'FREE', desc: 'Masalah > Reason > Perhitungan > Result > Kesimpulan.', prompt: '/steam ' },
-    { id: 'image', name: 'Generate Image & Draw 2D', icon: 'image', tier: 'FREE', desc: 'Text-to-image, poster, concept art, 2D rendering.', prompt: '/image ' },
+    { id: 'image', name: 'Generate Image & Render', icon: 'image', tier: 'FREE', desc: 'Generate ilustrasi, poster, concept art, dan rendering.', prompt: '/image ' },
     { id: 'engineer', name: 'Engineer Plan & Real Engineer', icon: 'map', tier: 'FREE', desc: 'Rencana teknis, BOM, tahapan, risiko, dan estimasi.', prompt: '/plan ' },
     { id: 'coding', name: 'Coding Multilanguage', icon: 'code', tier: 'FREE', desc: 'Full code + struktur + tes + deploy di banyak bahasa.', prompt: '/code ' },
     { id: 'data', name: 'Struktur Data', icon: 'layers', tier: 'FREE', desc: 'Array, tree, graph, kompleksitas, dan implementasi.', prompt: 'Jelaskan struktur data ' },
@@ -77,7 +77,7 @@
     { id: 'fullstack', name: 'Generate Code Full + Deploy', icon: 'cloud', tier: 'FREE', desc: 'Full code, tes, lab, dan langkah deploy.', prompt: '/code full stack app: ' },
     { id: 'reference', name: 'Reference Source dari Browser', icon: 'external', tier: 'FREE', desc: 'Cari referensi dokumentasi resmi & contoh kode.', prompt: 'Carikan referensi resmi untuk ' },
     { id: 'voice', name: 'Voice / Translate Auto', icon: 'volume', tier: 'FREE', desc: 'Input suara, baca jawaban, terjemahan otomatis.', prompt: 'Terjemahkan dan jelaskan: ' },
-    { id: 'file', name: 'File Import', icon: 'upload', tier: 'FREE', desc: 'IMG/PDF/TXT maks 45MB. Video hanya Owner.', prompt: 'Analisis file yang saya lampirkan.' },
+    { id: 'file', name: 'File Import', icon: 'upload', tier: 'FREE', desc: 'Import file teks hingga 5MB (FREE) atau 45MB (paket berbayar).', prompt: 'Analisis file yang saya lampirkan.' },
     { id: 'followup', name: 'Saran Lanjutkan Chat', icon: 'arrow', tier: 'FREE', desc: '3 arahan relevan setelah jawaban berat.', prompt: '/lanjut' },
     { id: 'promptlab', name: 'Prompt Lab', icon: 'wand', tier: 'DEEP-AI', desc: 'Uji, bandingkan, dan optimasi prompt.', prompt: 'Optimalkan prompt ini: ' },
     { id: 'multi', name: 'Multitasking', icon: 'grid', tier: 'DEEP-AI', desc: 'Pecah satu tugas besar jadi alur paralel.', prompt: 'Pecah proyek ini menjadi tugas paralel: ' },
@@ -154,7 +154,7 @@
     ],
     cloud: [
       ['Cloudflare Workers Docs', 'https://developers.cloudflare.com/workers/'],
-      ['Supabase Docs', 'https://supabase.com/docs']
+      ['MDN Web Docs', 'https://developer.mozilla.org']
     ]
   };
 })();

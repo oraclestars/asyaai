@@ -2,7 +2,31 @@
 (function () {
   const A = (window.A = window.A || {});
   const S = function () { return A.store; };
+  const PAYMENT_RUNTIME_KEY = 'asyaai.payment.runtime.v1';
+  const PAYMENT_SENT_KEY = 'asyaai.payment.sent.v1';
   let revealed = false;
+
+  function paymentRuntimeId() {
+    let id = localStorage.getItem(PAYMENT_RUNTIME_KEY) || '';
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return id.toLowerCase();
+    if (!window.crypto || !window.crypto.getRandomValues) throw new Error('Perangkat ini tidak mendukung identitas runtime yang aman.');
+    const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    id = Array.from(bytes, function (byte) { return byte.toString(16).padStart(2, '0'); }).join('');
+    id = id.slice(0, 8) + '-' + id.slice(8, 12) + '-' + id.slice(12, 16) + '-' + id.slice(16, 20) + '-' + id.slice(20);
+    localStorage.setItem(PAYMENT_RUNTIME_KEY, id);
+    return id;
+  }
+
+  function paymentSubmissionNotice(success) {
+    A.modal({
+      title: success ? 'Terimakasih' : 'Maaf, server sibuk',
+      sub: success ? 'Terimakasih, tunggu/chat layanan di BSD' : 'Maaf, server sibuk',
+      body: success ? '<p class="fine">Bukti transaksi sudah diterima dan menunggu verifikasi.</p>' : '',
+      actions: [{ label: 'Tutup', kind: 'primary' }]
+    });
+  }
 
   function badgeClass(id) {
     if (id === 'PRO') return 'tier-pro';
@@ -39,16 +63,16 @@
         (!isLogin ? '<p class="fine" style="margin-top:-6px">Password minimal <b>8 karakter</b>, kombinasi huruf dan angka.</p>' : '') +
         '<button class="btn primary block" type="submit">' + (isLogin ? 'Masuk Manual' : 'Buat Akun FREE') + '</button>' +
         '</form>' +
-        (isLogin ? '<div class="section-head" style="margin-top:14px"><span>atau lanjut dengan</span></div>' +
-          '<button class="btn block oauth-google" data-oauth="google" style="margin-top:8px">' +
+        '<div class="section-head" style="margin-top:14px"><span>atau lanjut dengan</span></div>' +
+          '<button class="btn block oauth-google' + (GOOGLE_OAUTH_LIVE ? '' : ' is-disabled') + '" data-oauth="google" style="margin-top:8px"' + (GOOGLE_OAUTH_LIVE ? '' : ' title="Segera hadir — pakai email/password dulu"') + '>' +
           '<svg width="16" height="16" viewBox="0 0 48 48" style="vertical-align:-3px;margin-right:6px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.8-6.8C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.2C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.4-5.5l-7.7-6c-2.1 1.4-4.8 2.3-7.7 2.3-6.3 0-11.6-4-13.5-9.5l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>' +
-          'Masuk dengan Google (OAUTH)</button>' : '') +
+          'Masuk dengan Google (OAUTH)</button>' +
         '<p class="fine" style="margin-top:10px">' +
         (isLogin
           ? 'Belum punya akun? <a href="#" data-tab="register">Daftar gratis</a>.'
           : 'Dengan daftar kamu setuju data disimpan sesuai kebijakan BSD-SYBER.') +
         '</p>' +
-        (!A.state.api.endpoint ? '<p class="fine" style="margin-top:8px;opacity:.75">Mode demo lokal: owner <code>owner@bsd-syber.dev</code> / <code>bsd-syber</code>.</p>' : '');
+        (!A.state.api.endpoint ? '<p class="fine" style="margin-top:8px;opacity:.75">Layanan akun belum terhubung. Muat ulang halaman, lalu coba lagi.</p>' : '');
 
       body.querySelectorAll('[data-tab]').forEach(function (b) {
         b.addEventListener('click', function (e) {
@@ -58,7 +82,15 @@
         });
       });
       const oauthBtn = body.querySelector('[data-oauth="google"]');
-      if (oauthBtn) oauthBtn.addEventListener('click', function () { oauthGoogle(); });
+      if (oauthBtn) oauthBtn.addEventListener('click', function () {
+        // Tombol tetap tampil untuk visibilitas, fungsinya null sampai
+        // provider Google diaktifkan. Tidak ada redirect yang dijalankan.
+        if (!GOOGLE_OAUTH_LIVE) {
+          A.toast('Login Google segera hadir. Gunakan email/password dulu.', 'warn', 4200);
+          return;
+        }
+        oauthGoogle();
+      });
       body.querySelector('#authForm').addEventListener('submit', async function (e) {
         e.preventDefault();
         const f = e.target;
@@ -78,20 +110,22 @@
             }
             S().setRemoteSession(result.user, result.session, mode === 'login' ? 'manual-login' : 'manual-register');
             S().syncPayments();
-          } else {
+          } else if (A.api.canUseLocalDemo()) {
             const res = mode === 'login'
               ? S().login(email, password)
               : S().register(nameInput ? nameInput.value : '', email, password);
             if (!res.ok) { A.toast(res.message, 'bad'); return; }
+          } else {
+            throw new Error('Layanan akun sedang tidak terhubung. Muat ulang halaman, lalu coba lagi.');
           }
         } catch (error) {
-          A.toast(error.message || 'Login gagal. Periksa konfigurasi Supabase.', 'bad', 5000);
+          A.toast(error.message || 'Login gagal. Periksa koneksi server ASYAAI.', 'bad', 5000);
           return;
         } finally {
           submit.disabled = false;
         }
         closeModal();
-        A.toast(mode === 'login' ? 'Selamat datang kembali!' : 'Akun dibuat. Kamu dapat FREE 60.000 token/hari.', 'good');
+        A.toast(mode === 'login' ? 'Selamat datang kembali!' : 'Akun FREE aktif. Layanan tersedia.', 'good');
         afterAuth();
       });
     };
@@ -103,11 +137,19 @@
     });
   }
 
-  /* Google OAuth uses the Supabase Auth flow through the configured Worker. */
+  /* Google OAuth flow lewat Worker auth terkonfigurasi. */
+  // Matikan sementara: provider Google belum diaktifkan di dashboard.
+  // Set true setelah aktivasi untuk menghidupkan fungsinya.
+  const GOOGLE_OAUTH_LIVE = false;
   function oauthGoogle() {
     try {
       S().log('auth', 'oauth-start', 'google');
-      A.api.startGoogleAuth();
+      const attempt = A.api.startGoogleAuth();
+      if (attempt && typeof attempt.catch === 'function') {
+        attempt.catch(function (error) {
+          A.toast(error.message || 'Google OAuth belum aktif. Pakai login email/password dulu.', 'warn', 6000);
+        });
+      }
     } catch (error) {
       A.toast(error.message || 'Google OAuth belum dikonfigurasi.', 'bad', 5000);
     }
@@ -167,11 +209,21 @@
         S().logout();
         A.app.renderChrome();
       }
-      A.toast(error.message || 'Sesi Supabase tidak dapat diperbarui.', 'warn', 5000);
+      A.toast(error.message || 'Sesi tidak dapat diperbarui. Silakan masuk kembali.', 'warn', 5000);
     }
   }
 
   function afterAuth() {
+    // One trail entry per browser session, so the owner console shows real
+    // logins rather than every page refresh.
+    try {
+      if (A.state.user && A.state.user.id && !sessionStorage.getItem('asyaai.activity.login')) {
+        sessionStorage.setItem('asyaai.activity.login', '1');
+        A.api.activity('login', A.state.user.authProvider || 'manual');
+      }
+    } catch (error) {
+      console.warn('activity login skipped:', error.message);
+    }
     document.dispatchEvent(new CustomEvent('asyaai:auth'));
     if (S().membershipId() === 'DEEP-AI' && S().canDeep()) A.app.setMode('deep');
     applyWelcome();
@@ -226,24 +278,62 @@
   }
 
   /* ---------------- Payment modal ---------------- */
+  function confirmExternalPaymentRedirect(rawUrl, purpose) {
+    let url;
+    try { url = new URL(rawUrl); } catch (error) {
+      A.toast('Tautan pembayaran tidak valid.', 'bad');
+      return;
+    }
+    const host = url.hostname.toLowerCase();
+    const allowed = url.protocol === 'https:' &&
+      (host === 'lynk.id' || host.endsWith('.lynk.id') || host === 'sy1ah.pages.dev');
+    if (!allowed) {
+      A.toast('Tautan eksternal ditolak karena domain tidak tepercaya.', 'bad');
+      return;
+    }
+    A.confirm(
+      'Lanjut ke situs eksternal?',
+      'Kamu akan diarahkan ke ' + host + ' untuk ' + purpose + '. Pastikan halaman tujuan sesuai sebelum memasukkan data.',
+      function () { window.location.assign(url.href); },
+      'Lanjutkan',
+      false
+    );
+  }
+
   function paymentModal(tierId) {
     const tier = S().tierDef(tierId);
     if (!tier || !tier.price) { A.toast('Paket ini gratis. Kamu sudah bisa memakainya.', 'good'); return; }
-    if (!requireAuth('Login dulu untuk melakukan pembayaran.', function () { paymentModal(tierId); })) return;
+    if (!A.state.user) {
+      requireAuth('Login dulu untuk melakukan pembayaran.', function () { paymentModal(tierId); });
+      return;
+    }
 
     const pay = A.state.owner.pay;
     const methods = [];
     if (pay.qris) methods.push({ id: 'QRIS', label: 'QRIS' });
     if (pay.transfer) methods.push({ id: 'Transfer', label: 'Transfer Bank' });
     if (pay.lynk) methods.push({ id: 'Lynk.id', label: 'Lynk.id' });
-    if (pay.admin) methods.push({ id: 'Chat Admin', label: 'Chat Admin' });
+    if (pay.admin) methods.push({ id: 'Situs BSD-SYBER', label: 'Situs BSD-SYBER' });
     if (!methods.length) { A.toast('Metode pembayaran sedang nonaktif. Hubungi admin.', 'bad'); return; }
 
-    let method = methods[0].id;
+    let runtimeId;
+    let sentFromRuntime = false;
+    try {
+      runtimeId = paymentRuntimeId();
+      sentFromRuntime = localStorage.getItem(PAYMENT_SENT_KEY) === runtimeId;
+    } catch (error) {
+      console.error('Payment runtime storage unavailable:', error.message);
+      paymentSubmissionNotice(false);
+      return;
+    }
+
+    let method = methods.some(function (item) { return item.id === 'Lynk.id'; }) ? 'Lynk.id' : methods[0].id;
+    let selectedProof = null;
+    let sendingProof = false;
     const body = document.createElement('div');
     const render = function () {
       body.innerHTML =
-        '<div class="membership-guide"><b>Panduan aktivasi paket &amp; key</b><ol><li>Pilih metode pembayaran lalu kirim konfirmasi.</li><li>Tunggu owner memverifikasi pembayaran, atau daftar/login lalu masukkan license key pada <b>Akun → Membership</b> untuk aktivasi cepat.</li><li>Jangan kirim key atau data pembayaran di chat publik.</li></ol><a class="btn sm" href="' + A.esc(A.CONTACT_URL || 'https://sy1ah.pages.dev') + '" target="_blank" rel="noopener noreferrer">Hubungi / Info BSD-SYBER</a></div>' +
+        '<div class="membership-guide"><b>Panduan aktivasi paket &amp; key</b><ol><li>Pilih metode pembayaran lalu kirim konfirmasi.</li><li>Tunggu owner memverifikasi pembayaran, atau daftar/login lalu masukkan license key pada <b>Akun → Membership</b> untuk aktivasi cepat.</li><li>Jangan kirim key atau data pembayaran di chat publik.</li></ol><button type="button" class="btn sm" data-pay-external="' + A.esc(A.CONTACT_URL || 'https://sy1ah.pages.dev') + '" data-pay-purpose="membuka info BSD-SYBER">Kembali / Info BSD-SYBER</button></div>' +
         '<div class="kv"><span>Paket</span><b>' + A.esc(tier.name) + '</b></div>' +
         '<div class="kv"><span>Durasi</span><b>1 bulan</b></div>' +
         '<div class="kv" style="border-bottom:0"><span>Total</span><b class="pay-amount">' + A.fmtIDR(tier.price) + '</b></div>' +
@@ -253,23 +343,84 @@
         }).join('') +
         '</div>' +
         '<div id="payBody"></div>' +
-        '<p class="fine" style="margin-top:10px">Setelah konfirmasi, status pembayaran <b>pending</b> sampai diverifikasi Owner. Untuk aktivasi instan, gunakan license key.</p>';
+        '<label class="field" style="margin-top:12px"><span>Foto bukti transaksi (JPEG, PNG, atau WebP, maks. 5 MB)</span><input id="paymentProofFile" type="file" accept="image/jpeg,image/png,image/webp" ' + (sentFromRuntime || sendingProof ? 'disabled' : '') + ' /></label>' +
+        '<p class="fine" data-payment-proof-name>' + A.esc(selectedProof ? selectedProof.name : sentFromRuntime ? 'Bukti dari perangkat ini sudah pernah dikirim.' : 'Bukti akan dikirim satu kali dari perangkat ini.') + '</p>' +
+        '<button type="button" class="btn primary block" data-submit-payment ' + (sentFromRuntime || sendingProof ? 'disabled' : '') + '>' + (sendingProof ? 'Mengirim bukti…' : sentFromRuntime ? 'Bukti sudah dikirim' : 'Kirim bukti transaksi') + '</button>' +
+        '<p class="fine" style="margin-top:10px">Pengiriman berhasil akan tercatat sebagai pending sampai diverifikasi Owner.</p>';
 
       const pb = body.querySelector('#payBody');
+      const serverSettings = (A.state.owner.serverSettings || {});
+      const payBca = A.state.owner.payment_bca || serverSettings.payment_bca || 'BCA 1234567890';
+      const qrisPayload = A.state.owner.payment_qris || serverSettings.payment_qris || pay.qris;
       if (method === 'QRIS') {
         pb.innerHTML = '<div class="qr-box"></div><ol class="pay-steps"><li>Scan QR (demo) dengan aplikasi pembayaran.</li><li>Bayar sesuai nominal.</li><li>Tekan konfirmasi di bawah.</li></ol>';
-        pb.querySelector('.qr-box').appendChild(A.qrCanvas(pay.qris + '|' + tier.name + '|' + tier.price));
+        pb.querySelector('.qr-box').appendChild(A.qrCanvas(qrisPayload + '|' + tier.name + '|' + tier.price));
       } else if (method === 'Transfer') {
-        pb.innerHTML = '<div class="usage-box"><div class="kv"><span>Bank</span><b>BCA</b></div><div class="kv"><span>No. Rekening</span><b>1234567890</b></div><div class="kv"><span>Atas Nama</span><b>BSD-SYBER</b></div></div><ol class="pay-steps"><li>Transfer sesuai nominal.</li><li>Simpan bukti transfer.</li><li>Konfirmasi, lalu kirim bukti ke admin.</li></ol>';
+        pb.innerHTML = '<div class="usage-box"><div class="kv"><span>Rekening</span><b>' + A.esc(payBca) + '</b></div><div class="kv"><span>Atas Nama</span><b>BSD-SYBER</b></div></div><ol class="pay-steps"><li>Transfer sesuai nominal.</li><li>Simpan bukti transfer.</li><li>Konfirmasi, lalu gunakan situs BSD-SYBER di atas jika perlu menghubungi kami.</li></ol>';
       } else if (method === 'Lynk.id') {
-        pb.innerHTML = '<p class="fine">Halaman pembayaran resmi: <a href="' + A.esc(pay.lynkUrl) + '" target="_blank" rel="noopener">' + A.esc(pay.lynkUrl) + '</a></p><ol class="pay-steps"><li>Buka halaman Lynk.id.</li><li>Selesaikan pembayaran.</li><li>Kembali dan konfirmasi.</li></ol>';
+        pb.innerHTML = '<p class="fine">Halaman pembayaran resmi: <b>Lynk.id · bagasy1ahdev</b></p><button type="button" class="btn primary block" data-pay-external="' + A.esc(pay.lynkUrl) + '" data-pay-purpose="melakukan pembayaran via Lynk.id">Bayar melalui Lynk.id</button><p class="fine" style="margin-top:8px">Setelah selesai, kamu dapat kembali ke ASYAAI atau membuka situs utama.</p>';
       } else {
-        pb.innerHTML = '<p class="fine">Hubungi admin untuk pembayaran manual.</p><a class="btn block" href="https://wa.me/' + A.esc(pay.adminWa) + '" target="_blank" rel="noopener" style="margin-top:8px">Buka WhatsApp Admin</a>';
+        pb.innerHTML = '<p class="fine">Info kontak, e-commerce, dan blog author tersedia di situs BSD-SYBER.</p><button type="button" class="btn block" data-pay-external="' + A.esc(A.CONTACT_URL || 'https://sy1ah.pages.dev') + '" data-pay-purpose="membuka info kontak, e-commerce, dan blog">Buka situs BSD-SYBER</button>';
       }
 
       body.querySelectorAll('[data-m]').forEach(function (b) {
         b.addEventListener('click', function () { method = b.dataset.m; render(); });
       });
+      const proofInput = body.querySelector('#paymentProofFile');
+      if (proofInput) {
+        proofInput.addEventListener('change', function () {
+          const file = proofInput.files && proofInput.files[0];
+          if (file && file.size > 5 * 1024 * 1024) {
+            selectedProof = null;
+            proofInput.value = '';
+            A.toast('Ukuran foto bukti maksimal 5 MB.', 'bad');
+          } else {
+            selectedProof = file || null;
+          }
+          const name = body.querySelector('[data-payment-proof-name]');
+          if (name) name.textContent = selectedProof ? selectedProof.name : 'Pilih foto bukti transaksi.';
+        });
+      }
+      body.querySelectorAll('[data-pay-external]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          confirmExternalPaymentRedirect(button.dataset.payExternal, button.dataset.payPurpose || 'melanjutkan');
+        });
+      });
+      const submit = body.querySelector('[data-submit-payment]');
+      if (submit) {
+        submit.addEventListener('click', async function () {
+          if (sendingProof || sentFromRuntime) return;
+          if (!selectedProof) { A.toast('Pilih foto bukti transaksi terlebih dahulu.', 'warn'); return; }
+          if (!A.api.hasEndpoint() || !S().authSession() || !S().authSession().access_token) {
+            paymentSubmissionNotice(false);
+            return;
+          }
+          try {
+            localStorage.setItem(PAYMENT_SENT_KEY, runtimeId);
+          } catch (error) {
+            console.error('Payment submission lock could not be saved:', error.message);
+            paymentSubmissionNotice(false);
+            return;
+          }
+          sentFromRuntime = true;
+          sendingProof = true;
+          render();
+          try {
+            const result = await A.api.submitPaymentProof(tierId, method, runtimeId, selectedProof);
+            if (!result || result.ok !== true) throw new Error('Payment submission was not accepted.');
+            paymentSubmissionNotice(true);
+          } catch (error) {
+            console.warn('Payment proof submission failed:', error.message);
+            // Rollback lock agar user bisa mengirim ulang bukti dari perangkat ini.
+            try { localStorage.removeItem(PAYMENT_SENT_KEY); } catch (rollbackError) {}
+            sentFromRuntime = false;
+            paymentSubmissionNotice(false);
+            render();
+          } finally {
+            sendingProof = false;
+          }
+        });
+      }
     };
     render();
 
@@ -277,20 +428,7 @@
       title: 'Pembayaran ' + tier.name,
       sub: 'Ikuti panduan pembelian dan aktivasi key sebelum melanjutkan.',
       body: body,
-      actions: [
-        { label: 'Nanti', kind: 'ghost' },
-        {
-          label: 'Saya sudah bayar',
-          kind: 'primary',
-          onClick: function () {
-            const res = S().createPayment(tierId, method);
-            if (!res.ok) { A.toast(res.message, 'bad'); return false; }
-            A.toast('Pembayaran dicatat (pending). Owner akan memverifikasi.', 'good', 4500);
-            if (A.state.view === 'account') render();
-            return true;
-          }
-        }
-      ]
+      actions: [{ label: 'Nanti', kind: 'ghost' }]
     });
   }
 
@@ -310,9 +448,8 @@
       '<div class="meter ' + (pct >= 80 ? 'is-hot' : '') + '"><i style="width:' + (unlimited ? 100 : pct) + '%"></i></div>' +
       '<div class="u-line" style="margin-top:7px"><span class="fine">USAGE = ' + pctTxt + '</span><span class="fine">Reset ' + A.clock(reset) + ' WIB</span></div>' +
       (revealed
-        ? '<code>Token Terpakai: ' + (unlimited ? '∞' : A.fmtNum(used)) + ' / ' + (unlimited ? '∞' : A.fmtNum(lim)) +
-          ' | Sisa Token: ' + (unlimited ? '∞' : A.fmtNum(Math.max(0, lim - used))) + '</code>'
-        : '<div class="hidden-reveal">Token Terpakai: •••••••• / •••••••• <button class="mini-btn" data-act="reveal-usage" title="Tampilkan">' + A.icon('eye') + '</button></div>') +
+        ? '<code>Token Terpakai: ' + (unlimited ? '∞' : A.fmtNum(used)) + ' | Layanan: tersedia</code>'
+        : '<div class="hidden-reveal">Token Terpakai: •••••••• <button class="mini-btn" data-act="reveal-usage" title="Tampilkan">' + A.icon('eye') + '</button></div>') +
       '<div class="u-line" style="margin-top:8px"><span class="fine">Gambar hari ini</span><span class="fine">' + (isFinite(imgLim) ? imgUsed + ' / ' + imgLim : 'Unlimited') + '</span></div>' +
       '</div>';
   }
@@ -347,8 +484,8 @@
             }).join('') + '</div>' : '<p class="fine">Belum ada riwayat di mode ini.</p>') + '</section>';
         }).join('') +
         '<div class="icon-row" style="margin-top:10px"><button class="btn sm" data-act="export-chats">Export Chat (.txt)</button><button class="btn sm danger" data-act="clear-chats">Hapus Semua Chat</button></div></div>' +
-        '<div class="card"><h3>Owner?</h3><p>Login dengan akun owner untuk membuka panel harga, model, license, user, dan log.</p>' +
-        '<p class="fine" style="margin-top:8px">Akun demo owner ada di modal login.</p></div>' +
+        '<div class="card"><h3>LLM Gateway &amp; BYOK</h3><p>Hubungkan Worker, pilih auto-route provider, atau gunakan API key sendiri hanya selama sesi browser.</p>' +
+        '<button class="btn sm" style="margin-top:10px" data-go="gateway">Buka LLM Gateway</button></div>' +
         '</div>';
       bind(root);
       return;
@@ -399,13 +536,12 @@
       '<div class="card"><h3>Membership</h3>' +
       '<div class="kv"><span>Paket</span><b>' + A.esc(tierId === 'OWNER' ? 'OWNER' : tierId) + '</b></div>' +
       '<div class="kv"><span>Harga</span><b>' + (tierId === 'OWNER' ? '—' : A.fmtIDR(st.tierDef(tierId).price)) + '</b></div>' +
-      '<div class="kv"><span>Limit harian</span><b>' + (st.isUnlimited() ? 'Unlimited' : A.fmtNum(st.tierDef(tierId).daily) + ' token') + '</b></div>' +
-      '<div class="kv"><span>Max / kirim</span><b>' + (st.isUnlimited() ? 'Unlimited' : A.fmtNum(st.tierDef(tierId).perSend) + ' token') + '</b></div>' +
+      '<div class="kv"><span>Layanan</span><b>' + (st.isUnlimited() ? 'Unlimited' : 'Tersedia') + '</b></div>' +
       '<div class="kv"><span>Max gambar</span><b>' + (st.isUnlimited() ? 'Unlimited' : st.tierDef(tierId).images + '× / hari') + '</b></div>' +
       '<h4 style="margin:14px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Riwayat Pembayaran</h4>' +
       (myPayments.length
         ? myPayments.slice(0, 5).map(function (p) {
-          return '<div class="kv"><span>' + A.fmtDate(p.ts) + ' • ' + A.esc(p.method) + '</span><b style="color:' + (p.status === 'sukses' ? 'var(--good)' : p.status === 'gagal' ? 'var(--bad)' : 'var(--warn)') + '">' + A.esc(p.membership) + ' • ' + A.esc(p.status) + '</b></div>';
+          return '<div class="kv"><span>' + A.fmtDate(p.ts) + ' • ' + A.esc(p.method) + '</span><b style="color:' + (p.status === 'sukses' || p.status === 'approved' ? 'var(--good)' : p.status === 'gagal' || p.status === 'rejected' ? 'var(--bad)' : 'var(--warn)') + '">' + A.esc(p.membership) + ' • ' + A.esc(p.status) + '</b></div>';
         }).join('')
         : '<p class="fine">Belum ada pembayaran.</p>') +
       '<div class="icon-row" style="margin-top:12px"><button class="btn sm primary" data-go="pricing">Lihat Paket</button>' +
@@ -435,7 +571,7 @@
       '<button class="btn sm" data-act="logout-all">Logout Semua Device</button>' +
       '<button class="btn sm" data-act="export-data">Export Data</button>' +
       '</div>' +
-      '<p class="fine" style="margin-top:8px">Produksi: autentikasi & password diverifikasi di Worker + Supabase, bukan di frontend.</p></div>' +
+      '<p class="fine" style="margin-top:8px">Produksi: autentikasi & password diverifikasi di server ASYAAI, bukan di frontend.</p></div>' +
 
       /* history */
       '<div class="card"><h3>Riwayat & Aktivitas</h3>' +
@@ -510,7 +646,7 @@
       case 'register': authModal('register'); break;
       case 'logout':
         A.confirm('Logout?', 'Chat tetap tersimpan di perangkat ini, tapi sesi akun berakhir.', function () {
-          st.logout(); A.toast('Kamu sudah logout', 'good'); render(); afterAuth();
+          A.api.clearAllByok(); st.logout(); A.toast('Kamu sudah logout', 'good'); render(); afterAuth();
         }, 'Logout', true);
         break;
       case 'logout-all':
@@ -594,7 +730,7 @@
   function licenseModal(prefill) {
     const body = document.createElement('div');
     body.innerHTML =
-      '<label class="field"><span>License Key</span><input id="licKey" placeholder="ASYAAI-PRO-XXXX" value="' + A.esc(prefill || '') + '" autocomplete="off" /></label>' +
+      '<label class="field"><span>License Key</span><input id="licKey" placeholder="License key dari Owner" value="' + A.esc(prefill || '') + '" autocomplete="off" /></label>' +
       '<p class="fine">Satu key untuk satu akun. Key PRO/VIP berlaku 30 hari; DEEP-AI menambah mode terisolasi; OWNER membuka panel penuh.</p>';
     A.modal({
       title: 'Aktivasi License Key',
@@ -604,9 +740,14 @@
       actions: [
         { label: 'Batal', kind: 'ghost' },
         {
-          label: 'Aktifkan', kind: 'primary', onClick: function (box) {
+          label: 'Aktifkan', kind: 'primary', onClick: async function (box) {
             const key = box.querySelector('#licKey').value;
-            const res = S().activateLicense(key);
+            let res;
+            try { res = await activateLicense(key); }
+            catch (error) {
+              A.toast(error.message || 'Aktivasi license gagal.', 'bad', 5000);
+              return false;
+            }
             if (!res.ok) {
               A.toast(res.message, 'bad');
               if (res.needAuth) { authModal('register', 'Daftar dulu, lalu masukkan key yang sama.'); return true; }
@@ -620,6 +761,21 @@
         }
       ]
     });
+  }
+
+  async function activateLicense(key) {
+    if (A.state.api.endpoint) {
+      const result = await A.api.activateLicense(key);
+      const headers = await A.api.authHeaders();
+      const profile = await A.api.authProfile(headers.Authorization.slice(7));
+      S().setRemoteSession(profile, S().authSession(), 'license-activation');
+      S().syncPayments();
+      return { ok: true, membership: result.membership };
+    }
+    if (!A.api.canUseLocalDemo()) {
+      return { ok: false, message: 'Aktivasi license produksi memerlukan Worker URL.' };
+    }
+    return S().activateLicense(key);
   }
 
   function exportChats() {
@@ -659,6 +815,7 @@
     requireAuth: requireAuth,
     paymentModal: paymentModal,
     licenseModal: licenseModal,
+    activateLicense: activateLicense,
     applyWelcome: applyWelcome,
     afterAuth: afterAuth,
     restoreSupabaseSession: restoreSupabaseSession,

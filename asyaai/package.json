@@ -17,14 +17,19 @@
     "worker:deploy": "npm --prefix worker run deploy",
     "cap:add:android": "npx cap add android",
     "cap:sync": "npx cap sync",
-    "cap:open:android": "npx cap open android"
+    "cap:open:android": "npx cap open android",
+    "pages:dev": "npx -y wrangler pages dev web --compatibility-date=2026-01-01",
+    "pages:deploy": "node scripts/deploy-pages.js",
+    "pages:preview": "node scripts/deploy-pages.js --branch preview",
+    "owner:deploy": "node scripts/deploy-owner.js"
   },
   "devDependencies": {
     "@capacitor/android": "^6.2.0",
     "@capacitor/cli": "^6.2.0",
     "@capacitor/core": "^6.2.0",
     "electron": "^33.0.0",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "wrangler": "^4.0.0"
   },
   "build": {
     "appId": "dev.bsdsyber.asyaai",

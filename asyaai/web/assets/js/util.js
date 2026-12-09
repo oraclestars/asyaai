@@ -31,6 +31,9 @@
     copy: '<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
     check: '<path d="m4 12 5 5L20 6"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    maximize: '<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>',
+    restore: '<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>',
+    minimize: '<path d="M6 9l6 6 6-6"/>',
     trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6"/><path d="M10 11v6M14 11v6"/>',
     download: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
@@ -83,6 +86,12 @@
   A.icon = function (name, cls) {
     const p = P[name] || P.info;
     return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  };
+
+  /* Brand mark ASYAAI (sama dengan logo sidebar/hero) — dipakai avatar chat
+   * dan logo composer agar identitas visual konsisten di semua theme. */
+  A.brandMark = function () {
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50 32 10l22 40H44l-4-8H24l-4 8z" fill="currentColor"/><circle cx="32" cy="46" r="3" fill="currentColor"/></svg>';
   };
 
   A.hydrateIcons = function (root) {
@@ -235,7 +244,7 @@
       const l = (lang || '').trim();
       const body = code.replace(/\n$/, '');
       const previewAction = /^(html?|xhtml)$/i.test(l)
-        ? '<button type="button" data-preview-html aria-expanded="false" aria-label="Preview HTML">' + A.icon('eye') + '<span>Preview</span></button>'
+        ? '<button type="button" data-live-canvas aria-label="Live Canvas">' + A.icon('wand') + '<span>Live Canvas</span></button>'
         : '';
       blocks.push(
         '<div class="code-block"><div class="code-head"><span>' + A.esc(l || 'code') +
@@ -448,29 +457,144 @@
     return canvas;
   };
 
-  /* ---------------- Speech ---------------- */
-  A.speak = function (text) {
-    if (!('speechSynthesis' in window)) { A.toast('TTS tidak didukung browser ini', 'warn'); return; }
-    const clean = String(text).replace(/```[\s\S]*?```/g, ' kode ').replace(/[#*_>`|]/g, ' ').slice(0, 700);
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = 'id-ID'; u.rate = 1.02;
-    window.speechSynthesis.speak(u);
+  /* ---------------- Speech ----------------
+   * TTS: coba TTS server (POST /voice → audioBase64) dulu; gagal/tidak ada
+   * endpoint → fallback speechSynthesis browser.
+   * A.stopSpeaking() menghentikan keduanya; A.speaking() true saat masih
+   * memutar audio, dipakai tombol speaker untuk toggle play/stop.
+   */
+  let currentAudio = null;
+  let currentAudioStopped = false;
+
+  A.stopSpeaking = function () {
+    currentAudioStopped = true;
+    if (currentAudio) {
+      try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+      currentAudio = null;
+    }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   };
 
-  A.voiceInput = function (onText, onEnd) {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { A.toast('Voice input tidak didukung. Pakai Chrome/Edge.', 'warn'); return null; }
-    const rec = new SR();
-    rec.lang = 'id-ID'; rec.interimResults = false; rec.continuous = false;
-    rec.onresult = function (e) {
-      const t = Array.from(e.results).map(function (r) { return r[0].transcript; }).join(' ');
-      onText && onText(t);
+  A.speaking = function () {
+    if (currentAudio && !currentAudio.paused) return true;
+    return !!(('speechSynthesis' in window) && window.speechSynthesis.speaking);
+  };
+
+  A.speak = function (text, onEnded) {
+    const clean = String(text).replace(/```[\s\S]*?```/g, ' kode ').replace(/[#*_>`|]/g, ' ').slice(0, 700);
+    const finish = function () { if (typeof onEnded === 'function') onEnded(); };
+    const speakBrowser = function () {
+      if (currentAudioStopped) return;
+      if (!('speechSynthesis' in window)) { A.toast('TTS tidak didukung browser ini', 'warn'); finish(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'id-ID'; u.rate = 1.02;
+      u.onend = finish;
+      u.onerror = finish;
+      window.speechSynthesis.speak(u);
     };
-    rec.onerror = function () { A.toast('Voice input gagal. Cek izin mikrofon.', 'bad'); onEnd && onEnd(); };
-    rec.onend = function () { onEnd && onEnd(); };
-    try { rec.start(); } catch (e) { onEnd && onEnd(); }
-    return rec;
+    A.stopSpeaking();
+    currentAudioStopped = false;
+    if (A.api && A.api.speakServer && (A.state.api && A.state.api.endpoint)) {
+      A.api.speakServer(clean).then(function (data) {
+        if (!data || !data.audioBase64) throw new Error('TTS server tidak mengembalikan audio.');
+        if (currentAudioStopped) return;
+        currentAudio = new Audio('data:' + (data.mime || 'audio/mpeg') + ';base64,' + data.audioBase64);
+        currentAudio.onended = function () { currentAudio = null; finish(); };
+        return currentAudio.play();
+      }).catch(function (error) {
+        // Stop manual bukan kegagalan — jangan fallback ke browser TTS.
+        if (currentAudioStopped) return;
+        console.warn('TTS server gagal, fallback browser:', error && error.message);
+        speakBrowser();
+      });
+      return;
+    }
+    speakBrowser();
+  };
+
+  /* Voice input: rekam MediaRecorder (audio/webm, maks ~30 detik) lalu kirim
+   * ke Worker (POST /voice multipart). Jika gagal / 503 voice_not_configured,
+   * fallback ke SpeechRecognition browser. API callback tetap sama:
+   * A.voiceInput(onText, onEnd) → objek dengan .stop().
+   */
+  A.voiceInput = function (onText, onEnd) {
+    let finished = false;
+    const done = function () { if (!finished) { finished = true; onEnd && onEnd(); } };
+
+    const startBrowserRecognition = function () {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        const hint = (A.state.user && A.state.api.endpoint)
+          ? 'Voice input tidak didukung browser ini. Pakai Chrome/Edge.'
+          : 'Voice input butuh login (transkripsi server) atau browser Chrome/Edge.';
+        A.toast(hint, 'warn', 4200);
+        done();
+        return null;
+      }
+      const rec = new SR();
+      rec.lang = 'id-ID'; rec.interimResults = false; rec.continuous = false;
+      rec.onresult = function (e) {
+        const t = Array.from(e.results).map(function (r) { return r[0].transcript; }).join(' ');
+        onText && onText(t);
+      };
+      rec.onerror = function () { A.toast('Voice input gagal. Cek izin mikrofon.', 'bad'); done(); };
+      rec.onend = function () { done(); };
+      try { rec.start(); } catch (e) { done(); }
+      return rec;
+    };
+
+    const recordAndTranscribe = async function () {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        return startBrowserRecognition();
+      }
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (e) {
+        A.toast('Izin mikrofon ditolak.', 'bad');
+        done();
+        return null;
+      }
+      let recorder;
+      try {
+        recorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+      } catch (e) {
+        recorder = new MediaRecorder(stream);
+      }
+      const chunks = [];
+      recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      recorder.onstop = async function () {
+        stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+        const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+        if (!blob.size) { done(); return; }
+        try {
+          const data = await A.api.transcribeVoice(blob, (A.state.prefs && A.state.prefs.lang) || 'id');
+          const text = String((data && data.text) || '').trim();
+          if (text) onText && onText(text);
+          else A.toast('Suara tidak terdeteksi.', 'warn');
+          done();
+        } catch (err) {
+          // Gagal server (termasuk 503 voice_not_configured) → fallback browser.
+          startBrowserRecognition();
+        }
+      };
+      recorder.start();
+      // Hard cap 30 detik agar rekaman tidak menggantung.
+      setTimeout(function () {
+        try { if (recorder.state === 'recording') recorder.stop(); } catch (e) {}
+      }, 30000);
+      return {
+        stop: function () {
+          try { if (recorder.state !== 'inactive') recorder.stop(); } catch (e) {}
+        }
+      };
+    };
+
+    // Guest: server transcription needs a login (401) — skip straight to the
+    // browser recogniser so the mic button never produces a dead-end error.
+    if (A.state.api && A.state.api.endpoint && A.state.user) return recordAndTranscribe();
+    return startBrowserRecognition();
   };
 
   /* ---------------- Misc ---------------- */
@@ -484,6 +608,60 @@
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   };
+  /* ---------- Web Crypto (BYOK sealing) ----------
+   * The passphrase never leaves the device: it derives an AES-GCM key with
+   * PBKDF2, seals the provider key locally, and only the sealed blob is sent.
+   */
+  function bytesToB64(bytes) {
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary);
+  }
+  function b64ToBytes(value) {
+    const binary = atob(value);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+  A.crypto = {
+    available: function () {
+      return !!(window.crypto && crypto.subtle && crypto.subtle.deriveKey);
+    },
+    randomSalt: function () {
+      return bytesToB64(crypto.getRandomValues(new Uint8Array(16)));
+    },
+    deriveKey: async function (passphrase, salt, iterations) {
+      const base = await crypto.subtle.importKey(
+        'raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: b64ToBytes(salt),
+          iterations: Number(iterations) || 210000,
+          hash: 'SHA-256',
+        },
+        base,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    },
+    seal: async function (key, text) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const sealed = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(text)
+      );
+      return { ciphertext: bytesToB64(new Uint8Array(sealed)), iv: bytesToB64(iv) };
+    },
+    open: async function (key, ciphertext, iv) {
+      const plain = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToBytes(iv) }, key, b64ToBytes(ciphertext)
+      );
+      return new TextDecoder().decode(plain);
+    },
+  };
+
   A.sha256 = async function (text) {
     if (window.crypto && crypto.subtle) {
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
