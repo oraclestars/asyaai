@@ -295,11 +295,11 @@
       "freeTier": true
     },
     "github_models": {
-      "base": "https://models.inference.ai.azure.com",
+      "base": "https://models.github.ai/inference",
       "key": "GITHUB_MODELS_API_KEY",
       "protocol": "openai",
       "label": "GitHub Models",
-      "hint": "gpt-4o"
+      "hint": "openai/gpt-4o-mini"
     },
     "glhf": {
       "base": "https://glhf.chat/api/openai/v1",
@@ -398,20 +398,6 @@
       "protocol": "openai",
       "label": "StepFun",
       "hint": "step-2-16k"
-    },
-    "octoai": {
-      "base": "https://text.octoai.run/v1",
-      "key": "OCTOAI_API_TOKEN",
-      "protocol": "openai",
-      "label": "OctoAI",
-      "hint": "meta-llama-3.1-70b-instruct"
-    },
-    "anyscale": {
-      "base": "https://api.endpoints.anyscale.com/v1",
-      "key": "ANYSCALE_API_KEY",
-      "protocol": "openai",
-      "label": "Anyscale",
-      "hint": "meta-llama/Meta-Llama-3-70B-Instruct"
     },
     "avian": {
       "base": "https://api.avian.io/v1",
@@ -947,12 +933,6 @@
       "text"
     ],
     "stepfun": [
-      "text"
-    ],
-    "octoai": [
-      "text"
-    ],
-    "anyscale": [
       "text"
     ],
     "avian": [
