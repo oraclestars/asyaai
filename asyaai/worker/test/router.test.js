@@ -28,7 +28,7 @@ async function postChat(env, body, fetchMock) {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'CF-Connecting-IP': '203.0.113.1' },
       body: JSON.stringify(body)
-    }), { FREE_MODELS_ONLY: 'false', CHAT_GUEST_RPM: '1000', CHAT_GUEST_RPD: '100000', ...env }, { waitUntil: promise => promise }, {});
+    }), { FREE_MODELS_ONLY: 'false', CHAT_ROUTE_ROTATE: 'false', CHAT_GUEST_RPM: '1000', CHAT_GUEST_RPD: '100000', ...env }, { waitUntil: promise => promise }, {});
   } finally {
     globalThis.fetch = originalFetch;
   }

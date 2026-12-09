@@ -519,6 +519,7 @@
       '<label class="field"><span>Provider</span><select id="byokProvider">' + providers.map(function (provider) {
         return '<option value="' + A.esc(provider.id) + '">' + A.esc(provider.label) + '</option>';
       }).join('') + '</select></label>' +
+      '<p class="fine" id="byokEndpoint" style="margin-top:-6px"></p>' +
       '<label class="field"><span>Model ID dari provider</span><input id="byokModel" required placeholder="' + A.esc(providers[0].hint) + '" autocomplete="off" /></label>' +
       '<label class="field"><span>API key (disegel di browser)</span><input id="byokKey" type="password" required autocomplete="new-password" spellcheck="false" placeholder="Tempel key provider sekali" /></label>' +
       '<label class="field"><span>Passphrase BYOK (minimal 8 karakter)</span><input id="byokPass" type="password" required minlength="8" autocomplete="new-password" spellcheck="false" placeholder="Hanya kamu yang tahu" /></label>' +
@@ -541,10 +542,24 @@
 
     const providerSelect = $('byokProvider');
     const modelField = $('byokModel');
-    if (providerSelect && modelField) providerSelect.addEventListener('change', function () {
-      const selected = providers.find(function (provider) { return provider.id === providerSelect.value; });
-      if (selected) modelField.placeholder = selected.hint;
-    });
+    const endpointNote = $('byokEndpoint');
+    const endpoints = gatewayConfig && gatewayConfig.provider_endpoints || {};
+    const keyEnvs = {};
+    providers.forEach(function (provider) { keyEnvs[provider.id] = provider.apiKeySecret || (provider.requiresApiKey ? '(server secret)' : 'keyless'); });
+    function showEndpoint(id) {
+      if (!endpointNote) return;
+      const base = endpoints[id];
+      const envName = keyEnvs[id];
+      endpointNote.textContent = 'Endpoint: ' + (base || 'mengikuti konfigurasi server') + '  •  Key server: ' + envName;
+    }
+    if (providerSelect && modelField) {
+      showEndpoint(providerSelect.value);
+      providerSelect.addEventListener('change', function () {
+        const selected = providers.find(function (provider) { return provider.id === providerSelect.value; });
+        if (selected) modelField.placeholder = selected.hint;
+        showEndpoint(providerSelect.value);
+      });
+    }
 
     const form = $('byokForm');
     if (form) form.addEventListener('submit', async function (event) {

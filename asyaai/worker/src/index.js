@@ -154,6 +154,7 @@ export default {
             llm_sources: (appSettings && appSettings.free_catalog && Array.isArray(appSettings.free_catalog.llm_sources))
               ? appSettings.free_catalog.llm_sources
               : [],
+            provider_endpoints: publicProviderEndpoints(pubEnv),
             capabilities: CAPABILITIES,
             image: publicImageConfig(env),
             features: { ownerPanel: env.OWNER_PANEL_ENABLED === 'true' }
@@ -339,6 +340,18 @@ function publicProviderList(env) {
         ? 'all'
         : (PROVIDER_CONFIG.access.freeChatModels[id] || []).length ? 'free-tier-allowlist' : 'blocked'
     }));
+}
+
+function publicProviderEndpoints(env) {
+  const out = {};
+  for (const id of Object.keys(PROVIDERS)) {
+    const config = PROVIDERS[id];
+    if (config.baseEnv) continue;
+    const override = env['PROVIDER_BASE_' + id.toUpperCase()];
+    const base = (typeof override === 'string' && override.trim()) ? override.trim() : config.base;
+    if (base) out[id] = base;
+  }
+  return out;
 }
 
 function configuredImageModels(env) {
@@ -563,6 +576,16 @@ function settingsEnv(settings, env) {
       const m = models[tier];
       if (typeof m === 'string' && m.trim()) {
         out['MODEL_' + tier] = m.trim();
+      }
+    }
+  }
+  // Override base URL provider dari Owner (app_settings.provider_bases).
+  const bases = settings.provider_bases;
+  if (bases && typeof bases === 'object') {
+    for (const pid of Object.keys(bases)) {
+      const base = bases[pid];
+      if (PROVIDERS[pid] && typeof base === 'string' && base.trim()) {
+        out['PROVIDER_BASE_' + pid.toUpperCase()] = base.trim();
       }
     }
   }
@@ -1318,7 +1341,8 @@ async function handleChat(request, env, ctx, cors, appSettings) {
   // hidup di rantai (fallback tetap jalan bila route awal gagal). Acak per
   // request, bukan counter isolate — isolate baru selalu mulai dari 0.
   // Route pilihan user dan BYOK selalu dicoba lebih dulu tanpa rotasi.
-  if (!byok && (!preferredModel || preferredModel === 'auto' || preferredModel === 'custom') && routes.length > 1) {
+  if (!byok && (!preferredModel || preferredModel === 'auto' || preferredModel === 'custom') &&
+    routes.length > 1 && routeEnv.CHAT_ROUTE_ROTATE !== 'false') {
     const start = Math.floor(Math.random() * routes.length);
     routes = routes.slice(start).concat(routes.slice(0, start));
   }
@@ -1331,7 +1355,7 @@ async function handleChat(request, env, ctx, cors, appSettings) {
         temperature: typeof body.temperature === 'number' ? Math.min(2, Math.max(0, body.temperature)) : 0.7,
         maxTokens: Math.min(Number(env.MAX_OUTPUT || 4096), tier.perSend, remainingTokens),
         stream: true
-      }, env, request.signal);
+      }, routeEnv, request.signal);
       if (response.ok) {
         upstream = response;
         selectedRoute = route;
@@ -1455,7 +1479,8 @@ function validateByok(input, env) {
 
 function providerBase(provider, env) {
   const config = PROVIDERS[provider];
-  let base = config.baseEnv ? env[config.baseEnv] : config.base;
+  const override = env['PROVIDER_BASE_' + provider.toUpperCase()];
+  let base = config.baseEnv ? env[config.baseEnv] : (typeof override === 'string' && override.trim() ? override.trim() : config.base);
   if (config.accountIdEnv) {
     const accountId = String(env[config.accountIdEnv] || '');
     if (!/^[a-f0-9]{32}$/i.test(accountId)) throw new Error(config.accountIdEnv + ' must be a 32-character Cloudflare Account ID.');

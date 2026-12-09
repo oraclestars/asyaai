@@ -1,5 +1,5 @@
 /* ASYAAI — service worker (app shell cache) */
-const CACHE = 'asyaai-v20261209061406';
+const CACHE = 'asyaai-v20261209062724';
 const SHELL = [
   './',
   './index.html',
