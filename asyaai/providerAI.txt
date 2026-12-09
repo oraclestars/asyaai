@@ -1,0 +1,301 @@
+No	Provider	Kategori	Free Tier / Limit	Login	Phone	Tipe	Sumber
+1	Google Gemini API (AI Studio)	Chat / Agent	5–15 RPM; 20–1.500 RPD; Flash, Flash-Lite, Pro (terbatas), embeddings, TTS	Google	No	LLM, Vision, Embedding	https://ai.google.dev/gemini-api/docs/rate-limits
+2	Cloudflare Workers AI	Chat / Agent	10.000 Neurons/hari (reset 00:00 UTC)	Email	No	LLM, Image, Embedding	https://developers.cloudflare.com/workers-ai/platform/pricing/
+3	OpenRouter	Chat / Agent	20 RPM; 50 RPD (:free models; 16 berputar)	Google/GitHub	No	LLM (multi-provider)	https://openrouter.ai/docs/api-reference/limits
+4	Z.AI (Zhipu / GLM)	Chat / Agent	GLM-4.5-Flash, GLM-4.7-Flash, GLM-4.6V-Flash gratis permanen	Email	No	LLM, Vision	https://docs.z.ai/guides/overview/pricing
+5	Requesty	Chat / Agent	200 RPD shared across 12+ free models	Email	No	LLM	https://router.requesty.ai/v1
+6	NovAI	Chat / Agent	5 RPM; 10 RPD across 5 free models	Email	No	LLM, Image, Video	https://aiapi-pro.com/v1
+7	cheapllm.shop	Chat / Agent	Beta: tanpa rate limit; setelah beta min. 5.000 input + 1.000 output token/jam	Email	No	LLM	https://cheapllm.shop/v1
+8	Runcrate	Chat / Agent	Free usage reset setiap Senin (per workspace)	GitHub	No	LLM	https://api.runcrate.ai/v1
+9	LLM7.io	Chat / Agent	15–30 RPM anonymous; 30+ model; 1M context	No	No	LLM	https://llm7.io
+10	Kilo Code / Kilo Code (agent)	Chat / Agent; Code / IDE	~200 req/jam; free auto-router	No	No	LLM, Code, Code agent	https://kilocode.ai
+11	Pollinations Text / Pollinations Image	Chat / Agent; Image	1 req/15 detik (~4 RPM); 100 balasan/hari	No	No	LLM, Image	https://pollinations.ai
+12	AI Horde	Chat / Agent	Crowdsourced; anonymous key 0000000000; tanpa batas keras	No	No	LLM, Image	https://aihorde.net
+13	OVHcloud AI Endpoints / OVHcloud SDXL / OVH Whisper / NVIDIA Riva TTS / Qwen3Guard	Chat / Agent; Image; Speech; Moderation	2 RPM anonim per model; 10 model gratis (termasuk Qwen2.5-VL-72B)	No	No	LLM, Vision, TTS, Image, STT, Moderation	https://endpoints.ai.cloud.ovh.net
+14	ModelScope	Chat / Agent	2.000 RPD; 55 model gratis	Email	No	LLM	https://modelscope.cn
+15	SiliconFlow	Chat / Agent	1.000 RPM; 50K TPM; Qwen3-8B gratis	Email	No	LLM	https://siliconflow.com
+16	IBM watsonx	Chat / Agent	2 RPS (~120 RPM); 300K token/bulan	Email	No	LLM	https://ibm.com/watsonx
+17	Kluster AI	Chat / Agent	DeepSeek-R1 gratis (limit tidak dipublikasikan)	Email	No	LLM	https://kluster.ai
+18	Ollama Cloud	Chat / Agent	1 konkuren; session caps 5 jam; 400+ model	Email	No	LLM	https://ollama.com
+19	Glhf.chat	Chat / Agent	Unlimited untuk model gratis; 131K context	Email	No	LLM	https://glhf.chat
+20	Perplexity	Research	Basic unlimited; Pro Search terbatas	Google/No	No	LLM, Search	https://perplexity.ai
+21	You.com	Research	Free tier untuk search + AI	Email	No	LLM, Search	https://you.com
+22	Phind	Research	Free developer search	No	No	LLM, Code	https://phind.com
+23	Kimi	Research	Free; context sangat panjang	Google/Email	No	LLM	https://kimi.com
+24	LMArena	Research	Free; bandingkan 40+ model	Google/No	No	LLM benchmark	https://lmarena.ai
+25	DeepSeek Web	Chat / Agent	Nyaris tanpa batas; free	Email	No	LLM	https://chat.deepseek.com
+26	Duck.ai	Chat / Agent	Anonymous relay; GPT-4o mini, Claude, Llama	No	No	LLM	https://duck.ai
+27	Pi AI	Chat / Agent	Unlimited; free	No	No	LLM	https://pi.ai
+28	Venice AI	Chat / Agent	Free; privacy-focused	No	No	LLM, Image	https://venice.ai
+29	Z.ai Chat	Chat / Agent	GLM-5/4.7; free	No	No	LLM	https://chat.z.ai
+30	Microsoft Copilot	Chat / Agent	Anonymous web; free	No	No	LLM	https://copilot.microsoft.com
+31	ChatGPT Guest	Chat / Agent	Guest chat; history tidak tersimpan	No	No	LLM	https://chatgpt.com
+32	Hugging Face Inference	Chat / Agent	$0.10/bulan credit; ribuan model	Email	No	LLM, Embedding, Image	https://huggingface.co/docs/api-inference
+33	Together AI	Chat / Agent	Free tier terbatas (100+ open model)	Email	No	LLM, Image	https://together.ai
+34	Alibaba DashScope	Chat / Agent	100M+ token gratis untuk pengguna baru (Qwen)	Email	No	LLM	https://dashscope.aliyun.com
+35	SambaNova	Chat / Agent	20 RPM; 20 RPD; 200K TPD	Email	No	LLM	https://cloud.sambanova.ai
+36	Cerebras	Chat / Agent	1M token/hari per model; 5 req/menit	Email	No	LLM	https://inference.cerebras.ai
+37	GitHub Models	Chat / Agent	10–15 RPM; 50–150 RPD; GPT-4o-mini, Llama	GitHub	No	LLM	https://docs.github.com/en/github-models
+38	Free.ai / Free.ai Coder	Chat / Agent; Code / IDE	30.000 token/hari; 400+ tools; 60 RPM	No	No	LLM, Code agent	https://free.ai
+39	FreeAIapikey	Chat / Agent	100K token/hari; 9 model	Email	No	LLM	https://freeaiapikey.com
+40	aix-ai	Code / IDE	4 provider gratis; no API key	No	No	Code agent	https://www.npmjs.com/package/aix-ai
+41	clai (@pentoshi/clai)	Code / IDE	Keyless Free gateway; 50 req/hari (built-in); multi-provider stacking	No	No	Code, Pentest agent	https://www.npmjs.com/package/@pentoshi/clai
+42	Vibe Hacker	Code / IDE	50 req/hari (built-in); 13 provider free-tier	No	No	Code, Cybersecurity	https://www.npmjs.com/package/vibehacker
+43	opencode	Code / IDE	Free models: mimo-v2.6-flash, nemotron-3.5-super-vl-120b	Email	No	Code agent	https://opencode.ai
+44	Kiro	Code / IDE	Free OAuth models: Claude Sonnet 4/4.5, deepseek-v3.2, glm-5	Google/Email	No	Code agent	https://kiro.dev
+45	Freebuff	Code / IDE	Free models: deepseek-v4.1-flash, mimo-v2.6-flash	Email	No	Code agent	https://freebuff.com
+46	Gemini CLI	Code / IDE	1.000 req/hari	Google	No	Code agent	https://github.com/google-gemini/gemini-cli
+47	Gemini Code Assist	Code / IDE	180.000 completion/bulan; 240 chat/hari	Google	No	Code assistant	https://codeassist.google
+48	Antigravity IDE	Code / IDE	Free AI IDE; 5 agent paralel	Google	No	Code agent	https://antigravity.google
+49	Amazon Q Developer	Code / IDE	Unlimited inline completions	AWS Builder ID	No	Code assistant	https://aws.amazon.com/q/developer
+50	Qoder	Code / IDE	Free OAuth; no credit card	Google	No	Code agent	https://qoder.com
+51	Cline	Code / IDE	Open-source agent; free	Email	No	Code agent	https://cline.bot
+52	AlphaCode	Code / IDE	Built-in free model; 40+ tools	No	No	Code agent	https://alphacode.ai
+53	Ptero	Code / IDE	Multi-model; free	No	No	Code agent	https://ptero.ai
+54	OpenCode Zen	Code / IDE	Free coding models	Email	No	Code agent	https://opencode.ai/zen
+55	Sourcegraph Cody	Code / IDE	Free tier	Email	No	Code assistant	https://sourcegraph.com/cody
+56	Codeium	Code / IDE	Free tier	Email	No	Code assistant	https://codeium.com
+57	Blackbox AI	Code / IDE	Free tier	Email	No	Code assistant	https://blackbox.ai
+58	VLM Run Gateway	Vision	Free alpha; no signup; OpenAI-compatible VLM/OCR/ViT	No	No	Vision, OCR	https://vlm.run/gateway
+59	three.ws vision-mcp	Vision	Free NVIDIA NIM vision; no key required	No	No	Vision	https://www.npmjs.com/package/@three-ws/vision-mcp
+60	mcp-glm-ocr	Vision	Free GLM-4.6V-Flash (input/output gratis)	Email	No	OCR, Vision	https://pypi.org/project/mcp-glm-ocr
+61	CamAI	Vision	Free; GPT-4V based	No	No	Vision	https://camai.ai
+62	SmartLens AI	Vision	Free; GPT-4 Vision	No	No	Vision	https://smartlens.ai
+63	FindOutMy	Vision	19 free tools (age, color season, body type)	No	No	Vision	https://findoutmy.ai
+64	Image Describer	Vision	Free; image to text	No	No	Vision	https://imagedescriber.ai
+65	Chat with Image	Vision	Unlimited; upload & ask	No	No	Vision	https://imastudio.com
+66	Lens (Chrome)	Vision	100% on-device	No	No	Vision	https://lens.google
+67	The Eye	Vision	10 interpretation themes; on-device	No	No	Vision	https://theeye.ai
+68	Core AI Widget	Vision	On-device Apple Intelligence	No	No	Vision	https://apple.com
+69	MiniCPM-V 4.6	Vision	Public free API key; image/video understanding	No	No	Vision	https://github.com/OpenBMB/MiniCPM-V/blob/main/docs/api.md
+70	Veida AI	Image	4 credit/client (~1 gambar); 30 credit/IP/hari (~7 gambar); 1K watermark	No	No	Image	https://veida.ai
+71	Kavel AI	Image	15 credit gratis; ~6 gambar/IP/hari; watermarked	No	No	Image	https://kavel.ai
+72	Cloudflare FLUX	Image	~500 gambar/hari (dari 10K Neurons)	Email	No	Image	https://developers.cloudflare.com/workers-ai/models/
+73	Whisk (Google Labs)	Image / Design	Free experiment; text-to-image	Google	No	Image, Design	https://labs.google/fx/tools/whisk
+74	Bing Image Creator	Image	Free; DALL-E	Microsoft	No	Image	https://bing.com/create
+75	Leonardo AI	Image / Design	Daily free credits	Google/Email	No	Image	https://leonardo.ai
+76	Recraft V3	Image / Design	Free tier	Google/Email	No	Image	https://recraft.ai
+77	Playground (Muse)	Image	3 generasi/bulan	No	No	Image	https://playground.com
+78	Craiyon	Image	Unlimited; watermarked	No	No	Image	https://craiyon.com
+79	Vheer	Image	Unlimited; watermark-free exports	No	No	Image	https://vheer.com
+80	Raphael AI	Image	Unlimited; Flux.1-Dev	No	No	Image	https://raphael.app
+81	Goblin AI	Image	Unlimited; 30+ model	No	No	Image	https://goblin.ai
+82	FreeGPT2	Image	Unlimited; GPT Image 2	No	No	Image	https://freegpt2.com
+83	Imagefree	Image	Unlimited instant	No	No	Image	https://imagefree.ai
+84	Aitubo	Image	Unlimited AI art	No	No	Image	https://aitubo.ai
+85	Perchance Image	Image	Unlimited; multiple style	No	No	Image	https://perchance.org/ai-text-to-image-generator
+86	Deepgram	Speech	$200 kredit (no card, no expiration)	Email	No	STT, TTS	https://deepgram.com/pricing
+87	AssemblyAI	Speech	$50 kredit (no card)	Email	No	STT	https://assemblyai.com
+88	Speechmatics	Speech	8 jam/bulan; batch mode	Email	No	STT	https://speechmatics.com
+89	ElevenLabs	Speech	Free monthly allowance; STT + voice design	Email	No	TTS	https://elevenlabs.io
+90	Fish Audio	Speech	App free plan; eval only	Email	No	TTS	https://fish.audio
+91	Camb.ai	Speech	Free plan; Hydra beta (request access)	Email	No	Speech-to-speech	https://camb.ai
+92	Rime	Speech	Free tier	Email	No	TTS	https://rime.ai
+93	VoiceCafe-TTS	Speech	Free; no registration; 650+ suara	No	No	TTS	https://github.com/Raincarnator/VoiceCafe-TTS
+94	Puter.js TTS/STT	Speech	Free access; no API key	No	No	TTS, STT	https://developer.puter.com
+95	Gemini TTS	Speech	Termasuk free tier (model tertentu)	Google	No	TTS	https://ai.google.dev/gemini-api/docs
+96	FreeAudioToText.com	Speech	Unlimited; no API key for basic MCP	No	No	STT	https://freeaudiototext.com
+97	Voyage AI	Embedding / Rerank	200M token gratis (one-time per model); no card	Email	No	Embedding, Rerank	https://docs.voyageai.com/docs/pricing
+98	Jina AI	Embedding / Rerank	100 RPM; 100K TPM; 10M token gratis (one-time)	Email	No	Embedding, Rerank	https://jina.ai/embeddings/
+99	LightweightEmbeddings	Embedding	5 RPS (burst 20); 200/menit; 50.000/hari	No	No	Embedding	https://github.com/lh0x00/lightweight-embeddings
+100	Pinecone Inference	Embedding / Rerank	5M token/bulan (embedding); 500 req/bulan (rerank)	Email	No	Embedding, Rerank	https://pinecone.io/pricing
+101	Mixedbread	Rerank	Free tier terbatas (rerank)	Email	No	Rerank	https://mixedbread.ai
+102	OCR.space	OCR / Document	25.000 konversi/bulan (Engine 1&2) + 2.500 Engine 3	Email	No	OCR	https://ocr.space/OCRAPI
+103	Optiic OCR	OCR	Free REST API; rate limit generous	Email	No	OCR	https://optiic.dev
+104	Free OCR API (open-source)	OCR	Tanpa rate limit; no API key	No	No	OCR	https://github.com/subhadeeproy3902/ocr
+105	LlamaParse (LlamaCloud)	OCR / Document	10.000 kredit/bulan (~10.000 halaman)	Email	No	Document parsing	https://www.llamaindex.ai/pricing
+106	Unstructured	Document	15.000 halaman/bulan (reset bulanan)	Email	No	Document parsing	https://unstructured.io/pricing
+107	SafetyGates	Moderation	1.000 req/hari; no credit card	Email	No	Moderation	https://sg-api.cyclecore.ai/signup
+108	OpenAI Moderation API	Moderation	Free untuk pengguna OpenAI API	Email	No	Moderation	https://api.openai.com/v1/moderations
+109	Biocentral	Scientific / Biology	Free embedding-based protein predictions API	Email	No	Protein prediction	https://biocentral.ai
+110	Benchling.ai	Scientific / Biology	Free predictions; no credit card	Email	No	Biomedis	https://benchling.com
+111	bioinfor-claw	Scientific / Biology	Free hosted instance; 24 analyses/day; no API key	No	No	Bioinformatika	https://bioinfor-claw.onrender.com
+112	NVIDIA BioNeMo	Scientific / Biology	Free prototyping via NIM	Email	No	Biomedis	https://build.nvidia.com
+113	PubMed / NCBI E-utilities	Scientific / Biology	3 req/detik (10 req/detik dengan key gratis)	No	No	Biomedical literature	https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
+114	UniProt API	Scientific / Biology	No API key required; fair use	No	No	Protein data	https://rest.uniprot.org
+115	RCSB PDB API	Scientific / Biology	No API key required; fair use	No	No	Protein structure	https://data.rcsb.org
+116	AlphaFold DB	Scientific / Biology	No API key required; fair use	No	No	Protein structure	https://alphafold.ebi.ac.uk
+117	PubChem API	Scientific / Biology	No API key required; fair use	No	No	Compound data	https://pubchem.ncbi.nlm.nih.gov
+118	ChEMBL API	Scientific / Biology	No API key required; fair use	No	No	Bioactivity data	https://www.ebi.ac.uk/chembl
+119	Ensembl REST API	Scientific / Biology	No authentication required	No	No	Genomic data	https://rest.ensembl.org
+120	ClinicalTrials.gov API	Scientific / Biology	No API key required; fair use	No	No	Clinical trials	https://clinicaltrials.gov/api
+121	OpenFDA API	Scientific / Biology	No API key required; optional key raises limit	No	No	FDA data	https://open.fda.gov
+122	STRING API	Scientific / Biology	No API key required; fair use	No	No	Protein interactions	https://string-db.org
+123	Reactome API	Scientific / Biology	No API key required; fair use	No	No	Pathway data	https://reactome.org
+124	InterPro API	Scientific / Biology	No API key required; fair use	No	No	Protein families	https://www.ebi.ac.uk/interpro
+125	QuickGO API	Scientific / Biology	No API key required; fair use	No	No	Gene ontology	https://www.ebi.ac.uk/QuickGO
+126	HPO API	Scientific / Biology	No API key required; fair use	No	No	Phenotype data	https://hpo.jax.org
+127	GEO API	Scientific / Biology	No API key required; fair use	No	No	Gene expression	https://www.ncbi.nlm.nih.gov/geo
+128	OpenAlex	Research	10 req/detik; 100K/hari	No	No	Academic literature	https://openalex.org
+129	Crossref	Research	50 req/detik (polite pool)	No	No	Metadata akademik	https://crossref.org
+130	Semantic Scholar	Research	100 req/5 menit (dengan key gratis)	Email	No	Paper graph, sitasi	https://semanticscholar.org
+131	arXiv API	Research	3 req/detik	No	No	Preprint	https://arxiv.org/help/api
+132	CORE	Research	10 req/detik (butuh key gratis)	Email	No	Open access paper	https://core.ac.uk
+133	DOAJ	Research	Tanpa batas ketat	No	No	Jurnal open access	https://doaj.org
+134	ORCID	Research	24 req/detik	No	No	Profil peneliti	https://orcid.org
+135	Internet Archive	Research	Fair use	No	No	Arsip web	https://archive.org
+136	Wikipedia API	Research	Unlimited	No	No	Ensiklopedia	https://wikipedia.org
+137	Tavily	Research	1.000 credit/bulan	Email	No	Search untuk agent	https://tavily.com
+138	Firecrawl Keyless	Research / Internet	1.000 credit/bulan; no account, no API key, no card	No	No	Web search, page fetch	https://firecrawl.dev
+139	ParallelSearch MCP	Research / Internet	Free web search (Fast mode) + page extraction; no account/key	No	No	Web search	https://docs.parallel.ai/integrations/mcp/search-mcp
+140	InfoMesh	Research / Internet	Fully decentralized P2P search; no API key	No	No	Search	https://pypi.org/project/infomesh
+141	Jiro	Research / Internet	9 search engines; free forever, no credit card	No	No	Search, scraping	https://pypi.org/project/jirosearch
+142	DuckDuckGo Search (n8n node)	Research / Internet	No API key required; no registration	No	No	Search	https://www.npmjs.com/package/n8n-nodes-duckduckgo-search
+143	Bright Data MCP	Research / Internet	5.000 free credits/month; no credit card	Email	No	Web scraping, search	https://docs.brightdata.com
+144	AgentDataHub	Data	No-key public data: World Bank, Eurostat, Statistics Canada, energy prices	No	No	Statistics, CSV	https://pypi.org/project/agentdatahub
+145	Teachable Machine	Data	Free; browser training	No	No	ML browser	https://teachablemachine.withgoogle.com
+146	TensorFlow Playground	Data	Free; browser NN	No	No	Neural network	https://playground.tensorflow.org
+147	GitHub API	Tech	5.000 req/jam (free)	GitHub	No	Repository data	https://docs.github.com
+148	GitLab API	Tech	2.000 req/jam (free)	Email	No	Repository data	https://docs.gitlab.com
+149	npm Registry	Tech	Fair use	No	No	Package metadata	https://registry.npmjs.org
+150	PyPI	Tech	Fair use	No	No	Package Python	https://pypi.org
+151	Docker Hub	Tech	1 private repo; unlimited public	Email	No	Image registry	https://hub.docker.com
+152	GitHub Container Registry	Tech	Free public image	GitHub	No	Container registry	https://github.com
+153	Vercel	Tech	Free hobby tier	Email	No	Hosting/serverless	https://vercel.com
+154	Netlify	Tech	125K function invocation/bulan	Email	No	Hosting/serverless	https://netlify.com
+155	Cloudflare Workers (hosting)	Tech	100K request/hari	Email	No	Edge compute	https://workers.cloudflare.com
+156	Supabase	Tech	500MB DB; 50K MAU	Email	No	Database/vector	https://supabase.com
+157	Neon	Tech	0.5GB storage; serverless Postgres	Email	No	Database	https://neon.tech
+158	Upstash	Tech	10K command/hari	Email	No	Redis/vector	https://upstash.com
+159	Qdrant Cloud	Tech	1 cluster; 4GB RAM; free forever	Email	No	Vector DB	https://qdrant.tech
+160	Weaviate Cloud	Tech	1 free database per user	Email	No	Vector DB	https://weaviate.io
+161	Zilliz Cloud	Tech	5GB storage; 2.5M vCU/bulan	Email	No	Vector DB	https://zilliz.com
+162	LanceDB	Tech	Embedded mode free; open-source	No	No	Vector DB	https://lancedb.com
+163	MongoDB Atlas	Tech	512MB; Vector Search	Email	No	Database/vector	https://mongodb.com/atlas
+164	Redis Cloud	Tech	30MB; 1 database	Email	No	Cache/vector	https://redis.io/cloud
+165	HuggingFace Hub	Tech	Free public repo	Email	No	Model/dataset hub	https://huggingface.co
+166	HuggingFace Spaces / TRELLIS 2 Text-to-3D (HF Space)	Tech; Art / Design (3D)	Free CPU; ZeroGPU (30 hari+)	No	No	Hosting demo, 3D asset	https://huggingface.co/spaces
+167	Google Colab	Tech	Free T4 GPU	Google	No	Compute notebook	https://colab.research.google.com
+168	GitHub Actions	Tech	2.000 menit/bulan	GitHub	No	CI/CD	https://github.com/features/actions
+169	GitLab CI	Tech	400 menit/bulan	Email	No	CI/CD	https://gitlab.com
+170	Cron-job.org	Tech	Free cron; interval 1 menit	Email	No	Scheduler	https://cron-job.org
+171	UptimeRobot	Tech	50 monitor; interval 5 menit	Email	No	Monitoring	https://uptimerobot.com
+172	Better Stack	Tech	10 monitor; 3GB log	Email	No	Logging/monitor	https://betterstack.com
+173	Railway	Tech / Infrastructure	Linux VM (2 vCPU, 2GB RAM) tanpa akun dan tanpa kartu	No	No	VM	https://railway.com
+174	keyless-mcp	Engineer	Free; no key	No	No	MCP server	https://github.com/sineframe/keyless-mcp
+175	BearingBrain	Engineer	Free; no auth	No	No	Industrial parts	https://bearingbrain.com
+176	Open-Meteo	Engineer	10K/hari; no key	No	No	Cuaca	https://open-meteo.com
+177	OpenStreetMap / Nominatim	Engineer	1 req/detik	No	No	Geocoding	https://nominatim.org
+178	OSRM	Engineer	Fair use	No	No	Routing	https://project-osrm.org
+179	ip-api.com	Engineer	45 req/menit	No	No	IP geolocation	https://ip-api.com
+180	REST Countries	Engineer	Fair use	No	No	Data negara	https://restcountries.com
+181	JSONPlaceholder	Engineer	Unlimited	No	No	Fake REST API	https://jsonplaceholder.typicode.com
+182	httpbin	Engineer	Unlimited	No	No	HTTP testing	https://httpbin.org
+183	NASA API	Engineer	1.000 req/jam	Email	No	Space/engineering	https://api.nasa.gov
+184	SpaceX API	Engineer	Unlimited	No	No	Launch data	https://github.com/r-spacex/SpaceX-API
+185	Open Notify	Engineer	Fair use	No	No	ISS location	https://open-notify.org
+186	USGS Earthquakes	Engineer	Unlimited	No	No	Seismic data	https://earthquake.usgs.gov
+187	OpenAQ	Engineer	60 req/menit	No	No	Air quality	https://docs.openaq.org
+188	World Bank API	Data	Fair use	No	No	Data ekonomi	https://data.worldbank.org
+189	Data.gov	Data	Fair use	No	No	Open data pemerintah	https://data.gov
+190	Data.gov.uk	Data	Fair use	No	No	Open data UK	https://data.gov.uk
+191	data.gouv.fr	Data	Fair use	No	No	Open data Prancis	https://data.gouv.fr
+192	Eurostat API	Data	Fair use	No	No	Statistik EU	https://ec.europa.eu/eurostat
+193	UN Data API	Data	Fair use	No	No	Statistik PBB	https://data.un.org
+194	FRED API	Data	Fair use	Email	No	Data ekonomi AS	https://fred.stlouisfed.org
+195	Alpha Vantage	Data	25 req/hari	Email	No	Saham/forex	https://alphavantage.co
+196	CoinGecko	Data	30 req/menit	No	No	Crypto	https://coingecko.com/api
+197	Frankfurter	Data	No key	No	No	Kurs mata uang	https://frankfurter.app
+198	Open Library	Data	Fair use	No	No	Buku	https://openlibrary.org
+199	Wikidata	Data	Fair use	No	No	Knowledge graph	https://wikidata.org
+200	DBpedia	Data	Fair use	No	No	Knowledge graph	https://dbpedia.org
+201	Kaggle Datasets	Data	Free	Email	No	Dataset ML	https://kaggle.com/datasets
+202	UCI ML Repository	Data	Fair use	No	No	Dataset ML	https://archive.ics.uci.edu
+203	Civic Data API (civdotiq.org)	Politics	No account; no tracking; rate-limited per IP	No	No	Civic data	https://civdotiq.org
+204	Congress MCP (GovTrack)	Politics	Free; no auth required	No	No	US Congress data	https://gateway.pipeworx.io/congress/mcp
+205	European Parliament MCP / Pollar News MCP	Politics	Free; no account or authentication	No	No	EU Parliament data, Political news	https://www.pulsemcp.com
+206	World Intelligence MCP	Politics	Free; all data from public APIs	No	No	Global intelligence	https://github.com/marc-shade/world-intel-mcp
+207	Media Bias API (APITube)	Politics	Free tier; filter by political leaning	Email	No	News bias	https://apitube.io
+208	PromptCraft AI	Prompting	Free; no signup; multi-platform prompt	No	No	Prompt builder	https://github.com/x-tahosin/promptcraft-ai
+209	flompt	Prompting	No login; visual builder; open-source	No	No	Prompt builder	https://flompt.com
+210	Taskade AI Prompt Agent	Prompting	1.800+ prompt library; browse free	No	No	Prompt library	https://taskade.com
+211	GeneratePrompt.ai	Prompting	Free with no registration	No	No	Prompt generator	https://generateprompt.ai
+212	PromptJesus	Prompting	100 prompt gratis; unlimited setelah verifikasi email	Email	No	Prompt library	https://promptjesus.com
+213	MyPromptGen	Prompting	Free; optimized for Veo/Sora/DALL-E	Email	No	Prompt generator	https://mypromptgen.com
+214	Lazy Prompter	Prompting	15 prompt/bulan gratis	Email	No	Prompt generator	https://lazyprompter.com
+215	ComfyArt	Art / Design	Free; infinite canvas; poster, social, upscale, inpaint, remove bg	No	No	Design canvas	https://comfyart.ai
+216	FreeGen	Art / Design	Unlimited; no signup	No	No	Image/design	https://freegen.ai
+217	HiDream AI	Art / Design	Unlimited; no signup	No	No	Image/design	https://hidream.ai
+218	Ideal House	Art / Design	Unlimited; home/interior design ideas	No	No	Interior design	https://idealhouse.ai
+219	three.ws Forge	Art / Design (3D)	Free draft tier; text/image/sketch→3D; export GLB	No	No	3D asset	https://three.ws
+220	TRELLIS 2 (HF Space)	Art / Design (3D)	Unlimited; image→3D 512³; GLB/OBJ/STL	No	No	3D asset	https://huggingface.co/spaces/microsoft/TRELLIS
+221	3D AI Studio	Art / Design (3D)	Free tier; image→3D high-res; GLB/OBJ/FBX	No	No	3D asset	https://3daistudio.com
+222	Trellis3D.co	Art / Design (3D)	Free; image→3D; GLB/OBJ	No	No	3D asset	https://trellis3d.co
+223	Partwright	Art / Design (3D/CAD)	Free; browser CAD; export untuk 3D printing	No	No	CAD/3D	https://partwright.com
+224	Krea AI	Art / Design	Free daily credits; real-time image generation	Google/Email	No	Image/design	https://krea.ai
+225	Ideogram	Art / Design	Free tier; text-in-image	Google/Email	No	Image/design	https://ideogram.ai
+226	Adobe Firefly	Art / Design	Free monthly generative credits	Google/Email	No	Image/design	https://firefly.adobe.com
+227	Canva Magic Studio	Art / Design	Free tier; Magic Design, Magic Media	Google/Email	No	Design suite	https://canva.com
+228	Figma AI	Art / Design	Free tier; AI design assist	Google/Email	No	UI/design	https://figma.com
+229	Spline	Art / Design (3D)	Free plan; browser 3D design	Google/Email	No	3D design	https://spline.design
+230	Vectary	Art / Design (3D)	Free plan; browser 3D/AR	Google/Email	No	3D design	https://vectary.com
+231	Womp	Art / Design (3D)	Free; browser 3D modeling	Google/Email	No	3D design	https://womp.com
+232	Maket.ai	Architect	Free plan; generative floor plans	Email	No	Architecture	https://maket.ai
+233	Finch 3D	Architect	Free tier; generative massing/floor plan	Email	No	Architecture	https://finch3d.com
+234	ArchiLabs	Architect	Free tier; AI concept design	Email	No	Architecture	https://archilabs.ai
+235	Spacely.ai	Architect	Free plan; AI interior/exterior render	Email	No	Architecture	https://spacely.ai
+236	Rayon	Architect	Free plan; browser CAD untuk floor plan	Email	No	Architecture	https://rayon.design
+237	Coohom	Architect	Free plan; interior/floor plan	Email	No	Architecture	https://coohom.com
+238	Planner 5D	Architect	Free plan; floor plan & interior	Email	No	Architecture	https://planner5d.com
+239	Autodesk Platform Services	Architect	Free tier; API akses Design Automation/Model Derivative (kuota terbatas)	Email	No	Architecture API	https://aps.autodesk.com
+240	Speckle	Architect	Free Community plan; open API untuk model 3D/AEC	Email	No	AEC data API	https://speckle.systems
+241	BlenderKit	Architect / Art	Free asset library; API untuk aset 3D	Email	No	3D asset	https://blenderkit.com
+242	Modal	Infrastruktur	$30/bulan free credits (recurring); serverless GPU/CPU	Email	No	Serverless compute	https://modal.com
+243	Lepton AI	Infrastruktur	Free tier; inference & deployment	Email	No	AI infra	https://lepton.ai
+244	Baseten	Infrastruktur	Free tier; model deployment	Email	No	AI infra	https://baseten.co
+245	Replicate	Infrastruktur	Free tier terbatas; model publik	Email	No	Model hosting	https://replicate.com
+246	Fireworks AI	Infrastruktur	Free tier; inference open-source model	Email	No	AI infra	https://fireworks.ai
+247	DeepInfra	Infrastruktur	Free tier terbatas; inference	Email	No	AI infra	https://deepinfra.com
+248	Hyperbolic	Infrastruktur	Free tier; inference	Email	No	AI infra	https://hyperbolic.xyz
+249	Nebius AI Studio	Infrastruktur	Free tier; inference	Email	No	AI infra	https://nebius.com
+250	Fly.io	Infrastruktur	Free allowances; VM & edge deploy	Email	No	Cloud VM	https://fly.io
+251	Render	Infrastruktur	Free web services & Postgres	Email	No	PaaS	https://render.com
+252	Koyeb	Infrastruktur	Free tier; serverless & edge	Email	No	PaaS	https://koyeb.com
+253	Deno Deploy	Infrastruktur	Free tier; edge functions	GitHub	No	Edge compute	https://deno.com/deploy
+254	Val Town	Infrastruktur	Free tier; serverless JS/TS	Email	No	Serverless	https://val.town
+255	Turso	Infrastruktur	Free tier; distributed SQLite	Email	No	Database	https://turso.tech
+256	Xata	Infrastruktur	Free tier; Postgres + search	Email	No	Database	https://xata.io
+257	Appwrite Cloud	Infrastruktur	Free tier; backend-as-a-service	Email	No	BaaS	https://appwrite.io
+258	Nhost	Infrastruktur	Free tier; Postgres + auth + storage	Email	No	BaaS	https://nhost.io
+259	Hasura Cloud	Infrastruktur	Free tier; GraphQL API	Email	No	API layer	https://hasura.io
+260	Directus Cloud	Infrastruktur	Free tier; headless CMS/API	Email	No	Headless CMS	https://directus.io
+261	Sanity	Infrastruktur	Free tier; content API	Email	No	Headless CMS	https://sanity.io
+262	Contentful	Infrastruktur	Free tier; content API	Email	No	Headless CMS	https://contentful.com
+263	Storyblok	Infrastruktur	Free tier; headless CMS	Email	No	Headless CMS	https://storyblok.com
+264	Prismic	Infrastruktur	Free tier; headless CMS	Email	No	Headless CMS	https://prismic.io
+265	ButterCMS	Infrastruktur	Free tier; content API	Email	No	Headless CMS	https://buttercms.com
+266	Hygraph	Infrastruktur	Free tier; GraphQL CMS	Email	No	Headless CMS	https://hygraph.com
+267	Grafbase	Infrastruktur	Free tier; GraphQL edge API	Email	No	API layer	https://grafbase.com
+268	Trigger.dev	Infrastruktur	Free tier; background jobs	Email	No	Job queue	https://trigger.dev
+269	Inngest	Infrastruktur	Free tier; event-driven workflows	Email	No	Workflow	https://inngest.com
+270	Groq	Chat / Agent	Free tier permanen; 30 RPM, 1.000–14.400 RPD; Llama, Qwen, DeepSeek	Email/Google	No	LLM, Speech	https://console.groq.com
+271	Chutes.ai	Chat / Agent	Free tier permanen; model open-source (131K context)	Email	No	LLM, Reasoning	https://chutes.ai
+272	Agnes AI	Chat / Agent	Free tier permanen; 6 model gratis (256K context)	Email	No	LLM, Multimodal	https://agnes-ai.com
+273	Aion Labs	Chat / Agent	Free tier permanen; 4 model reasoning (128K context)	Email	No	LLM, Reasoning	https://aionlabs.ai
+274	Gonka Broker	Chat / Agent	Free tier permanen; 4 model gratis (400K context)	Email	No	LLM, Multimodal	https://gonkabroker.com
+275	Perch AI	Chat / Agent	Free tier permanen; 3 model teks gratis tanpa login	No	No	LLM	https://perchai.com
+276	Nomic Atlas Embed	Embedding	Free API tier permanen untuk embedding teks & multimodal	Email	No	Embedding	https://atlas.nomic.ai
+277	API Ninjas Face Detect	Vision	Free tier permanen; deteksi wajah tanpa kartu kredit	Email	No	Computer Vision	https://api-ninjas.com/api/facedetect
+278	API Ninjas Sentiment	NLP / Text	Free tier permanen; analisis sentimen teks tanpa kartu kredit	Email	No	NLP / Sentiment	https://api-ninjas.com/api/sentiment
+279	API Ninjas Text Language	NLP / Text	Free tier permanen; deteksi bahasa tanpa kartu kredit	Email	No	NLP / Language	https://api-ninjas.com/api/textlanguage
+280	Azure AI Translator (Free F0)	NLP / Text	Free tier permanen 2 juta karakter/bulan	Email	No	Translation	https://learn.microsoft.com/azure/ai-services/translator/
+281	Google Cloud Vision (Free Tier)	Vision / OCR	Free tier permanen 1.000 unit/bulan per fitur (OCR, label, face)	Google	No	Vision, OCR	https://cloud.google.com/vision/docs
+282	DuckDuckGo Instant Answer	Research	Unlimited; JSON API publik tanpa API key & tanpa signup	No	No	Search / Knowledge	https://api.duckduckgo.com
+283	Datamuse API	NLP / Text	Unlimited; API leksikal/sinonim/asosiasi kata tanpa API key	No	No	NLP / Lexical	https://www.datamuse.com/api/
+284	Free Dictionary API	NLP / Text	Unlimited; definisi, fonetik, audio kata tanpa API key	No	No	NLP / Dictionary	https://dictionaryapi.dev
+285	LanguageTool Public API	NLP / Text	Free public endpoint; cek tata bahasa & ejaan (tanpa key)	No	No	Grammar / NLP	https://languagetool.org/http-api/
+286	LibreTranslate (Public API)	NLP / Text	Free public API instances; terjemahan mesin open-source	No	No	Translation	https://libretranslate.com
+287	MyMemory Translation API	NLP / Text	Free tier 5.000 karakter/hari tanpa login & tanpa API key	No	No	Translation	https://mymemory.translated.net/doc/spec.php
+288	Perspective API (Google)	Moderation	Free tier permanen; deteksi toksisitas & moderasi komentar	Google	No	Moderation	https://perspectiveapi.com
+289	Sightengine (Free)	Moderation	Free tier permanen 2.000 operasi/bulan; moderasi gambar/teks	Email	No	Image/Text Moderation	https://sightengine.com
+290	Roboflow Universe (Public)	Vision	Free tier permanen; inference model computer vision publik	Email	No	Object Detection	https://universe.roboflow.com
+291	Clarifai (Community Free)	Vision / LLM	Free tier permanen 1.000 operasi/bulan tanpa kartu kredit	Email	No	Multimodal, Vision	https://clarifai.com
+292	AI Image Detector (HF Space)	Moderation	Free public tool & API komunitas untuk deteksi gambar AI	No	No	Media Forensics	https://huggingface.co/spaces/umm-maybe/AI-image-detector
+293	OpenFoodFacts API	Data / ML	Unlimited; dataset & API nutrisi/produk global tanpa key	No	No	Open Dataset API	https://world.openfoodfacts.org/data
+294	GBIF API	Scientific / Biology	Unlimited; data biodiversitas & taksonomi global tanpa key	No	No	Scientific / Biology	https://techdocs.gbif.org/en/openapi/
+295	iNaturalist API	Scientific / Vision	Free public API; observasi spesies & klasifikasi taksonomi tanpa key	No	No	Biodiversity / ML	https://api.inaturalist.org/v1/docs/
+296	Europeana API	Data / Research	Free API key permanen; jutaan metadata budaya & arsip digital	Email	No	Cultural Dataset	https://pro.europeana.eu/page/apis
+297	OpenTargets Platform API	Scientific / Biology	Unlimited GraphQL API; asosiasi target obat & genetika tanpa key	No	No	Biomedical / ML	https://platform-docs.opentargets.org/data-access/graphql-api
+298	AITraining.jobs Open Data	Data	Unlimited JSON endpoint; data lowongan AI/ML tanpa key & tanpa auth	No	No	AI Jobs Dataset	https://aitraining.jobs
+299	Wit.ai (Meta)	Speech / NLP	Unlimited; API NLU, intent & speech-to-text gratis permanen tanpa kartu kredit	Email/Meta	No	NLP, Speech-to-Text	https://wit.ai
+300	Open-Meteo Air Quality AI	Scientific / ML	Unlimited; model prediksi kualitas udara & cuaca berbasis ML tanpa API key	No	No	Climate / ML API	https://open-meteo.com/en/docs/air-quality-api
