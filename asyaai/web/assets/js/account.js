@@ -47,6 +47,8 @@
   /* ---------------- Auth modal ---------------- */
   function authModal(tab, message) {
     let mode = tab || 'login';
+    let forgotStep = 1;
+    let forgotEmail = '';
     const body = document.createElement('div');
     const render = function () {
       const isLogin = mode === 'login';
@@ -60,11 +62,18 @@
         '</div>') +
         '<form id="authForm">' +
         (isForgot
-          ? '<p class="fine" style="margin-bottom:10px">Masukkan email akun kamu. Kami kirim tautan untuk membuat password baru.</p>' +
-            '<label class="field"><span>Email</span><input name="email" type="email" placeholder="kamu@email.com" autocomplete="email" required /></label>' +
-            '<button class="btn primary block" type="submit">Kirim tautan reset</button>' +
-            '</form>' +
-            '<p class="fine" style="margin-top:10px"><a href="#" data-tab="login">&larr; Kembali ke masuk</a></p>'
+          ? (forgotStep === 1
+            ? '<p class="fine" style="margin-bottom:10px">Masukkan email akun kamu. Kami kirim kode OTP 6 digit untuk verifikasi.</p>' +
+              '<label class="field"><span>Email</span><input name="email" type="email" placeholder="kamu@email.com" autocomplete="email" required /></label>' +
+              '<button class="btn primary block" type="submit">Kirim kode OTP</button>' +
+              '</form>' +
+              '<p class="fine" style="margin-top:10px"><a href="#" data-tab="login">&larr; Kembali ke masuk</a></p>'
+            : '<p class="fine" style="margin-bottom:10px">Kode OTP dikirim ke <b>' + A.esc(forgotEmail) + '</b>. Berlaku beberapa menit — cek juga folder spam.</p>' +
+              '<label class="field"><span>Kode OTP</span><input name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 digit" required /></label>' +
+              '<label class="field"><span>Password baru</span><input name="pass" type="password" placeholder="Minimal 8 karakter (huruf + angka)" required minlength="8" /></label>' +
+              '<button class="btn primary block" type="submit">Simpan Password Baru</button>' +
+              '</form>' +
+              '<p class="fine" style="margin-top:10px"><a href="#" data-act="resend-otp">Kirim ulang kode</a> &middot; <a href="#" data-tab="login">Kembali ke masuk</a></p>')
           :
         (!isLogin ? '<label class="field"><span>Nama</span><input name="name" placeholder="Nama kamu" autocomplete="name" /></label>' : '') +
         '<label class="field"><span>Email</span><input name="email" type="email" placeholder="kamu@email.com" autocomplete="email" required /></label>' +
@@ -100,6 +109,15 @@
         }
         oauthGoogle();
       });
+      const resend = body.querySelector('[data-act="resend-otp"]');
+      if (resend) resend.addEventListener('click', function (e) {
+        e.preventDefault();
+        A.api.authForgot(forgotEmail).then(function () {
+          A.toast('Kode OTP dikirim ulang.', 'good');
+        }).catch(function (error) {
+          A.toast(error.message || 'Gagal mengirim ulang kode.', 'bad');
+        });
+      });
       body.querySelector('#authForm').addEventListener('submit', async function (e) {
         e.preventDefault();
         const f = e.target;
@@ -109,10 +127,23 @@
         if (mode === 'forgot') {
           try {
             if (!A.state.api.endpoint) throw new Error('Layanan akun sedang tidak terhubung. Muat ulang halaman, lalu coba lagi.');
-            const res = await A.api.authForgot(email);
-            A.toast(res.message || 'Jika email terdaftar, tautan reset sudah dikirim.', 'good', 6000);
-            mode = 'login';
-            render();
+            if (forgotStep === 1) {
+              await A.api.authForgot(email);
+              forgotEmail = email;
+              forgotStep = 2;
+              render();
+              A.toast('Kode OTP dikirim. Cek email kamu.', 'good', 5200);
+            } else {
+              const token = f.elements.namedItem('token').value.trim();
+              const newPass = f.elements.namedItem('pass').value;
+              const result = await A.api.authVerifyOtp(forgotEmail, token);
+              if (!result.user || !result.session) throw new Error('Kode OTP tidak mengembalikan sesi. Coba lagi.');
+              S().setRemoteSession(result.user, result.session, 'password-reset');
+              await A.api.authUpdatePassword(newPass);
+              closeModal();
+              A.toast('Password baru aktif. Gunakan untuk login berikutnya.', 'good', 5200);
+              afterAuth();
+            }
           } catch (error) {
             A.toast(error.message || 'Permintaan reset gagal.', 'bad', 5000);
           } finally {

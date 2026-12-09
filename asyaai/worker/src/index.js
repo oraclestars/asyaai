@@ -168,6 +168,11 @@ export default {
       if (url.pathname === '/auth/refresh' && request.method === 'POST') return await handleAuth(request, env, cors, 'refresh');
       if (url.pathname === '/auth/password' && request.method === 'POST') return await handleAuth(request, env, cors, 'password');
       if (url.pathname === '/auth/forgot' && request.method === 'POST') return await handleAuth(request, env, cors, 'forgot');
+      if (url.pathname === '/auth/otp-verify' && request.method === 'POST') {
+        const retry = ipRateLimit(request, 'auth', settingNumber(appSettings, env, 'authRpm', 'AUTH_IP_RPM', 10), 60000);
+        if (retry) return json({ error: 'rate_limited', message: 'Terlalu banyak percobaan. Coba lagi dalam ' + retry + ' detik.' }, 429, cors);
+        return await handleAuth(request, env, cors, 'otp-verify');
+      }
       if (url.pathname === '/auth/google' && request.method === 'GET') return await handleGoogleAuth(request, env, cors);
       if (url.pathname === '/auth/profile' && request.method === 'GET') return await handleAuthProfile(request, env, cors);
       if (url.pathname === '/chat' && request.method === 'POST') {
@@ -714,8 +719,8 @@ async function handleAuth(request, env, cors, action, ctx) {
     });
     const loginData = await loginRes.json().catch(() => ({}));
     if (!loginRes.ok) {
-      // Account existed but the password differs — steer to manual login.
-      return json({ error: 'auth_failed', message: 'Email sudah terdaftar. Masuk dengan password kamu.' }, 401, cors);
+      // Account existed but the password differs — steer to manual login or OTP reset.
+      return json({ error: 'email_registered', message: 'Email sudah terdaftar. Masuk dengan password kamu, atau pakai "Lupa password?" untuk reset via kode OTP.' }, 409, cors);
     }
     // Notice email berbrand BSD-ASYAAI (bukan brand/URL Supabase) — hanya
     // pemberitahuan, bukan verifikasi: akun sudah aktif sejak baris di atas.
@@ -742,20 +747,31 @@ async function handleAuth(request, env, cors, action, ctx) {
   } else if (action === 'forgot') {
     const email = String(body.email || '').trim().toLowerCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'invalid_email', message: 'Email tidak valid.' }, 400, cors);
-    // redirect_to divalidasi terhadap ALLOWED_ORIGINS supaya link reset
-    // tidak bisa diarahkan ke domain lain (open redirect).
-    const origin = String(body.redirect_to || '').replace(/\/+$/, '');
-    const allowed = (env.ALLOWED_ORIGINS || '*').split(',').map(s => s.trim()).filter(Boolean);
-    const redirectTo = /^https:\/\/[^/]+$/.test(origin) && (allowed.includes('*') || allowed.includes(origin))
-      ? '?redirect_to=' + encodeURIComponent(origin + '/')
-      : '';
-    await fetch(base + '/auth/v1/recover' + redirectTo, {
+    // OTP reset: Supabase mengirim kode 6 digit ke email (create_user:false —
+    // OTP hanya untuk akun yang sudah terdaftar, bukan pendaftaran baru).
+    await fetch(base + '/auth/v1/otp', {
       method: 'POST',
       headers: { apikey: key, 'content-type': 'application/json' },
-      body: JSON.stringify({ email })
+      body: JSON.stringify({ email, create_user: false })
     });
     // Selalu ok: jangan bocorkan apakah email terdaftar atau tidak.
-    return json({ ok: true, message: 'Jika email terdaftar, tautan reset sudah dikirim. Cek juga folder spam.' }, 200, cors);
+    return json({ ok: true, message: 'Jika email terdaftar, kode OTP 6 digit sudah dikirim ke email kamu. Cek juga folder spam.' }, 200, cors);
+  } else if (action === 'otp-verify') {
+    const email = String(body.email || '').trim().toLowerCase();
+    const token = String(body.token || '').trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !/^\d{6}$/.test(token)) {
+      return json({ error: 'invalid_otp', message: 'Email atau kode OTP tidak valid.' }, 400, cors);
+    }
+    const response = await fetch(base + '/auth/v1/verify', {
+      method: 'POST',
+      headers: { apikey: key, 'content-type': 'application/json' },
+      body: JSON.stringify({ type: 'email', email, token })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      return json({ error: 'otp_failed', message: String(data.msg || data.message || data.error_description || 'Kode OTP salah atau kedaluwarsa.').slice(0, 180) }, 401, cors);
+    }
+    return json(data, 200, cors);
   } else if (action === 'password') {
     const password = String(body.password || '');
     if (password.length < 8) return json({ error: 'weak_password', message: 'Password minimal 8 karakter.' }, 400, cors);
@@ -1266,10 +1282,22 @@ async function handleChat(request, env, ctx, cors, appSettings) {
       failures.push({ provider: route.provider, status: response.status });
       console.warn('LLM provider rejected request', route.provider, response.status);
       if (response.body) await response.body.cancel();
+      if (byok && route.provider === byok.provider && route.model === byok.model) {
+        const lim = byokFallbackLimit(request, appSettings, env, profile);
+        if (lim) {
+          return json({ error: 'byok_fallback_limited', message: 'Key BYOK (' + byok.provider + ') gagal dan jatah fallback gratis (' + lim.limit + '/' + lim.window + ') sudah penuh. Perbarui key BYOK atau coba lagi dalam ' + lim.retry + ' detik.', failures }, 429, cors);
+        }
+      }
     } catch (error) {
       if (request.signal.aborted) throw error;
       failures.push({ provider: route.provider, status: 'network_error' });
       console.warn('LLM provider request failed', route.provider, error.message);
+      if (byok && route.provider === byok.provider && route.model === byok.model) {
+        const lim = byokFallbackLimit(request, appSettings, env, profile);
+        if (lim) {
+          return json({ error: 'byok_fallback_limited', message: 'Key BYOK (' + byok.provider + ') gagal dan jatah fallback gratis (' + lim.limit + '/' + lim.window + ') sudah penuh. Perbarui key BYOK atau coba lagi dalam ' + lim.retry + ' detik.', failures }, 429, cors);
+        }
+      }
     }
   }
 
@@ -2418,6 +2446,38 @@ function hasMedia(message) {
 /* Rate limit anti-spam per-IP (in-memory per isolate; best-effort).  */
 /* ------------------------------------------------------------------ */
 const ipHitMap = new Map();
+const acctHitMap = new Map();
+
+/* Limit fallback gratis setelah BYOK gagal — per akun bila login, jika tidak
+ * per IP+fingerprint+UA (pakai ipRateLimit). RPM/RPD dari app_settings/env. */
+function accountRateLimit(account, bucket, limit, windowMs) {
+  const key = bucket + ':' + account;
+  const now = Date.now();
+  const entry = acctHitMap.get(key);
+  if (!entry || now - entry.at > windowMs) {
+    if (acctHitMap.size > 5000) {
+      for (const [k, v] of acctHitMap) if (now - v.at > windowMs) acctHitMap.delete(k);
+    }
+    acctHitMap.set(key, { at: now, n: 1 });
+    return null;
+  }
+  entry.n += 1;
+  if (entry.n > limit) return Math.max(1, Math.ceil((windowMs - (now - entry.at)) / 1000));
+  return null;
+}
+
+function byokFallbackLimit(request, appSettings, env, profile) {
+  const rpm = settingNumber(appSettings, env, 'byokFallbackRpm', 'BYOK_FALLBACK_RPM', 5);
+  const rpd = settingNumber(appSettings, env, 'byokFallbackRpd', 'BYOK_FALLBACK_RPD', 30);
+  const check = (bucket, limit, windowMs) =>
+    (profile && profile.user ? accountRateLimit(profile.user.id, bucket, limit, windowMs) : null) ||
+    ipRateLimit(request, bucket, limit, windowMs);
+  let retry = check('byok-fb-rpm', rpm, 60000);
+  if (retry) return { limit: rpm, window: 'menit', retry };
+  retry = check('byok-fb-rpd', rpd, 86400000);
+  if (retry) return { limit: rpd, window: 'hari', retry };
+  return null;
+}
 function clientFingerprint(request) {
   // Lapisan identitas dari browser: header x-asyaai-fp dikirim client
   // (fingerprint canvas/UA/screen di localStorage). Mode incognito/fresh

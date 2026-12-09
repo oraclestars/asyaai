@@ -525,6 +525,20 @@
     },
     authProfile: profileForToken,
     authHeaders: authHeaders,
+    authVerifyOtp: async function (email, token) {
+      const response = await fetch(endpoint() + '/auth/otp-verify', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: email, token: token })
+      });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        const error = new Error(data.message || data.error || 'Kode OTP salah atau kedaluwarsa.');
+        error.code = data.error || 'otp_failed';
+        throw error;
+      }
+      return data;
+    },
     authForgot: async function (email, redirectTo) {
       const response = await fetch(endpoint() + '/auth/forgot', {
         method: 'POST',

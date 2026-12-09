@@ -869,17 +869,10 @@
         "@cf/aisingapore/gemma-sea-lion-v4-27b-it": [
           "text"
         ],
-        "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b": [
-          "text",
-          "reasoning"
-        ],
         "@cf/google/gemma-4-26b-a4b-it": [
           "text"
         ],
         "@cf/ibm-granite/granite-4.0-h-micro": [
-          "text"
-        ],
-        "@cf/meta/llama-3.1-8b-instruct-fp8": [
           "text"
         ],
         "@cf/meta/llama-3.2-1b-instruct": [
@@ -902,16 +895,8 @@
         "@cf/qwen/qwen2.5-coder-32b-instruct": [
           "text"
         ],
-        "@cf/qwen/qwen3-30b-a3b-fp8": [
-          "text",
-          "reasoning"
-        ],
         "@cf/qwen/qwen3.8-27b": [
           "text"
-        ],
-        "@cf/qwen/qwq-32b": [
-          "text",
-          "reasoning"
         ],
         "@cf/swiss-ai/apertus-v1.5-8b": [
           "text"
@@ -1488,19 +1473,15 @@
       ],
       "cloudflare_workers_ai": [
         "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
-        "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b",
         "@cf/google/gemma-4-26b-a4b-it",
         "@cf/ibm-granite/granite-4.0-h-micro",
-        "@cf/meta/llama-3.1-8b-instruct-fp8",
         "@cf/meta/llama-3.2-1b-instruct",
         "@cf/meta/llama-3.2-3b-instruct",
         "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
         "@cf/meta/llama-4-scout-17b-16e-instruct",
         "@cf/mistralai/mistral-small-3.1-24b-instruct",
         "@cf/qwen/qwen2.5-coder-32b-instruct",
-        "@cf/qwen/qwen3-30b-a3b-fp8",
         "@cf/qwen/qwen3.8-27b",
-        "@cf/qwen/qwq-32b",
         "@cf/swiss-ai/apertus-v1.5-8b",
         "@cf/zai-org/glm-4.7-flash"
       ],
@@ -1634,8 +1615,7 @@
       "pollinations": [
         "openai",
         "openai-fast",
-        "mistral",
-        "qwen-coder"
+        "mistral"
       ],
       "aethercomputee": [
         "deepseek-v4.1-flash"
@@ -1683,7 +1663,7 @@
         },
         {
           "provider": "cloudflare_workers_ai",
-          "model": "@cf/meta/llama-3.1-8b-instruct-fp8"
+          "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
         },
         {
           "provider": "cloudflare_workers_ai",
@@ -1701,7 +1681,7 @@
       "coding": [
         {
           "provider": "pollinations",
-          "model": "qwen-coder"
+          "model": "openai"
         },
         {
           "provider": "cloudflare_workers_ai",
@@ -1709,7 +1689,7 @@
         },
         {
           "provider": "cloudflare_workers_ai",
-          "model": "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b"
+          "model": "@cf/google/gemma-4-26b-a4b-it"
         },
         {
           "provider": "cloudflare_workers_ai",
@@ -1731,11 +1711,11 @@
         },
         {
           "provider": "cloudflare_workers_ai",
-          "model": "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b"
+          "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
         },
         {
           "provider": "cloudflare_workers_ai",
-          "model": "@cf/qwen/qwq-32b"
+          "model": "@cf/meta/llama-4-scout-17b-16e-instruct"
         },
         {
           "provider": "cloudflare_workers_ai",

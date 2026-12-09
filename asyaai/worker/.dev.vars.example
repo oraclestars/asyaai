@@ -66,6 +66,9 @@ BYOK_MASTER_KEY="replace_with_base64_32_byte_secret"
 GATEWAY_TIMEOUT_MS="60000"
 GATEWAY_IP_RPM="120"
 GATEWAY_IP_RPD="5000"
+# Fallback gratis setelah key BYOK gagal — per akun/IP+fingerprint+UA.
+BYOK_FALLBACK_RPM="5"
+BYOK_FALLBACK_RPD="30"
 # 32-byte random key encoded as base64; never commit the real value.
 BYOK_ENCRYPTION_KEY="replace_with_base64_32_byte_secret"
 
