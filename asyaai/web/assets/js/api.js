@@ -57,7 +57,32 @@
     { id: 'llm7', label: 'LLM7.io', hint: 'gpt-4o-mini' },
     { id: 'modelscope', label: 'ModelScope', hint: 'Qwen/Qwen2.5-72B-Instruct' },
     { id: 'ollama_cloud', label: 'Ollama Cloud', hint: 'gpt-oss:120b' },
-    { id: 'clarifai', label: 'Clarifai', hint: 'openai/gpt-4o-mini' }
+    { id: 'clarifai', label: 'Clarifai', hint: 'openai/gpt-4o-mini' },
+    { id: 'lambda', label: 'Lambda', hint: 'llama3.3-70b-instruct' },
+    { id: 'baseten', label: 'Baseten', hint: 'meta-llama/Llama-3.3-70B-Instruct' },
+    { id: 'bedrock_openai', label: 'AWS Bedrock (OpenAI-compat)', hint: 'us.anthropic.claude-3-5-haiku-20241022-v1:0' },
+    { id: 'portkey', label: 'Portkey Gateway', hint: 'gpt-4o-mini' },
+    { id: 'glama', label: 'Glama Gateway', hint: 'openai/gpt-4o-mini' },
+    { id: 'martian', label: 'Martian Gateway', hint: 'openai/gpt-4o-mini' },
+    { id: 'nano_gpt', label: 'NanoGPT', hint: 'gpt-4o-mini' },
+    { id: 'swarms', label: 'Swarms', hint: 'gpt-4o' },
+    { id: 'inference_net', label: 'Inference.net', hint: 'deepseek-ai/DeepSeek-V3' },
+    { id: 'cortecs', label: 'Cortecs', hint: 'openai/gpt-4o-mini' },
+    { id: 'parasail', label: 'Parasail', hint: 'meta-llama/Llama-3.3-70B-Instruct' },
+    { id: 'vultr', label: 'Vultr AI', hint: 'meta-llama/llama-3.3-70b-instruct' },
+    { id: 'electronhub', label: 'ElectronHub', hint: 'gpt-4o-mini' },
+    { id: 'shuttleai', label: 'ShuttleAI', hint: 'gpt-4o-mini' },
+    { id: 'ark_doubao', label: 'Volcengine Ark (Doubao)', hint: 'doubao-seed-1.6' },
+    { id: 'qianfan', label: 'Baidu Qianfan (ERNIE)', hint: 'ernie-4.5-turbo' },
+    { id: 'spark', label: 'iFlytek Spark', hint: 'generalv3.5' },
+    { id: 'zhinao', label: '360 Zhinao', hint: '360gpt-pro' },
+    { id: 'kilocode', label: 'Kilo Code', hint: 'claude-sonnet-4' },
+    { id: 'agnes_ai', label: 'Agnes AI', hint: 'gpt-4o-mini' },
+    { id: 'gonka', label: 'Gonka Broker', hint: 'gpt-4o-mini' },
+    { id: 'perch_ai', label: 'Perch AI', hint: 'gpt-4o-mini' },
+    { id: 'freeaiapikey', label: 'FreeAIapikey', hint: 'gpt-4o-mini' },
+    { id: 'free_ai', label: 'Free.ai', hint: 'gpt-4o-mini' },
+    { id: 'opencode_zen', label: 'OpenCode Zen', hint: 'grok-code' }
   ];
 
 

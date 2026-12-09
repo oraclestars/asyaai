@@ -553,6 +553,181 @@
       "key": "CLARIFAI_API_KEY",
       "protocol": "openai",
       "hint": "openai/gpt-4o-mini"
+    },
+    "lambda": {
+      "label": "Lambda",
+      "base": "https://api.lambda.ai/v1",
+      "key": "LAMBDA_API_KEY",
+      "protocol": "openai",
+      "hint": "llama3.3-70b-instruct"
+    },
+    "baseten": {
+      "label": "Baseten",
+      "base": "https://inference.baseten.co/v1",
+      "key": "BASETEN_API_KEY",
+      "protocol": "openai",
+      "hint": "meta-llama/Llama-3.3-70B-Instruct"
+    },
+    "bedrock_openai": {
+      "label": "AWS Bedrock (OpenAI-compat)",
+      "base": "https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1",
+      "key": "BEDROCK_API_KEY",
+      "protocol": "openai",
+      "hint": "us.anthropic.claude-3-5-haiku-20241022-v1:0"
+    },
+    "portkey": {
+      "label": "Portkey Gateway",
+      "base": "https://api.portkey.ai/v1",
+      "key": "PORTKEY_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "glama": {
+      "label": "Glama Gateway",
+      "base": "https://glama.ai/api/gateway/openai/v1",
+      "key": "GLAMA_API_KEY",
+      "protocol": "openai",
+      "hint": "openai/gpt-4o-mini"
+    },
+    "martian": {
+      "label": "Martian Gateway",
+      "base": "https://api.withmartian.com/v1",
+      "key": "MARTIAN_API_KEY",
+      "protocol": "openai",
+      "hint": "openai/gpt-4o-mini"
+    },
+    "nano_gpt": {
+      "label": "NanoGPT",
+      "base": "https://nano-gpt.com/api/v1",
+      "key": "NANOGPT_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "swarms": {
+      "label": "Swarms",
+      "base": "https://api.swarms.world/v1",
+      "key": "SWARMS_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o"
+    },
+    "inference_net": {
+      "label": "Inference.net",
+      "base": "https://api.inference.net/v1",
+      "key": "INFERENCE_NET_API_KEY",
+      "protocol": "openai",
+      "hint": "deepseek-ai/DeepSeek-V3"
+    },
+    "cortecs": {
+      "label": "Cortecs",
+      "base": "https://api.cortecs.ai/v1",
+      "key": "CORTECS_API_KEY",
+      "protocol": "openai",
+      "hint": "openai/gpt-4o-mini"
+    },
+    "parasail": {
+      "label": "Parasail",
+      "base": "https://api.parasail.io/v1",
+      "key": "PARASAIL_API_KEY",
+      "protocol": "openai",
+      "hint": "meta-llama/Llama-3.3-70B-Instruct"
+    },
+    "vultr": {
+      "label": "Vultr AI",
+      "base": "https://api.vultrinference.com/v1",
+      "key": "VULTR_API_KEY",
+      "protocol": "openai",
+      "hint": "meta-llama/llama-3.3-70b-instruct"
+    },
+    "electronhub": {
+      "label": "ElectronHub",
+      "base": "https://api.electronhub.ai/v1",
+      "key": "ELECTRONHUB_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "shuttleai": {
+      "label": "ShuttleAI",
+      "base": "https://api.shuttleai.app/v1",
+      "key": "SHUTTLEAI_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "ark_doubao": {
+      "label": "Volcengine Ark (Doubao)",
+      "base": "https://ark.cn-beijing.volces.com/api/v3",
+      "key": "ARK_API_KEY",
+      "protocol": "openai",
+      "hint": "doubao-seed-1.6"
+    },
+    "qianfan": {
+      "label": "Baidu Qianfan (ERNIE)",
+      "base": "https://qianfan.baidubce.com/v2",
+      "key": "QIANFAN_API_KEY",
+      "protocol": "openai",
+      "hint": "ernie-4.5-turbo"
+    },
+    "spark": {
+      "label": "iFlytek Spark",
+      "base": "https://spark-api-open.xf-yun.com/v1",
+      "key": "SPARK_API_KEY",
+      "protocol": "openai",
+      "hint": "generalv3.5"
+    },
+    "zhinao": {
+      "label": "360 Zhinao",
+      "base": "https://api.360.cn/v1",
+      "key": "ZHINAO_API_KEY",
+      "protocol": "openai",
+      "hint": "360gpt-pro"
+    },
+    "kilocode": {
+      "label": "Kilo Code",
+      "base": "https://api.kilocode.ai/v1",
+      "key": "KILOCODE_API_KEY",
+      "protocol": "openai",
+      "hint": "claude-sonnet-4"
+    },
+    "agnes_ai": {
+      "label": "Agnes AI",
+      "base": "https://api.agnes-ai.com/v1",
+      "key": "AGNES_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "gonka": {
+      "label": "Gonka Broker",
+      "base": "https://api.gonkabroker.com/v1",
+      "key": "GONKA_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "perch_ai": {
+      "label": "Perch AI",
+      "base": "https://api.perchai.com/v1",
+      "key": "PERCH_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "freeaiapikey": {
+      "label": "FreeAIapikey",
+      "base": "https://freeaiapikey.com/v1",
+      "key": "FREEAIKEY_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "free_ai": {
+      "label": "Free.ai",
+      "base": "https://free.ai/v1",
+      "key": "FREEAI_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "opencode_zen": {
+      "label": "OpenCode Zen",
+      "base": "https://opencode.ai/zen/v1",
+      "key": "OPENCODE_ZEN_API_KEY",
+      "protocol": "openai",
+      "hint": "grok-code"
     }
   },
   "capabilities": {
@@ -838,6 +1013,81 @@
       "text"
     ],
     "clarifai": [
+      "text"
+    ],
+    "lambda": [
+      "text"
+    ],
+    "baseten": [
+      "text"
+    ],
+    "bedrock_openai": [
+      "text"
+    ],
+    "portkey": [
+      "text"
+    ],
+    "glama": [
+      "text"
+    ],
+    "martian": [
+      "text"
+    ],
+    "nano_gpt": [
+      "text"
+    ],
+    "swarms": [
+      "text"
+    ],
+    "inference_net": [
+      "text"
+    ],
+    "cortecs": [
+      "text"
+    ],
+    "parasail": [
+      "text"
+    ],
+    "vultr": [
+      "text"
+    ],
+    "electronhub": [
+      "text"
+    ],
+    "shuttleai": [
+      "text"
+    ],
+    "ark_doubao": [
+      "text"
+    ],
+    "qianfan": [
+      "text"
+    ],
+    "spark": [
+      "text"
+    ],
+    "zhinao": [
+      "text"
+    ],
+    "kilocode": [
+      "text"
+    ],
+    "agnes_ai": [
+      "text"
+    ],
+    "gonka": [
+      "text"
+    ],
+    "perch_ai": [
+      "text"
+    ],
+    "freeaiapikey": [
+      "text"
+    ],
+    "free_ai": [
+      "text"
+    ],
+    "opencode_zen": [
       "text"
     ]
   },
