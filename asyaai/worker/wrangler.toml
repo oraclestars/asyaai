@@ -53,10 +53,18 @@ workers_dev = true
 # that could open a stored BYOK envelope.
 [vars]
 FREE_MODELS_ONLY = "false"
-MODEL_FREE = "openrouter/free"
-MODEL_PRO = "openrouter/free"
-MODEL_VIP = "openrouter/free"
-MODEL_DEEP = "openrouter/free"
+# Non-free mode: default provider is deepseek, so MODEL_* must be valid
+# DeepSeek model IDs (provider-config.json -> chat.deepseek.hint).
+MODEL_FREE = "deepseek-chat"
+MODEL_PRO = "deepseek-chat"
+MODEL_VIP = "deepseek-chat"
+MODEL_DEEP = "deepseek-reasoner"
+# Auto-route fallback chains. Only providers with a Worker secret set are
+# listed here; every other provider stays usable via BYOK (no allowlist in
+# non-free mode) — add its key as a secret and reference it in a route.
+LLM_ROUTES_MAIN = '[{"provider":"deepseek","model":"deepseek-chat"},{"provider":"gemini","model":"gemini-2.0-flash"},{"provider":"groq","model":"llama-3.3-70b-versatile"},{"provider":"sambanova","model":"Meta-Llama-3.1-70B-Instruct"},{"provider":"zai","model":"glm-4.5"},{"provider":"openrouter","model":"openrouter/free"},{"provider":"cloudflare_workers_ai","model":"@cf/meta/llama-3.1-8b-instruct-fp8"},{"provider":"pollinations","model":"openai-fast"},{"provider":"ai_horde","model":"koboldcpp/Qwen3-4B"}]'
+LLM_ROUTES_CODE = '[{"provider":"deepseek","model":"deepseek-chat"},{"provider":"groq","model":"llama-3.3-70b-versatile"},{"provider":"gemini","model":"gemini-2.0-flash"},{"provider":"cloudflare_workers_ai","model":"@cf/qwen/qwen2.5-coder-32b-instruct"},{"provider":"pollinations","model":"qwen-coder"}]'
+LLM_ROUTES_DEEP = '[{"provider":"deepseek","model":"deepseek-reasoner"},{"provider":"anthropic","model":"claude-3-5-haiku-latest"},{"provider":"gemini","model":"gemini-2.5-flash"},{"provider":"openrouter","model":"openrouter/free"},{"provider":"cloudflare_workers_ai","model":"@cf/deepseek-ai/deepseek-r1-distill-qwen-32b"}]'
 MAX_OUTPUT = "4096"
 GATEWAY_TIMEOUT_MS = "60000"
 GATEWAY_IP_RPM = "120"
