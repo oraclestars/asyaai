@@ -525,6 +525,20 @@
     },
     authProfile: profileForToken,
     authHeaders: authHeaders,
+    authForgot: async function (email, redirectTo) {
+      const response = await fetch(endpoint() + '/auth/forgot', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: email, redirect_to: redirectTo || window.location.origin })
+      });
+      const data = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        const error = new Error(data.message || data.error || 'Permintaan reset gagal.');
+        error.code = data.error || 'forgot_failed';
+        throw error;
+      }
+      return data;
+    },
     authUpdatePassword: async function (password) {
       const headers = await authHeaders();
       if (!headers.Authorization) throw new Error('Sesi login sudah berakhir. Silakan masuk kembali.');

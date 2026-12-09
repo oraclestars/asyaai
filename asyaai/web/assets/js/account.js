@@ -50,13 +50,22 @@
     const body = document.createElement('div');
     const render = function () {
       const isLogin = mode === 'login';
+      const isForgot = mode === 'forgot';
       body.innerHTML =
         (message ? '<p class="fine" style="margin-bottom:10px;color:var(--warn)">' + A.esc(message) + '</p>' : '') +
+        (isForgot ? '' :
         '<div class="tabs">' +
         '<button type="button" class="tab ' + (isLogin ? 'is-active' : '') + '" data-tab="login">Masuk</button>' +
         '<button type="button" class="tab ' + (!isLogin ? 'is-active' : '') + '" data-tab="register">Daftar</button>' +
-        '</div>' +
+        '</div>') +
         '<form id="authForm">' +
+        (isForgot
+          ? '<p class="fine" style="margin-bottom:10px">Masukkan email akun kamu. Kami kirim tautan untuk membuat password baru.</p>' +
+            '<label class="field"><span>Email</span><input name="email" type="email" placeholder="kamu@email.com" autocomplete="email" required /></label>' +
+            '<button class="btn primary block" type="submit">Kirim tautan reset</button>' +
+            '</form>' +
+            '<p class="fine" style="margin-top:10px"><a href="#" data-tab="login">&larr; Kembali ke masuk</a></p>'
+          :
         (!isLogin ? '<label class="field"><span>Nama</span><input name="name" placeholder="Nama kamu" autocomplete="name" /></label>' : '') +
         '<label class="field"><span>Email</span><input name="email" type="email" placeholder="kamu@email.com" autocomplete="email" required /></label>' +
         '<label class="field"><span>Password</span><input name="pass" type="password" placeholder="Minimal 8 karakter (huruf + angka)" autocomplete="' + (isLogin ? 'current-password' : 'new-password') + '" required minlength="8" /></label>' +
@@ -69,9 +78,9 @@
           'Masuk dengan Google (OAUTH)</button>' +
         '<p class="fine" style="margin-top:10px">' +
         (isLogin
-          ? 'Belum punya akun? <a href="#" data-tab="register">Daftar gratis</a>.'
+          ? 'Belum punya akun? <a href="#" data-tab="register">Daftar gratis</a>. <a href="#" data-tab="forgot">Lupa password?</a>'
           : 'Dengan daftar kamu setuju data disimpan sesuai kebijakan BSD-SYBER.') +
-        '</p>' +
+        '</p>') +
         (!A.state.api.endpoint ? '<p class="fine" style="margin-top:8px;opacity:.75">Layanan akun belum terhubung. Muat ulang halaman, lalu coba lagi.</p>' : '');
 
       body.querySelectorAll('[data-tab]').forEach(function (b) {
@@ -95,10 +104,24 @@
         e.preventDefault();
         const f = e.target;
         const email = f.elements.namedItem('email').value;
-        const password = f.elements.namedItem('pass').value;
-        const nameInput = f.elements.namedItem('name');
         const submit = f.querySelector('[type="submit"]');
         submit.disabled = true;
+        if (mode === 'forgot') {
+          try {
+            if (!A.state.api.endpoint) throw new Error('Layanan akun sedang tidak terhubung. Muat ulang halaman, lalu coba lagi.');
+            const res = await A.api.authForgot(email);
+            A.toast(res.message || 'Jika email terdaftar, tautan reset sudah dikirim.', 'good', 6000);
+            mode = 'login';
+            render();
+          } catch (error) {
+            A.toast(error.message || 'Permintaan reset gagal.', 'bad', 5000);
+          } finally {
+            submit.disabled = false;
+          }
+          return;
+        }
+        const password = f.elements.namedItem('pass').value;
+        const nameInput = f.elements.namedItem('name');
         try {
           if (A.state.api.endpoint) {
             const result = mode === 'login'
@@ -155,6 +178,29 @@
     }
   }
 
+  /* Modal buat password baru setelah tautan reset diverifikasi. */
+  function resetPasswordModal() {
+    A.modal({
+      title: 'Buat Password Baru',
+      sub: 'Sesi reset kamu aktif beberapa menit. Pilih password baru sekarang.',
+      body: '<label class="field"><span>Password baru</span><input id="resetPass" type="password" placeholder="Minimal 8 karakter (huruf + angka)" /></label>',
+      actions: [{ label: 'Batal', kind: 'ghost' }, {
+        label: 'Simpan', kind: 'primary', onClick: async function (box) {
+          const v = box.querySelector('#resetPass').value;
+          if (v.length < 8) { A.toast('Password minimal 8 karakter', 'bad'); return false; }
+          if (!/[A-Za-z]/.test(v) || !/\d/.test(v)) { A.toast('Kombinasikan huruf dan angka', 'bad'); return false; }
+          try {
+            await A.api.authUpdatePassword(v);
+          } catch (error) {
+            A.toast(error.message || 'Password gagal diperbarui.', 'bad');
+            return false;
+          }
+          A.toast('Password baru aktif. Gunakan untuk login berikutnya.', 'good', 5200);
+        }
+      }]
+    }, true);
+  }
+
   async function restoreSupabaseSession() {
     const rawHash = window.location.hash.replace(/^#/, '');
     const hashParams = new URLSearchParams(rawHash);
@@ -180,12 +226,18 @@
         return;
       }
       try {
+        const recoveryType = params.get('type') === 'recovery';
         const profile = await A.api.authProfile(session.access_token);
-        profile.authProvider = 'google';
-        S().setRemoteSession(profile, session, 'oauth-login');
+        profile.authProvider = recoveryType ? 'manual' : 'google';
+        S().setRemoteSession(profile, session, recoveryType ? 'password-reset' : 'oauth-login');
         S().syncPayments();
         afterAuth();
-        A.toast('Login Google berhasil. Selamat datang!', 'good');
+        if (recoveryType) {
+          resetPasswordModal();
+          A.toast('Tautan reset valid. Buat password baru kamu.', 'good', 5200);
+        } else {
+          A.toast('Login Google berhasil. Selamat datang!', 'good');
+        }
       } catch (error) {
         S().setAuthSession(null);
         A.toast(error.message || 'Sesi Google tidak dapat diverifikasi.', 'bad', 5000);

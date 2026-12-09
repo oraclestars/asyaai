@@ -167,6 +167,7 @@ export default {
       }
       if (url.pathname === '/auth/refresh' && request.method === 'POST') return await handleAuth(request, env, cors, 'refresh');
       if (url.pathname === '/auth/password' && request.method === 'POST') return await handleAuth(request, env, cors, 'password');
+      if (url.pathname === '/auth/forgot' && request.method === 'POST') return await handleAuth(request, env, cors, 'forgot');
       if (url.pathname === '/auth/google' && request.method === 'GET') return await handleGoogleAuth(request, env, cors);
       if (url.pathname === '/auth/profile' && request.method === 'GET') return await handleAuthProfile(request, env, cors);
       if (url.pathname === '/chat' && request.method === 'POST') {
@@ -611,7 +612,16 @@ async function getProfile(env, request) {
     if (!authUser || !authUser.id) return { tier: 'FREE', user: null };
     const rows = await db.get('users?select=*&id=eq.' + encodeURIComponent(authUser.id) + '&limit=1');
     const u = (rows && rows[0]) || null;
-    if (!u) return { tier: 'FREE', user: { id: authUser.id, email: authUser.email } };
+    if (!u) {
+      // Heal akun lama (sebelum provisioning register): buat baris users
+      // dari data auth saat profil pertama kali diakses.
+      const meta = authUser.user_metadata || {};
+      const nama = String(meta.nama || meta.name || 'User').slice(0, 80) || 'User';
+      try {
+        await db.upsert('users?on_conflict=id', { id: authUser.id, email: authUser.email || '', nama: nama });
+      } catch { /* best-effort */ }
+      return { tier: 'FREE', user: { id: authUser.id, email: authUser.email } };
+    }
     if (u.role === 'owner') return { tier: 'VIP', user: u, unlimited: true, deep: true };
     let tier = (u.membership_aktif || 'FREE').toUpperCase();
     if (u.expired_at && new Date(u.expired_at).getTime() < Date.now()) tier = 'FREE';
@@ -710,11 +720,42 @@ async function handleAuth(request, env, cors, action, ctx) {
     // Notice email berbrand BSD-ASYAAI (bukan brand/URL Supabase) — hanya
     // pemberitahuan, bukan verifikasi: akun sudah aktif sejak baris di atas.
     sendWelcomeNotice(ctx, env, email, name);
+    // Provisioning baris tabel users (dashboard owner membaca tabel ini).
+    // Upsert on_conflict=id supaya aman untuk email yang sudah terdaftar.
+    if (loginData.user && loginData.user.id) {
+      try {
+        await fetch(base + '/rest/v1/users?on_conflict=id', {
+          method: 'POST',
+          headers: {
+            apikey: serviceKey, Authorization: 'Bearer ' + serviceKey,
+            'content-type': 'application/json', Prefer: 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({ id: loginData.user.id, email: email, nama: name || 'User' })
+        });
+      } catch { /* best-effort: jangan gagalkan pendaftaran */ }
+    }
     return json(loginData, 200, cors);
   } else if (action === 'login') {
     path = '/auth/v1/token?grant_type=password';
     payload = { email: String(body.email || '').trim().toLowerCase(), password: String(body.password || '') };
     if (!payload.email || payload.password.length < 8) return json({ error: 'invalid_credentials', message: 'Email atau password tidak valid.' }, 400, cors);
+  } else if (action === 'forgot') {
+    const email = String(body.email || '').trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'invalid_email', message: 'Email tidak valid.' }, 400, cors);
+    // redirect_to divalidasi terhadap ALLOWED_ORIGINS supaya link reset
+    // tidak bisa diarahkan ke domain lain (open redirect).
+    const origin = String(body.redirect_to || '').replace(/\/+$/, '');
+    const allowed = (env.ALLOWED_ORIGINS || '*').split(',').map(s => s.trim()).filter(Boolean);
+    const redirectTo = /^https:\/\/[^/]+$/.test(origin) && (allowed.includes('*') || allowed.includes(origin))
+      ? '?redirect_to=' + encodeURIComponent(origin + '/')
+      : '';
+    await fetch(base + '/auth/v1/recover' + redirectTo, {
+      method: 'POST',
+      headers: { apikey: key, 'content-type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    // Selalu ok: jangan bocorkan apakah email terdaftar atau tidak.
+    return json({ ok: true, message: 'Jika email terdaftar, tautan reset sudah dikirim. Cek juga folder spam.' }, 200, cors);
   } else if (action === 'password') {
     const password = String(body.password || '');
     if (password.length < 8) return json({ error: 'weak_password', message: 'Password minimal 8 karakter.' }, 400, cors);
