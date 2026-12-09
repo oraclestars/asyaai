@@ -347,7 +347,7 @@ html[data-theme="dark"] .avatar-btn { border-width: 1px; }
 /* ---------- Buttons / forms ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  padding: 9px 15px; border-radius: 11px;
+  padding: 8px 13px; border-radius: 11px;
   border: 2px solid var(--line); background: var(--panel); color: var(--ink);
   font-weight: 700; font-size: 13px; box-shadow: var(--shadow-sm);
   transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
@@ -363,7 +363,16 @@ html[data-theme="dark"] .btn { border-width: 1px; border-color: var(--line); }
 .btn.ghost:hover { background: var(--bg-2); transform: none; }
 .btn.block { width: 100%; }
 .btn:disabled, .btn.is-disabled { opacity: .45; cursor: not-allowed; transform: none !important; box-shadow: var(--shadow-sm) !important; }
-.btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+.btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+
+/* Perangkat sentuh: tombol tetap slim, tapi area ketuk tetap nyaman. */
+@media (hover: none) and (pointer: coarse) {
+  .btn { min-height: 40px; }
+  .btn.sm { min-height: 36px; }
+  .icon-btn, .avatar-btn { width: 40px; height: 40px; }
+  .chip { min-height: 34px; }
+  input, select, textarea { font-size: 16px; }
+}
 
 .chip {
   display: inline-flex; align-items: center; gap: 6px;
