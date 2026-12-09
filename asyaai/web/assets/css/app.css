@@ -1358,10 +1358,10 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
 
 /* ---------- Avatar chat pakai brand mark ---------- */
 .brand-avatar { display: flex; align-items: center; justify-content: center; }
-/* Warna ikut .msg-avatar (accent-ink di assistant, putih di deep) supaya
- * kontras dengan latar avatar — jangan var(--accent) yang sama dengan bg. */
-.brand-avatar svg { width: 62%; height: 62%; color: inherit; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent)); }
-.msg.deepep .brand-avatar svg { color: #ff4d6d; filter: drop-shadow(0 0 6px rgba(255, 77, 109, .45)); }
+/* Ikon "A" selalu putih solid di atas latar aksen (biru/pink) — kontras penuh
+ * di tema terang/gelap, tanpa glow yang membuat tepi tampak buram/samar. */
+.brand-avatar svg { width: 62%; height: 62%; color: #fff; filter: drop-shadow(0 1px 1px rgba(11, 18, 32, .45)); }
+.msg.deepep .brand-avatar svg { color: #fff; filter: drop-shadow(0 1px 1px rgba(26, 0, 7, .5)); }
 
 /* ---------- Label brand di composer ---------- */
 .brand-label { display: inline-flex; align-items: center; color: var(--accent); }
@@ -1421,11 +1421,25 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
   .owner-pane .data-table { min-width: 560px; }
 }
 
-/* Navbar tetap muat di layar kecil: sembunyikan tombol sekunder. */
+/* Navbar layar kecil: semua kontrol tetap ada (pet, tema, badge tier) —
+ * dirapatkan, bukan disembunyikan. */
 @media (max-width: 560px) {
-  #mascotBtn { display: none; }
-  .status-badge { display: none; }
+  .topbar { gap: 6px; padding: 8px 10px; min-height: 52px; }
+  .icon-btn { width: 34px; height: 34px; }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .avatar-btn { width: 34px; height: 34px; font-size: 13px; }
+  .mode-btn { padding: 6px 9px; font-size: 11.5px; gap: 4px; }
+  .status-badge {
+    max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 10px; padding: 4px 8px;
+  }
+  .usage-badge { max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; padding: 4px 8px; }
 }
 @media (max-width: 420px) {
-  #themeBtn { display: none; }
+  .topbar { gap: 4px; padding: 8px 8px; }
+  .icon-btn { width: 32px; height: 32px; }
+  .avatar-btn { width: 32px; height: 32px; font-size: 12px; }
+  .mode-label { max-width: 62px; overflow: hidden; text-overflow: ellipsis; }
+  .status-badge { max-width: 74px; }
+  .usage-badge { max-width: 70px; }
 }

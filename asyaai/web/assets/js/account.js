@@ -904,4 +904,30 @@
     restoreSupabaseSession: restoreSupabaseSession,
     planLabel: planLabel
   };
+
+  /* Status tier auto-detect: begitu tab kembali aktif (atau koneksi balik),
+   * profil diambil ulang dari server — membership/DEEP-AI yang baru aktif
+   * langsung tampil di badge tanpa logout/login. */
+  let tierSyncBusy = false;
+  async function syncTier() {
+    if (tierSyncBusy || !A.state.api || !A.state.api.endpoint) return;
+    const stored = S().authSession();
+    if (!stored || !stored.access_token) return;
+    tierSyncBusy = true;
+    try {
+      const headers = await A.api.authHeaders();
+      const profile = await A.api.authProfile(headers.Authorization.slice(7));
+      profile.authProvider = A.state.user && A.state.user.authProvider || 'manual';
+      S().setRemoteSession(profile, stored, 'tier-sync');
+      A.app.renderChrome();
+    } catch (error) {
+      if (error && error.code === 'unauthorized') { S().logout(); A.app.renderChrome(); }
+    } finally {
+      tierSyncBusy = false;
+    }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') syncTier();
+  });
+  window.addEventListener('online', syncTier);
 })();
