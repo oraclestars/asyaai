@@ -497,6 +497,7 @@
     const badge = $('gatewayModeBadge');
     if (badge) badge.textContent = mode === 'deep' ? 'DEEP-AI • ISOLATED' : 'ASYAAI • UTAMA';
     const routes = gatewayConfig && gatewayConfig.routing && gatewayConfig.routing[mode] || [];
+    const llmSources = gatewayConfig && Array.isArray(gatewayConfig.llm_sources) ? gatewayConfig.llm_sources : [];
     root.innerHTML =
       '<div class="gateway-layout">' +
       '<div class="card"><div class="section-head"><span>Auto-route ' + (mode === 'deep' ? 'DEEP-AI • ISOLATED' : 'ASYAAI') + '</span><span class="badge">SERVER GATEWAY</span></div>' +
@@ -529,6 +530,11 @@
           '<div class="icon-row"><button class="btn" type="submit">Buka kunci</button></div></form>'
         : '') +
       '</div>' +
+      '<div class="card"><div class="section-head"><span>Katalog LLM Server (DB)</span><span class="badge">' + (llmSources.length ? llmSources.length + ' sumber' : 'KOSONG') + '</span></div>' +
+      '<p class="fine">Daftar LLM gratis/free-tier yang tersimpan di database (app_settings) dan disajikan lewat API Worker. Yang bertanda ASYAAI sudah terhubung ke gateway; sisanya bisa dipakai lewat BYOK bila punya endpoint API-nya.</p>' +
+      (llmSources.length ? '<div class="gateway-routes" style="max-height:260px;overflow:auto">' + llmSources.map(function (s) {
+        return '<div class="kv"><span>' + A.esc(s.name) + (s.asyaai ? ' <span class="badge tier-free">ASYAAI</span>' : '') + '</span><b>' + A.esc(s.free || 'free tier') + '</b></div>';
+      }).join('') : '<p class="fine">Katalog belum tersedia — hubungkan Worker lalu refresh.</p>') + '</div>' +
       '<div class="card"><h3>Mode terpisah</h3><p class="fine">ASYAAI dan DEEP-AI menggunakan riwayat, konteks, route model, pemilihan BYOK, dan kuota yang terpisah. BYOK yang diatur di sini hanya berlaku untuk mode terpilih.</p>' +
       '<button class="btn sm" type="button" data-gateway-mode="' + (mode === 'deep' ? 'main' : 'deep') + '">Buka pengaturan ' + (mode === 'deep' ? 'ASYAAI' : 'DEEP-AI') + '</button></div>' +
       '</div>';

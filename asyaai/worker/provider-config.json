@@ -504,6 +504,55 @@
       "protocol": "openai",
       "label": "Zro (MoonMath)",
       "hint": "deepseek-v4.1-flash"
+    },
+    "requesty": {
+      "label": "Requesty",
+      "base": "https://router.requesty.ai/v1",
+      "key": "REQUESTY_API_KEY",
+      "protocol": "openai",
+      "hint": "openai/gpt-4o-mini"
+    },
+    "novai": {
+      "label": "NovAI",
+      "base": "https://aiapi-pro.com/v1",
+      "key": "NOVAI_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "cheapllm": {
+      "label": "CheapLLM.shop",
+      "base": "https://cheapllm.shop/v1",
+      "key": "CHEAPLLM_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "llm7": {
+      "label": "LLM7.io",
+      "base": "https://api.llm7.io/v1",
+      "key": null,
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "modelscope": {
+      "label": "ModelScope",
+      "base": "https://api-inference.modelscope.cn/v1",
+      "key": "MODELSCOPE_API_KEY",
+      "protocol": "openai",
+      "hint": "Qwen/Qwen2.5-72B-Instruct"
+    },
+    "ollama_cloud": {
+      "label": "Ollama Cloud",
+      "base": "https://ollama.com/v1",
+      "key": "OLLAMA_CLOUD_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-oss:120b"
+    },
+    "clarifai": {
+      "label": "Clarifai",
+      "base": "https://api.clarifai.com/v2/ext/openai/v1",
+      "key": "CLARIFAI_API_KEY",
+      "protocol": "openai",
+      "hint": "openai/gpt-4o-mini"
     }
   },
   "capabilities": {
@@ -768,6 +817,27 @@
       "text"
     ],
     "zro": [
+      "text"
+    ],
+    "requesty": [
+      "text"
+    ],
+    "novai": [
+      "text"
+    ],
+    "cheapllm": [
+      "text"
+    ],
+    "llm7": [
+      "text"
+    ],
+    "modelscope": [
+      "text"
+    ],
+    "ollama_cloud": [
+      "text"
+    ],
+    "clarifai": [
       "text"
     ]
   },

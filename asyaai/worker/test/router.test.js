@@ -852,7 +852,7 @@ test('public config lists mode-specific routes without exposing provider keys', 
   // groq di-enumerasi di modelCapabilities — model tak terdaftar text-only.
   assert.deepEqual(config.routing.main, [{ provider: 'groq', model: 'main-model', caps: ['text'] }]);
   assert.deepEqual(config.routing.deep, [{ provider: 'cerebras', model: 'deep-model', caps: ['text', 'tools'] }]);
-  assert.equal(config.providers.length, 69);
+  assert.equal(config.providers.length, 76);
   assert.deepEqual(config.providers.find(provider => provider.id === 'mistral'), {
     id: 'mistral',
     label: 'Mistral',

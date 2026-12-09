@@ -50,7 +50,14 @@
     { id: 'azure_openai', label: 'Azure OpenAI', hint: 'deployment-name' },
     { id: 'custom_openai', label: 'Custom OpenAI-compatible', hint: 'model-id' },
     { id: 'cloudflare_gateway', label: 'Cloudflare AI Gateway', hint: '@cf/meta/llama-3.1-8b-instruct' },
-    { id: 'custom_anthropic', label: 'Custom Anthropic-compatible', hint: 'model-id' }
+    { id: 'custom_anthropic', label: 'Custom Anthropic-compatible', hint: 'model-id' },
+    { id: 'requesty', label: 'Requesty', hint: 'openai/gpt-4o-mini' },
+    { id: 'novai', label: 'NovAI', hint: 'gpt-4o-mini' },
+    { id: 'cheapllm', label: 'CheapLLM.shop', hint: 'gpt-4o-mini' },
+    { id: 'llm7', label: 'LLM7.io', hint: 'gpt-4o-mini' },
+    { id: 'modelscope', label: 'ModelScope', hint: 'Qwen/Qwen2.5-72B-Instruct' },
+    { id: 'ollama_cloud', label: 'Ollama Cloud', hint: 'gpt-oss:120b' },
+    { id: 'clarifai', label: 'Clarifai', hint: 'openai/gpt-4o-mini' }
   ];
 
 
