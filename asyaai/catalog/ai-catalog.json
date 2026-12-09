@@ -1,0 +1,5051 @@
+{
+  "_comment": "ASYAAI master catalog - single source of truth for all AI/LLM/ML providers. Edit THIS file, then run: node scripts/sync-catalog.mjs",
+  "version": 1,
+  "generated": "2026-12-09T06:37:21.719Z",
+  "chat": {
+    "deepseek": {
+      "base": "https://api.deepseek.com",
+      "key": "DEEPSEEK_API_KEY",
+      "protocol": "openai",
+      "label": "DeepSeek",
+      "hint": "deepseek-chat"
+    },
+    "groq": {
+      "base": "https://api.groq.com/openai/v1",
+      "key": "GROQ_API_KEY",
+      "protocol": "openai",
+      "label": "Groq",
+      "hint": "llama-3.3-70b-versatile"
+    },
+    "cerebras": {
+      "base": "https://api.cerebras.ai/v1",
+      "key": "CEREBRAS_API_KEY",
+      "protocol": "openai",
+      "label": "Cerebras",
+      "hint": "llama3.1-70b"
+    },
+    "cohere": {
+      "base": "https://api.cohere.ai/compatibility/v1",
+      "key": "COHERE_API_KEY",
+      "protocol": "openai",
+      "label": "Cohere",
+      "hint": "command-a-plus-05-2026"
+    },
+    "openrouter": {
+      "base": "https://openrouter.ai/api/v1",
+      "key": "OPENROUTER_API_KEY",
+      "protocol": "openai",
+      "label": "OpenRouter",
+      "hint": "openrouter/model-id"
+    },
+    "openai": {
+      "base": "https://api.openai.com/v1",
+      "key": "OPENAI_API_KEY",
+      "protocol": "openai",
+      "label": "OpenAI",
+      "hint": "gpt-4o-mini"
+    },
+    "ai21": {
+      "base": "https://api.ai21.com/studio/v1",
+      "key": "AI21_API_KEY",
+      "protocol": "openai",
+      "label": "AI21 Labs",
+      "hint": "jamba-large"
+    },
+    "anthropic": {
+      "base": "https://api.anthropic.com",
+      "key": "ANTHROPIC_API_KEY",
+      "protocol": "anthropic",
+      "label": "Claude (Anthropic)",
+      "hint": "claude-3-5-haiku-latest"
+    },
+    "gemini": {
+      "base": "https://generativelanguage.googleapis.com/v1beta",
+      "key": "GEMINI_API_KEY",
+      "protocol": "gemini",
+      "label": "Gemini",
+      "hint": "gemini-2.0-flash"
+    },
+    "mistral": {
+      "base": "https://api.mistral.ai/v1",
+      "key": "MISTRAL_API_KEY",
+      "protocol": "openai",
+      "label": "Mistral",
+      "hint": "mistral-small-latest"
+    },
+    "xai": {
+      "base": "https://api.x.ai/v1",
+      "key": "XAI_API_KEY",
+      "protocol": "openai",
+      "label": "xAI",
+      "hint": "grok-2-latest"
+    },
+    "together": {
+      "base": "https://api.together.xyz/v1",
+      "key": "TOGETHER_API_KEY",
+      "protocol": "openai",
+      "label": "Together AI",
+      "hint": "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo"
+    },
+    "fireworks": {
+      "base": "https://api.fireworks.ai/inference/v1",
+      "key": "FIREWORKS_API_KEY",
+      "protocol": "openai",
+      "label": "Fireworks AI",
+      "hint": "accounts/fireworks/models/llama-v3p1-70b-instruct"
+    },
+    "friendli": {
+      "base": "https://api.friendli.ai/serverless/v1",
+      "key": "FRIENDLI_API_KEY",
+      "protocol": "openai",
+      "label": "FriendliAI",
+      "hint": "zai-org/GLM-5.4"
+    },
+    "deepinfra": {
+      "base": "https://api.deepinfra.com/v1/openai",
+      "key": "DEEPINFRA_API_KEY",
+      "protocol": "openai",
+      "label": "DeepInfra",
+      "hint": "meta-llama/Meta-Llama-3.1-70B-Instruct"
+    },
+    "sambanova": {
+      "base": "https://api.sambanova.ai/v1",
+      "key": "SAMBANOVA_API_KEY",
+      "protocol": "openai",
+      "label": "SambaNova",
+      "hint": "Meta-Llama-3.1-70B-Instruct"
+    },
+    "nvidia": {
+      "base": "https://integrate.api.nvidia.com/v1",
+      "key": "NVIDIA_API_KEY",
+      "protocol": "openai",
+      "label": "NVIDIA NIM",
+      "hint": "meta/llama-3.1-70b-instruct"
+    },
+    "siliconflow": {
+      "base": "https://api.siliconflow.com/v1",
+      "key": "SILICONFLOW_API_KEY",
+      "protocol": "openai",
+      "label": "SiliconFlow",
+      "hint": "Qwen/Qwen2.5-72B-Instruct"
+    },
+    "nebius": {
+      "base": "https://api.tokenfactory.nebius.com/v1",
+      "key": "NEBIUS_API_KEY",
+      "protocol": "openai",
+      "label": "Nebius",
+      "hint": "meta-llama/Meta-Llama-3.1-70B-Instruct"
+    },
+    "perplexity": {
+      "base": "https://api.perplexity.ai",
+      "key": "PERPLEXITY_API_KEY",
+      "protocol": "openai",
+      "label": "Perplexity",
+      "hint": "sonar"
+    },
+    "novita": {
+      "base": "https://api.novita.ai/v3/openai",
+      "key": "NOVITA_API_KEY",
+      "protocol": "openai",
+      "label": "Novita",
+      "hint": "meta-llama/llama-3.1-70b-instruct"
+    },
+    "huggingface": {
+      "base": "https://router.huggingface.co/v1",
+      "key": "HUGGINGFACE_API_KEY",
+      "protocol": "openai",
+      "label": "Hugging Face",
+      "hint": "deepseek-ai/DeepSeek-R1"
+    },
+    "hyperbolic": {
+      "base": "https://api.hyperbolic.xyz/v1",
+      "key": "HYPERBOLIC_API_KEY",
+      "protocol": "openai",
+      "label": "Hyperbolic",
+      "hint": "meta-llama/Meta-Llama-3.1-70B-Instruct"
+    },
+    "featherless": {
+      "base": "https://api.featherless.ai/v1",
+      "key": "FEATHERLESS_API_KEY",
+      "protocol": "openai",
+      "label": "Featherless AI",
+      "hint": "meta-llama/Meta-Llama-3.1-70B-Instruct"
+    },
+    "moonshot": {
+      "base": "https://api.moonshot.ai/v1",
+      "key": "MOONSHOT_API_KEY",
+      "protocol": "openai",
+      "label": "Moonshot AI",
+      "hint": "kimi-k2-0711-preview"
+    },
+    "zai": {
+      "base": "https://open.bigmodel.cn/api/paas/v4",
+      "key": "ZAI_API_KEY",
+      "protocol": "openai",
+      "label": "Z.ai / GLM",
+      "hint": "glm-4.5"
+    },
+    "dashscope": {
+      "base": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "key": "DASHSCOPE_API_KEY",
+      "protocol": "openai",
+      "label": "Alibaba DashScope",
+      "hint": "qwen-plus"
+    },
+    "tencent": {
+      "base": "https://api.hunyuan.cloud.tencent.com/v1",
+      "key": "TENCENT_HUNYUAN_API_KEY",
+      "protocol": "openai",
+      "label": "Tencent Hunyuan",
+      "hint": "hunyuan-turbos-latest"
+    },
+    "minimax": {
+      "base": "https://api.minimax.io/v1",
+      "key": "MINIMAX_API_KEY",
+      "protocol": "openai",
+      "label": "MiniMax",
+      "hint": "MiniMax-M4"
+    },
+    "vercel": {
+      "base": "https://ai-gateway.vercel.sh/v1",
+      "key": "VERCEL_AI_GATEWAY_API_KEY",
+      "protocol": "openai",
+      "label": "Vercel AI Gateway",
+      "hint": "anthropic/claude-opus-5"
+    },
+    "sarvam": {
+      "base": "https://api.sarvam.ai/v1",
+      "key": "SARVAM_API_KEY",
+      "protocol": "openai",
+      "authHeaders": [
+        {
+          "name": "Authorization",
+          "prefix": "Bearer "
+        },
+        {
+          "name": "api-subscription-key",
+          "prefix": ""
+        }
+      ],
+      "label": "Sarvam AI",
+      "hint": "sarvam-105b"
+    },
+    "upstage": {
+      "base": "https://api.upstage.ai/v1",
+      "key": "UPSTAGE_API_KEY",
+      "protocol": "openai",
+      "label": "Upstage",
+      "hint": "solar-pro-4"
+    },
+    "azure_openai": {
+      "baseEnv": "AZURE_OPENAI_ENDPOINT",
+      "apiVersionEnv": "AZURE_OPENAI_API_VERSION",
+      "key": "AZURE_OPENAI_API_KEY",
+      "protocol": "azure-openai",
+      "label": "Azure OpenAI",
+      "hint": "deployment-name"
+    },
+    "custom_openai": {
+      "baseEnv": "CUSTOM_OPENAI_BASE_URL",
+      "key": "CUSTOM_OPENAI_API_KEY",
+      "protocol": "openai",
+      "label": "Custom OpenAI-compatible",
+      "hint": "model-id"
+    },
+    "cloudflare_workers_ai": {
+      "base": "https://api.cloudflare.com/client/v4/accounts",
+      "accountIdEnv": "CLOUDFLARE_ACCOUNT_ID",
+      "basePath": "/ai/v1",
+      "key": "CLOUDFLARE_API_TOKEN",
+      "protocol": "openai",
+      "label": "Cloudflare Workers AI",
+      "hint": "@cf/meta/llama-3.1-8b-instruct",
+      "freeTier": true
+    },
+    "cloudflare_gateway": {
+      "base": "https://api.cloudflare.com/client/v4/accounts",
+      "accountIdEnv": "CLOUDFLARE_ACCOUNT_ID",
+      "basePath": "/ai/v1",
+      "gatewayIdEnv": "CLOUDFLARE_AI_GATEWAY_ID",
+      "key": "CLOUDFLARE_API_TOKEN",
+      "protocol": "openai",
+      "label": "Cloudflare AI Gateway",
+      "hint": "@cf/meta/llama-3.1-8b-instruct"
+    },
+    "custom_anthropic": {
+      "baseEnv": "CUSTOM_ANTHROPIC_BASE_URL",
+      "key": "CUSTOM_ANTHROPIC_API_KEY",
+      "protocol": "anthropic",
+      "label": "Custom Anthropic-compatible",
+      "hint": "model-id"
+    },
+    "pollinations": {
+      "base": "https://text.pollinations.ai",
+      "protocol": "openai",
+      "label": "Pollinations",
+      "hint": "openai | openai-fast | mistral | qwen-coder",
+      "authHeaders": [],
+      "freeTier": true,
+      "chatPath": "/openai"
+    },
+    "cosmosrp": {
+      "base": "https://api.pawan.krd/cosmosrp/v1",
+      "key": "",
+      "protocol": "openai",
+      "label": "CosmosRP Free Proxy",
+      "hint": "cosmosrp",
+      "authHeaders": [],
+      "freeTier": true
+    },
+    "github_models": {
+      "base": "https://models.github.ai/inference",
+      "key": "GITHUB_MODELS_API_KEY",
+      "protocol": "openai",
+      "label": "GitHub Models",
+      "hint": "openai/gpt-4o-mini"
+    },
+    "glhf": {
+      "base": "https://glhf.chat/api/openai/v1",
+      "key": "GLHF_API_KEY",
+      "protocol": "openai",
+      "label": "GLHF.chat",
+      "hint": "hf:meta-llama/Llama-3.3-70B-Instruct"
+    },
+    "arliai": {
+      "base": "https://api.arliai.com/v1",
+      "key": "ARLIAI_API_KEY",
+      "protocol": "openai",
+      "label": "ArliAI",
+      "hint": "Mistral-Nemo-12B-Instruct-2407"
+    },
+    "chutes": {
+      "base": "https://llm.chutes.ai/v1",
+      "key": "CHUTES_API_KEY",
+      "protocol": "openai",
+      "label": "Chutes AI",
+      "hint": "deepseek-ai/DeepSeek-R1"
+    },
+    "kluster": {
+      "base": "https://api.kluster.ai/v1",
+      "key": "KLUSTER_API_KEY",
+      "protocol": "openai",
+      "label": "Kluster AI",
+      "hint": "klusterai/Meta-Llama-3.3-70B-Instruct-Turbo"
+    },
+    "aimlapi": {
+      "base": "https://api.aimlapi.com/v1",
+      "key": "AIMLAPI_API_KEY",
+      "protocol": "openai",
+      "label": "AI/ML API",
+      "hint": "gpt-4o-mini"
+    },
+    "lepton": {
+      "base": "https://llama3-3-70b.lepton.run/api/v1",
+      "key": "LEPTON_API_TOKEN",
+      "protocol": "openai",
+      "label": "Lepton AI",
+      "hint": "llama3-3-70b"
+    },
+    "scaleway": {
+      "base": "https://api.scaleway.ai/v1",
+      "key": "SCALEWAY_API_KEY",
+      "protocol": "openai",
+      "label": "Scaleway Generative APIs",
+      "hint": "llama-3.3-70b-instruct"
+    },
+    "ovh": {
+      "base": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "key": "OVH_AI_ENDPOINTS_API_KEY",
+      "protocol": "openai",
+      "label": "OVHcloud AI Endpoints",
+      "hint": "Meta-Llama-3_3-70B-Instruct"
+    },
+    "ionos": {
+      "base": "https://openai.inference.de-txl.ionos.com/v1",
+      "key": "IONOS_API_KEY",
+      "protocol": "openai",
+      "label": "IONOS AI Model Hub",
+      "hint": "meta-llama/Llama-3.3-70B-Instruct"
+    },
+    "writer": {
+      "base": "https://api.writer.com/v1",
+      "key": "WRITER_API_KEY",
+      "protocol": "openai",
+      "label": "Writer Palmyra",
+      "hint": "palmyra-x-004"
+    },
+    "reka": {
+      "base": "https://api.reka.ai/v1",
+      "key": "REKA_API_KEY",
+      "protocol": "openai",
+      "label": "Reka AI",
+      "hint": "reka-flash"
+    },
+    "yi": {
+      "base": "https://api.lingyiwanwu.com/v1",
+      "key": "YI_API_KEY",
+      "protocol": "openai",
+      "label": "Yi / Lingyi Wanwu",
+      "hint": "yi-lightning"
+    },
+    "baichuan": {
+      "base": "https://api.baichuan-ai.com/v1",
+      "key": "BAICHUAN_API_KEY",
+      "protocol": "openai",
+      "label": "Baichuan AI",
+      "hint": "Baichuan4"
+    },
+    "stepfun": {
+      "base": "https://api.stepfun.com/v1",
+      "key": "STEPFUN_API_KEY",
+      "protocol": "openai",
+      "label": "StepFun",
+      "hint": "step-2-16k"
+    },
+    "avian": {
+      "base": "https://api.avian.io/v1",
+      "key": "AVIAN_API_KEY",
+      "protocol": "openai",
+      "label": "Avian.io",
+      "hint": "deepseek/deepseek-r1"
+    },
+    "venice": {
+      "base": "https://api.venice.ai/api/v1",
+      "key": "VENICE_API_KEY",
+      "protocol": "openai",
+      "label": "Venice AI",
+      "hint": "llama-3.3-70b"
+    },
+    "aethercomputee": {
+      "base": "https://api.aethercomputee.com/v1",
+      "key": "AETHERCOMPUTEE_API_KEY",
+      "protocol": "openai",
+      "label": "AetherComputee",
+      "hint": "deepseek-v4.1-flash"
+    },
+    "ai_horde": {
+      "base": "https://oai.aihorde.net/v1",
+      "key": "AIHORDE_API_KEY",
+      "protocol": "openai",
+      "label": "AI Horde (komunitas)",
+      "hint": "koboldcpp/Qwen3-4B",
+      "freeTier": true
+    },
+    "aion_labs": {
+      "base": "https://api.aionlabs.ai/v1",
+      "key": "AIONLABS_API_KEY",
+      "protocol": "openai",
+      "label": "Aion Labs",
+      "hint": "aion-labs/aion-3.5-mini"
+    },
+    "freeinference": {
+      "base": "https://freeinference.org/v1",
+      "key": "FREEINFERENCE_API_KEY",
+      "protocol": "openai",
+      "label": "FreeInference",
+      "hint": "deepseek-v4-flash"
+    },
+    "inpherio": {
+      "base": "https://inpherio.co.uk/v1",
+      "key": "INPHERIO_API_KEY",
+      "protocol": "openai",
+      "label": "Inpherio",
+      "hint": "qwen3.5:2b"
+    },
+    "meganova": {
+      "base": "https://api.meganova.ai/v1",
+      "key": "MEGANOVA_API_KEY",
+      "protocol": "openai",
+      "label": "MegaNova AI",
+      "hint": "meganova-ai/manta-flash-1.0"
+    },
+    "opentyphoon": {
+      "base": "https://api.opentyphoon.ai/v1",
+      "key": "OPENTYPHOON_API_KEY",
+      "protocol": "openai",
+      "label": "OpenTyphoon",
+      "hint": "typhoon-v2.5-30b-a3b-instruct"
+    },
+    "plugsky": {
+      "base": "https://api.plugsky.com/v1",
+      "key": "PLUGSKY_API_KEY",
+      "protocol": "openai",
+      "label": "Plugsky",
+      "hint": "plugsky-lite"
+    },
+    "runcrate": {
+      "base": "https://api.runcrate.ai/v1",
+      "key": "RUNCRATE_API_KEY",
+      "protocol": "openai",
+      "label": "Runcrate",
+      "hint": "deepseek-ai/DeepSeek-V4.1-Flash"
+    },
+    "sea_lion": {
+      "base": "https://api.sea-lion.ai/v1",
+      "key": "SEALION_API_KEY",
+      "protocol": "openai",
+      "label": "SEA-LION API (AI Singapore)",
+      "hint": "aisingapore/Qwen-SEA-LION-v4.5-27B-IT"
+    },
+    "zro": {
+      "base": "https://zro.moonmath.ai/v1",
+      "key": "ZRO_API_KEY",
+      "protocol": "openai",
+      "label": "Zro (MoonMath)",
+      "hint": "deepseek-v4.1-flash"
+    },
+    "requesty": {
+      "label": "Requesty",
+      "base": "https://router.requesty.ai/v1",
+      "key": "REQUESTY_API_KEY",
+      "protocol": "openai",
+      "hint": "openai/gpt-4o-mini"
+    },
+    "novai": {
+      "label": "NovAI",
+      "base": "https://aiapi-pro.com/v1",
+      "key": "NOVAI_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "cheapllm": {
+      "label": "CheapLLM.shop",
+      "base": "https://cheapllm.shop/v1",
+      "key": "CHEAPLLM_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "llm7": {
+      "label": "LLM7.io",
+      "base": "https://api.llm7.io/v1",
+      "key": null,
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "modelscope": {
+      "label": "ModelScope",
+      "base": "https://api-inference.modelscope.cn/v1",
+      "key": "MODELSCOPE_API_KEY",
+      "protocol": "openai",
+      "hint": "Qwen/Qwen2.5-72B-Instruct"
+    },
+    "ollama_cloud": {
+      "label": "Ollama Cloud",
+      "base": "https://ollama.com/v1",
+      "key": "OLLAMA_CLOUD_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-oss:120b"
+    },
+    "clarifai": {
+      "label": "Clarifai",
+      "base": "https://api.clarifai.com/v2/ext/openai/v1",
+      "key": "CLARIFAI_API_KEY",
+      "protocol": "openai",
+      "hint": "openai/gpt-4o-mini"
+    },
+    "lambda": {
+      "label": "Lambda",
+      "base": "https://api.lambda.ai/v1",
+      "key": "LAMBDA_API_KEY",
+      "protocol": "openai",
+      "hint": "llama3.3-70b-instruct"
+    },
+    "baseten": {
+      "label": "Baseten",
+      "base": "https://inference.baseten.co/v1",
+      "key": "BASETEN_API_KEY",
+      "protocol": "openai",
+      "hint": "meta-llama/Llama-3.3-70B-Instruct"
+    },
+    "bedrock_openai": {
+      "label": "AWS Bedrock (OpenAI-compat)",
+      "base": "https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1",
+      "key": "BEDROCK_API_KEY",
+      "protocol": "openai",
+      "hint": "us.anthropic.claude-3-5-haiku-20241022-v1:0"
+    },
+    "portkey": {
+      "label": "Portkey Gateway",
+      "base": "https://api.portkey.ai/v1",
+      "key": "PORTKEY_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "glama": {
+      "label": "Glama Gateway",
+      "base": "https://glama.ai/api/gateway/openai/v1",
+      "key": "GLAMA_API_KEY",
+      "protocol": "openai",
+      "hint": "openai/gpt-4o-mini"
+    },
+    "martian": {
+      "label": "Martian Gateway",
+      "base": "https://api.withmartian.com/v1",
+      "key": "MARTIAN_API_KEY",
+      "protocol": "openai",
+      "hint": "openai/gpt-4o-mini"
+    },
+    "nano_gpt": {
+      "label": "NanoGPT",
+      "base": "https://nano-gpt.com/api/v1",
+      "key": "NANOGPT_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "swarms": {
+      "label": "Swarms",
+      "base": "https://api.swarms.world/v1",
+      "key": "SWARMS_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o"
+    },
+    "inference_net": {
+      "label": "Inference.net",
+      "base": "https://api.inference.net/v1",
+      "key": "INFERENCE_NET_API_KEY",
+      "protocol": "openai",
+      "hint": "deepseek-ai/DeepSeek-V3"
+    },
+    "cortecs": {
+      "label": "Cortecs",
+      "base": "https://api.cortecs.ai/v1",
+      "key": "CORTECS_API_KEY",
+      "protocol": "openai",
+      "hint": "openai/gpt-4o-mini"
+    },
+    "parasail": {
+      "label": "Parasail",
+      "base": "https://api.parasail.io/v1",
+      "key": "PARASAIL_API_KEY",
+      "protocol": "openai",
+      "hint": "meta-llama/Llama-3.3-70B-Instruct"
+    },
+    "vultr": {
+      "label": "Vultr AI",
+      "base": "https://api.vultrinference.com/v1",
+      "key": "VULTR_API_KEY",
+      "protocol": "openai",
+      "hint": "meta-llama/llama-3.3-70b-instruct"
+    },
+    "electronhub": {
+      "label": "ElectronHub",
+      "base": "https://api.electronhub.ai/v1",
+      "key": "ELECTRONHUB_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "shuttleai": {
+      "label": "ShuttleAI",
+      "base": "https://api.shuttleai.app/v1",
+      "key": "SHUTTLEAI_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "ark_doubao": {
+      "label": "Volcengine Ark (Doubao)",
+      "base": "https://ark.cn-beijing.volces.com/api/v3",
+      "key": "ARK_API_KEY",
+      "protocol": "openai",
+      "hint": "doubao-seed-1.6"
+    },
+    "qianfan": {
+      "label": "Baidu Qianfan (ERNIE)",
+      "base": "https://qianfan.baidubce.com/v2",
+      "key": "QIANFAN_API_KEY",
+      "protocol": "openai",
+      "hint": "ernie-4.5-turbo"
+    },
+    "spark": {
+      "label": "iFlytek Spark",
+      "base": "https://spark-api-open.xf-yun.com/v1",
+      "key": "SPARK_API_KEY",
+      "protocol": "openai",
+      "hint": "generalv3.5"
+    },
+    "zhinao": {
+      "label": "360 Zhinao",
+      "base": "https://api.360.cn/v1",
+      "key": "ZHINAO_API_KEY",
+      "protocol": "openai",
+      "hint": "360gpt-pro"
+    },
+    "kilocode": {
+      "label": "Kilo Code",
+      "base": "https://api.kilocode.ai/v1",
+      "key": "KILOCODE_API_KEY",
+      "protocol": "openai",
+      "hint": "claude-sonnet-4"
+    },
+    "agnes_ai": {
+      "label": "Agnes AI",
+      "base": "https://api.agnes-ai.com/v1",
+      "key": "AGNES_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "gonka": {
+      "label": "Gonka Broker",
+      "base": "https://api.gonkabroker.com/v1",
+      "key": "GONKA_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "perch_ai": {
+      "label": "Perch AI",
+      "base": "https://api.perchai.com/v1",
+      "key": "PERCH_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "freeaiapikey": {
+      "label": "FreeAIapikey",
+      "base": "https://freeaiapikey.com/v1",
+      "key": "FREEAIKEY_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "free_ai": {
+      "label": "Free.ai",
+      "base": "https://free.ai/v1",
+      "key": "FREEAI_API_KEY",
+      "protocol": "openai",
+      "hint": "gpt-4o-mini"
+    },
+    "opencode_zen": {
+      "label": "OpenCode Zen",
+      "base": "https://opencode.ai/zen/v1",
+      "key": "OPENCODE_ZEN_API_KEY",
+      "protocol": "openai",
+      "hint": "grok-code"
+    }
+  },
+  "capabilities": {
+    "deepseek": [
+      "text",
+      "reasoning"
+    ],
+    "groq": [
+      "text",
+      "tools",
+      "vision"
+    ],
+    "cerebras": [
+      "text",
+      "tools"
+    ],
+    "cohere": [
+      "text",
+      "tools"
+    ],
+    "openrouter": [
+      "text",
+      "vision",
+      "tools",
+      "reasoning"
+    ],
+    "openai": [
+      "text",
+      "vision",
+      "tools",
+      "reasoning"
+    ],
+    "ai21": [
+      "text"
+    ],
+    "anthropic": [
+      "text",
+      "vision",
+      "document",
+      "tools",
+      "reasoning"
+    ],
+    "gemini": [
+      "text",
+      "vision",
+      "document",
+      "tools",
+      "reasoning"
+    ],
+    "mistral": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "xai": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "together": [
+      "text",
+      "vision"
+    ],
+    "fireworks": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "friendli": [
+      "text"
+    ],
+    "deepinfra": [
+      "text",
+      "vision"
+    ],
+    "sambanova": [
+      "text",
+      "tools"
+    ],
+    "nvidia": [
+      "text",
+      "vision"
+    ],
+    "siliconflow": [
+      "text",
+      "vision"
+    ],
+    "nebius": [
+      "text",
+      "vision"
+    ],
+    "perplexity": [
+      "text",
+      "tools"
+    ],
+    "novita": [
+      "text",
+      "vision"
+    ],
+    "huggingface": [
+      "text"
+    ],
+    "hyperbolic": [
+      "text",
+      "vision"
+    ],
+    "featherless": [
+      "text"
+    ],
+    "moonshot": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "zai": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "dashscope": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "tencent": [
+      "text",
+      "vision"
+    ],
+    "minimax": [
+      "text",
+      "vision"
+    ],
+    "vercel": [
+      "text",
+      "vision",
+      "tools",
+      "reasoning"
+    ],
+    "sarvam": [
+      "text"
+    ],
+    "upstage": [
+      "text",
+      "vision"
+    ],
+    "azure_openai": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "custom_openai": [
+      "text"
+    ],
+    "cloudflare_workers_ai": [
+      "text",
+      "reasoning"
+    ],
+    "cloudflare_gateway": [
+      "text",
+      "reasoning"
+    ],
+    "custom_anthropic": [
+      "text",
+      "vision",
+      "document",
+      "tools",
+      "reasoning"
+    ],
+    "pollinations": [
+      "text"
+    ],
+    "cosmosrp": [
+      "text"
+    ],
+    "github_models": [
+      "text",
+      "vision",
+      "tools"
+    ],
+    "glhf": [
+      "text"
+    ],
+    "arliai": [
+      "text"
+    ],
+    "chutes": [
+      "text"
+    ],
+    "kluster": [
+      "text"
+    ],
+    "aimlapi": [
+      "text"
+    ],
+    "lepton": [
+      "text"
+    ],
+    "scaleway": [
+      "text"
+    ],
+    "ovh": [
+      "text"
+    ],
+    "ionos": [
+      "text"
+    ],
+    "writer": [
+      "text"
+    ],
+    "reka": [
+      "text"
+    ],
+    "yi": [
+      "text"
+    ],
+    "baichuan": [
+      "text"
+    ],
+    "stepfun": [
+      "text"
+    ],
+    "avian": [
+      "text"
+    ],
+    "venice": [
+      "text"
+    ],
+    "aethercomputee": [
+      "text"
+    ],
+    "ai_horde": [
+      "text"
+    ],
+    "aion_labs": [
+      "text"
+    ],
+    "freeinference": [
+      "text"
+    ],
+    "inpherio": [
+      "text"
+    ],
+    "meganova": [
+      "text"
+    ],
+    "opentyphoon": [
+      "text"
+    ],
+    "plugsky": [
+      "text"
+    ],
+    "runcrate": [
+      "text"
+    ],
+    "sea_lion": [
+      "text"
+    ],
+    "zro": [
+      "text"
+    ],
+    "requesty": [
+      "text"
+    ],
+    "novai": [
+      "text"
+    ],
+    "cheapllm": [
+      "text"
+    ],
+    "llm7": [
+      "text"
+    ],
+    "modelscope": [
+      "text"
+    ],
+    "ollama_cloud": [
+      "text"
+    ],
+    "clarifai": [
+      "text"
+    ],
+    "lambda": [
+      "text"
+    ],
+    "baseten": [
+      "text"
+    ],
+    "bedrock_openai": [
+      "text"
+    ],
+    "portkey": [
+      "text"
+    ],
+    "glama": [
+      "text"
+    ],
+    "martian": [
+      "text"
+    ],
+    "nano_gpt": [
+      "text"
+    ],
+    "swarms": [
+      "text"
+    ],
+    "inference_net": [
+      "text"
+    ],
+    "cortecs": [
+      "text"
+    ],
+    "parasail": [
+      "text"
+    ],
+    "vultr": [
+      "text"
+    ],
+    "electronhub": [
+      "text"
+    ],
+    "shuttleai": [
+      "text"
+    ],
+    "ark_doubao": [
+      "text"
+    ],
+    "qianfan": [
+      "text"
+    ],
+    "spark": [
+      "text"
+    ],
+    "zhinao": [
+      "text"
+    ],
+    "kilocode": [
+      "text"
+    ],
+    "agnes_ai": [
+      "text"
+    ],
+    "gonka": [
+      "text"
+    ],
+    "perch_ai": [
+      "text"
+    ],
+    "freeaiapikey": [
+      "text"
+    ],
+    "free_ai": [
+      "text"
+    ],
+    "opencode_zen": [
+      "text"
+    ]
+  },
+  "image": {
+    "cloudflare_workers_ai": {
+      "endpoint": "https://api.cloudflare.com/client/v4/accounts",
+      "accountIdEnv": "CLOUDFLARE_ACCOUNT_ID",
+      "key": "CLOUDFLARE_API_TOKEN",
+      "protocol": "cloudflare-ai",
+      "authScheme": "Bearer",
+      "imageMime": "image/jpeg",
+      "freeTier": true
+    },
+    "openai": {
+      "endpoint": "https://api.openai.com/v1/images/generations",
+      "key": "OPENAI_API_KEY",
+      "protocol": "openai-image",
+      "authScheme": "Bearer"
+    },
+    "together": {
+      "endpoint": "https://api.together.xyz/v1/images/generations",
+      "key": "TOGETHER_API_KEY",
+      "protocol": "openai-image",
+      "authScheme": "Bearer"
+    },
+    "fal": {
+      "endpoint": "https://fal.run/fal-ai/flux/schnell",
+      "key": "FAL_API_KEY",
+      "protocol": "fal",
+      "authScheme": "Key"
+    },
+    "pollinations": {
+      "endpoint": "https://image.pollinations.ai/prompt",
+      "protocol": "pollinations-image",
+      "key": "",
+      "authScheme": "Bearer",
+      "imageMime": "image/jpeg",
+      "freeTier": true
+    }
+  },
+  "access": {
+    "policy": "free-tier-allowlist",
+    "_modelCapabilitiesNote": "Per-model override. When a provider appears here, models not listed fall back to text-only so an unverified model never inherits vision/document.",
+    "modelCapabilities": {
+      "openrouter": {
+        "openrouter/free": [
+          "text",
+          "vision"
+        ],
+        "recursive/flint-latest:free": [
+          "text"
+        ],
+        "recursive/flint-v1.1:free": [
+          "text"
+        ],
+        "scaledown/toolcall:free": [
+          "text",
+          "tools"
+        ],
+        "baidu/ernie-5.5-flash-preview:free": [
+          "text"
+        ],
+        "liquid/lfm-3-1.7b:free": [
+          "text"
+        ],
+        "particle-ai/particle-1:free": [
+          "text",
+          "vision"
+        ],
+        "nvidia/nemotron-3.5-super-vl:free": [
+          "text",
+          "vision"
+        ],
+        "nvidia/nemotron-3.5-lightning:free": [
+          "text"
+        ],
+        "nvidia/nemotron-3-ultra-550b-a55b:free": [
+          "text"
+        ],
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "google/gemma-4-26b-a4b-it:free": [
+          "text",
+          "vision"
+        ],
+        "google/gemma-4-31b-it:free": [
+          "text",
+          "vision"
+        ],
+        "stealth/tinsel-alpha": [
+          "text",
+          "vision"
+        ]
+      },
+      "cloudflare_workers_ai": {
+        "@cf/aisingapore/gemma-sea-lion-v4-27b-it": [
+          "text"
+        ],
+        "@cf/google/gemma-4-26b-a4b-it": [
+          "text"
+        ],
+        "@cf/ibm-granite/granite-4.0-h-micro": [
+          "text"
+        ],
+        "@cf/meta/llama-3.2-1b-instruct": [
+          "text"
+        ],
+        "@cf/meta/llama-3.2-3b-instruct": [
+          "text"
+        ],
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast": [
+          "text"
+        ],
+        "@cf/meta/llama-4-scout-17b-16e-instruct": [
+          "text",
+          "vision"
+        ],
+        "@cf/mistralai/mistral-small-3.1-24b-instruct": [
+          "text",
+          "vision"
+        ],
+        "@cf/qwen/qwen2.5-coder-32b-instruct": [
+          "text"
+        ],
+        "@cf/qwen/qwen3.8-27b": [
+          "text"
+        ],
+        "@cf/swiss-ai/apertus-v1.5-8b": [
+          "text"
+        ],
+        "@cf/zai-org/glm-4.7-flash": [
+          "text"
+        ]
+      },
+      "gemini": {
+        "gemini-2.0-flash": [
+          "text",
+          "vision"
+        ],
+        "gemini-2.0-flash-lite": [
+          "text",
+          "vision"
+        ],
+        "gemini-2.5-flash": [
+          "text",
+          "vision"
+        ],
+        "gemini-2.5-flash-lite": [
+          "text",
+          "vision"
+        ]
+      },
+      "github_models": {
+        "gpt-4o": [
+          "text",
+          "vision",
+          "tools"
+        ],
+        "gpt-4o-mini": [
+          "text",
+          "vision",
+          "tools"
+        ]
+      },
+      "groq": {
+        "openai/gpt-oss-120b": [
+          "text",
+          "reasoning"
+        ],
+        "openai/gpt-oss-20b": [
+          "text",
+          "reasoning"
+        ],
+        "qwen/qwen3.8-27b": [
+          "text"
+        ],
+        "allam-2-7b": [
+          "text"
+        ]
+      },
+      "sambanova": {
+        "gpt-oss-120b": [
+          "text",
+          "reasoning"
+        ],
+        "GLM-5.3": [
+          "text"
+        ],
+        "MiniMax-M3.1-Flash": [
+          "text"
+        ],
+        "gemma-4-31B-it": [
+          "text"
+        ]
+      },
+      "cohere": {
+        "command-r7b-12-2024": [
+          "text"
+        ],
+        "c4ai-aya-expanse-32b": [
+          "text"
+        ],
+        "c4ai-aya-vision-32b": [
+          "text",
+          "vision"
+        ]
+      },
+      "zai": {
+        "glm-5.3-flash": [
+          "text"
+        ],
+        "glm-5.3-flashx": [
+          "text"
+        ]
+      },
+      "huggingface": {
+        "Amazon-FMR/Ergo": [
+          "text",
+          "reasoning"
+        ],
+        "ByteDance-Seed/UI-TARS-1.5-7B": [
+          "text",
+          "vision"
+        ],
+        "CohereLabs/command-a-plus-05-2026-bf16": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Gryphe/MythoMax-L2-13b": [
+          "text"
+        ],
+        "LiquidAI/LFM2.5-24B-A2B": [
+          "text",
+          "reasoning"
+        ],
+        "LiquidAI/LFM3-1.7B": [
+          "text",
+          "reasoning"
+        ],
+        "MiniMaxAI/MiniMax-M2.5": [
+          "text",
+          "reasoning"
+        ],
+        "MiniMaxAI/MiniMax-M2.7": [
+          "text",
+          "reasoning"
+        ],
+        "MiniMaxAI/MiniMax-M3": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "MiniMaxAI/MiniMax-M3.1-Flash": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "NousResearch/Hermes-4-405B": [
+          "text",
+          "reasoning"
+        ],
+        "Qwen/Qwen2.5-72B-Instruct": [
+          "text"
+        ],
+        "Qwen/Qwen2.5-Coder-32B-Instruct": [
+          "text"
+        ],
+        "Qwen/Qwen2.5-VL-72B-Instruct": [
+          "text",
+          "vision"
+        ],
+        "Qwen/Qwen3-14B": [
+          "text",
+          "reasoning"
+        ],
+        "Qwen/Qwen3-235B-A22B-Instruct-2507": [
+          "text"
+        ],
+        "Qwen/Qwen3-30B-A3B": [
+          "text",
+          "reasoning"
+        ],
+        "Qwen/Qwen3-30B-A3B-Instruct-2507": [
+          "text"
+        ],
+        "Qwen/Qwen3-32B": [
+          "text",
+          "reasoning"
+        ],
+        "Qwen/Qwen3-Coder-30B-A3B-Instruct": [
+          "text"
+        ],
+        "Qwen/Qwen3-Coder-480B-A35B-Instruct": [
+          "text"
+        ],
+        "Qwen/Qwen3-Coder-Next": [
+          "text"
+        ],
+        "Qwen/Qwen3-Next-80B-A3B-Instruct": [
+          "text"
+        ],
+        "Qwen/Qwen3-VL-235B-A22B-Instruct": [
+          "text",
+          "vision"
+        ],
+        "Qwen/Qwen3-VL-30B-A3B-Instruct": [
+          "text",
+          "vision"
+        ],
+        "Qwen/Qwen3-VL-8B-Instruct": [
+          "text",
+          "vision"
+        ],
+        "Qwen/Qwen3.5-27B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.5-35B-A3B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.5-397B-A17B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.5-9B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.6-27B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.6-35B-A3B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.8-2.4T-A95B": [
+          "text",
+          "reasoning"
+        ],
+        "Qwen/Qwen3.8-27B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Qwen/Qwen4-35B-A3B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "RadixArk/DaisyRose-27B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "RekaAI/reka-edge-2603": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "Sao10K/L3-8B-Lunaris-v1": [
+          "text"
+        ],
+        "XiaomiMiMo/MiMo-V2.6-Flash-MOPD": [
+          "text",
+          "reasoning"
+        ],
+        "XiaomiMiMo/MiMo-V2.6-Flash-RL": [
+          "text",
+          "reasoning"
+        ],
+        "XiaomiMiMo/MiMo-V2.6-Pro-RL": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-R1-0528": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V3": [
+          "text"
+        ],
+        "deepseek-ai/DeepSeek-V3.1": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V3.2": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4-Flash": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4-Flash-0731": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4-Pro": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4-Pro-0813": [
+          "text",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4.1-Flash": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "dphn/Dolphin-Mistral-24B-Venice-Edition": [
+          "text"
+        ],
+        "google/gemma-2-27b-it": [
+          "text"
+        ],
+        "google/gemma-3-12b-it": [
+          "text",
+          "vision"
+        ],
+        "google/gemma-3-27b-it": [
+          "text",
+          "vision"
+        ],
+        "google/gemma-3-4b-it": [
+          "text",
+          "vision"
+        ],
+        "google/gemma-4-26B-A4B-it": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "google/gemma-4-31B-it": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "inclusionAI/Ling-3.0-flash": [
+          "text",
+          "reasoning"
+        ],
+        "inclusionAI/Ling-3.0-flash-VL": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "inclusionAI/LingSante-3.1-air-VL": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "meta-llama/Llama-3.1-70B-Instruct": [
+          "text"
+        ],
+        "meta-llama/Llama-3.1-8B-Instruct": [
+          "text"
+        ],
+        "meta-llama/Llama-3.2-3B-Instruct": [
+          "text"
+        ],
+        "meta-llama/Llama-3.3-70B-Instruct": [
+          "text"
+        ],
+        "meta-llama/Llama-4-Maverick-17B-128E-Instruct": [
+          "text",
+          "vision"
+        ],
+        "meta-llama/Llama-4-Scout-17B-16E-Instruct": [
+          "text",
+          "vision"
+        ],
+        "meta-models/Muse-Glimmer-30B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "meta-models/Muse-Spark-Open-816B-A42B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "microsoft/phi-4": [
+          "text"
+        ],
+        "mistralai/Mistral-Large-4-1T-A52B": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "moonshotai/Kimi-K2.5": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "moonshotai/Kimi-K2.6": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "moonshotai/Kimi-K2.7-Code": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "moonshotai/Kimi-K3": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "moonshotai/Kimi-K3.1-Pro": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": [
+          "text",
+          "reasoning"
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8": [
+          "text",
+          "reasoning"
+        ],
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16": [
+          "text",
+          "reasoning"
+        ],
+        "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": [
+          "text",
+          "reasoning"
+        ],
+        "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "openai/gpt-oss-120b": [
+          "text",
+          "reasoning"
+        ],
+        "openai/gpt-oss-20b": [
+          "text",
+          "reasoning"
+        ],
+        "reflection/Beam-1.0-501B-A23B": [
+          "text",
+          "reasoning"
+        ],
+        "tencent/Hy4": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "tencent/Hy4-flash": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "thinkingmachines/Inkling": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "thinkingmachines/Inkling-2-Mini": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "thinkingmachines/Inkling-2-Small": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "thinkingmachines/Inkling-Small": [
+          "text",
+          "vision",
+          "reasoning"
+        ],
+        "tngtech/DeepSeek-TNG-R1T2-Chimera": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-4.6": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-4.7": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-4.7-Flash": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-5.2": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-5.3": [
+          "text",
+          "reasoning"
+        ],
+        "zai-org/GLM-5.3-Flash": [
+          "text",
+          "vision",
+          "reasoning"
+        ]
+      },
+      "aethercomputee": {
+        "deepseek-v4.1-flash": [
+          "text"
+        ]
+      },
+      "ai_horde": {
+        "koboldcpp/Qwen3-4B": [
+          "text"
+        ]
+      },
+      "aion_labs": {
+        "aion-labs/aion-3.5-mini": [
+          "text"
+        ]
+      },
+      "freeinference": {
+        "deepseek-v4-flash": [
+          "text"
+        ]
+      },
+      "inpherio": {
+        "qwen3.5:2b": [
+          "text"
+        ]
+      },
+      "meganova": {
+        "meganova-ai/manta-flash-1.0": [
+          "text"
+        ]
+      },
+      "opentyphoon": {
+        "typhoon-v2.5-30b-a3b-instruct": [
+          "text"
+        ]
+      },
+      "plugsky": {
+        "plugsky-lite": [
+          "text"
+        ]
+      },
+      "runcrate": {
+        "deepseek-ai/DeepSeek-V4.1-Flash": [
+          "text"
+        ]
+      },
+      "sea_lion": {
+        "aisingapore/Qwen-SEA-LION-v4.5-27B-IT": [
+          "text"
+        ]
+      },
+      "zro": {
+        "deepseek-v4.1-flash": [
+          "text"
+        ]
+      }
+    },
+    "freeChatModels": {
+      "openrouter": [
+        "openrouter/free",
+        "recursive/flint-latest:free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "baidu/ernie-5.5-flash-preview:free",
+        "liquid/lfm-3-1.7b:free",
+        "particle-ai/particle-1:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "google/gemma-4-31b-it:free",
+        "stealth/tinsel-alpha"
+      ],
+      "cloudflare_workers_ai": [
+        "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
+        "@cf/google/gemma-4-26b-a4b-it",
+        "@cf/ibm-granite/granite-4.0-h-micro",
+        "@cf/meta/llama-3.2-1b-instruct",
+        "@cf/meta/llama-3.2-3b-instruct",
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "@cf/meta/llama-4-scout-17b-16e-instruct",
+        "@cf/mistralai/mistral-small-3.1-24b-instruct",
+        "@cf/qwen/qwen2.5-coder-32b-instruct",
+        "@cf/qwen/qwen3.8-27b",
+        "@cf/swiss-ai/apertus-v1.5-8b",
+        "@cf/zai-org/glm-4.7-flash"
+      ],
+      "gemini": [
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite"
+      ],
+      "groq": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b",
+        "allam-2-7b"
+      ],
+      "sambanova": [
+        "gpt-oss-120b",
+        "GLM-5.3",
+        "MiniMax-M3.1-Flash",
+        "gemma-4-31B-it"
+      ],
+      "cohere": [
+        "command-r7b-12-2024",
+        "c4ai-aya-expanse-32b",
+        "c4ai-aya-vision-32b"
+      ],
+      "zai": [
+        "glm-5.3-flash",
+        "glm-5.3-flashx"
+      ],
+      "huggingface": [
+        "Amazon-FMR/Ergo",
+        "ByteDance-Seed/UI-TARS-1.5-7B",
+        "CohereLabs/command-a-plus-05-2026-bf16",
+        "Gryphe/MythoMax-L2-13b",
+        "LiquidAI/LFM2.5-24B-A2B",
+        "LiquidAI/LFM3-1.7B",
+        "MiniMaxAI/MiniMax-M2.5",
+        "MiniMaxAI/MiniMax-M2.7",
+        "MiniMaxAI/MiniMax-M3",
+        "MiniMaxAI/MiniMax-M3.1-Flash",
+        "NousResearch/Hermes-4-405B",
+        "Qwen/Qwen2.5-72B-Instruct",
+        "Qwen/Qwen2.5-Coder-32B-Instruct",
+        "Qwen/Qwen2.5-VL-72B-Instruct",
+        "Qwen/Qwen3-14B",
+        "Qwen/Qwen3-235B-A22B-Instruct-2507",
+        "Qwen/Qwen3-30B-A3B",
+        "Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "Qwen/Qwen3-32B",
+        "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+        "Qwen/Qwen3-Coder-Next",
+        "Qwen/Qwen3-Next-80B-A3B-Instruct",
+        "Qwen/Qwen3-VL-235B-A22B-Instruct",
+        "Qwen/Qwen3-VL-30B-A3B-Instruct",
+        "Qwen/Qwen3-VL-8B-Instruct",
+        "Qwen/Qwen3.5-27B",
+        "Qwen/Qwen3.5-35B-A3B",
+        "Qwen/Qwen3.5-397B-A17B",
+        "Qwen/Qwen3.5-9B",
+        "Qwen/Qwen3.6-27B",
+        "Qwen/Qwen3.6-35B-A3B",
+        "Qwen/Qwen3.8-2.4T-A95B",
+        "Qwen/Qwen3.8-27B",
+        "Qwen/Qwen4-35B-A3B",
+        "RadixArk/DaisyRose-27B",
+        "RekaAI/reka-edge-2603",
+        "Sao10K/L3-8B-Lunaris-v1",
+        "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+        "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+        "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+        "deepseek-ai/DeepSeek-R1-0528",
+        "deepseek-ai/DeepSeek-V3",
+        "deepseek-ai/DeepSeek-V3.1",
+        "deepseek-ai/DeepSeek-V3.2",
+        "deepseek-ai/DeepSeek-V4-Flash",
+        "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+        "deepseek-ai/DeepSeek-V4-Pro",
+        "deepseek-ai/DeepSeek-V4-Pro-0813",
+        "deepseek-ai/DeepSeek-V4.1-Flash",
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "dphn/Dolphin-Mistral-24B-Venice-Edition",
+        "google/gemma-2-27b-it",
+        "google/gemma-3-12b-it",
+        "google/gemma-3-27b-it",
+        "google/gemma-3-4b-it",
+        "google/gemma-4-26B-A4B-it",
+        "google/gemma-4-31B-it",
+        "inclusionAI/Ling-3.0-flash",
+        "inclusionAI/Ling-3.0-flash-VL",
+        "inclusionAI/LingSante-3.1-air-VL",
+        "meta-llama/Llama-3.1-70B-Instruct",
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "meta-llama/Llama-3.2-3B-Instruct",
+        "meta-llama/Llama-3.3-70B-Instruct",
+        "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+        "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+        "meta-models/Muse-Glimmer-30B",
+        "meta-models/Muse-Spark-Open-816B-A42B",
+        "microsoft/phi-4",
+        "mistralai/Mistral-Large-4-1T-A52B",
+        "moonshotai/Kimi-K2.5",
+        "moonshotai/Kimi-K2.6",
+        "moonshotai/Kimi-K2.7-Code",
+        "moonshotai/Kimi-K3",
+        "moonshotai/Kimi-K3.1-Pro",
+        "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+        "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
+        "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+        "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+        "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "reflection/Beam-1.0-501B-A23B",
+        "tencent/Hy4",
+        "tencent/Hy4-flash",
+        "thinkingmachines/Inkling",
+        "thinkingmachines/Inkling-2-Mini",
+        "thinkingmachines/Inkling-2-Small",
+        "thinkingmachines/Inkling-Small",
+        "tngtech/DeepSeek-TNG-R1T2-Chimera",
+        "zai-org/GLM-4.6",
+        "zai-org/GLM-4.7",
+        "zai-org/GLM-4.7-Flash",
+        "zai-org/GLM-5.2",
+        "zai-org/GLM-5.3",
+        "zai-org/GLM-5.3-Flash"
+      ],
+      "pollinations": [
+        "openai",
+        "openai-fast",
+        "mistral"
+      ],
+      "aethercomputee": [
+        "deepseek-v4.1-flash"
+      ],
+      "ai_horde": [
+        "koboldcpp/Qwen3-4B"
+      ],
+      "aion_labs": [
+        "aion-labs/aion-3.5-mini"
+      ],
+      "freeinference": [
+        "deepseek-v4-flash"
+      ],
+      "inpherio": [
+        "qwen3.5:2b"
+      ],
+      "meganova": [
+        "meganova-ai/manta-flash-1.0"
+      ],
+      "opentyphoon": [
+        "typhoon-v2.5-30b-a3b-instruct"
+      ],
+      "plugsky": [
+        "plugsky-lite"
+      ],
+      "runcrate": [
+        "deepseek-ai/DeepSeek-V4.1-Flash"
+      ],
+      "sea_lion": [
+        "aisingapore/Qwen-SEA-LION-v4.5-27B-IT"
+      ],
+      "zro": [
+        "deepseek-v4.1-flash"
+      ]
+    },
+    "profiles": {
+      "general": [
+        {
+          "provider": "pollinations",
+          "model": "openai-fast"
+        },
+        {
+          "provider": "openrouter",
+          "model": "openrouter/free"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/google/gemma-4-26b-a4b-it"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/aisingapore/gemma-sea-lion-v4-27b-it"
+        },
+        {
+          "provider": "ai_horde",
+          "model": "koboldcpp/Qwen3-4B"
+        }
+      ],
+      "coding": [
+        {
+          "provider": "pollinations",
+          "model": "openai"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/qwen/qwen2.5-coder-32b-instruct"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/google/gemma-4-26b-a4b-it"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+        },
+        {
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free"
+        }
+      ],
+      "deep": [
+        {
+          "provider": "pollinations",
+          "model": "openai"
+        },
+        {
+          "provider": "openrouter",
+          "model": "openrouter/free"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/meta/llama-4-scout-17b-16e-instruct"
+        },
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/meta/llama-4-scout-17b-16e-instruct"
+        },
+        {
+          "provider": "runcrate",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash"
+        },
+        {
+          "provider": "aethercomputee",
+          "model": "deepseek-v4.1-flash"
+        }
+      ],
+      "image": [
+        {
+          "provider": "cloudflare_workers_ai",
+          "model": "@cf/black-forest-labs/flux-1-schnell"
+        }
+      ]
+    },
+    "freeImageModels": {
+      "pollinations": [
+        "flux"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "name": "Google Gemini API (AI Studio)",
+      "kat": "Chat / Agent",
+      "free": "5–15 RPM; 20–1.500 RPD; Flash, Flash-Lite, Pro (terbatas), embeddings, TTS",
+      "login": "Google",
+      "type": "LLM, Vision, Embedding",
+      "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "llm": true,
+      "asyaai": "gemini"
+    },
+    {
+      "name": "Cloudflare Workers AI",
+      "kat": "Chat / Agent",
+      "free": "10.000 Neurons/hari (reset 00:00 UTC)",
+      "login": "Email",
+      "type": "LLM, Image, Embedding",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "llm": true,
+      "asyaai": "cloudflare_workers_ai"
+    },
+    {
+      "name": "OpenRouter",
+      "kat": "Chat / Agent",
+      "free": "20 RPM; 50 RPD (:free models; 16 berputar)",
+      "login": "Google/GitHub",
+      "type": "LLM (multi-provider)",
+      "url": "https://openrouter.ai/docs/api-reference/limits",
+      "llm": true,
+      "asyaai": "openrouter"
+    },
+    {
+      "name": "Z.AI (Zhipu / GLM)",
+      "kat": "Chat / Agent",
+      "free": "GLM-4.5-Flash, GLM-4.7-Flash, GLM-4.6V-Flash gratis permanen",
+      "login": "Email",
+      "type": "LLM, Vision",
+      "url": "https://docs.z.ai/guides/overview/pricing",
+      "llm": true,
+      "asyaai": "zai"
+    },
+    {
+      "name": "Requesty",
+      "kat": "Chat / Agent",
+      "free": "200 RPD shared across 12+ free models",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://router.requesty.ai/v1",
+      "llm": true,
+      "asyaai": "requesty"
+    },
+    {
+      "name": "NovAI",
+      "kat": "Chat / Agent",
+      "free": "5 RPM; 10 RPD across 5 free models",
+      "login": "Email",
+      "type": "LLM, Image, Video",
+      "url": "https://aiapi-pro.com/v1",
+      "llm": true,
+      "asyaai": "novai"
+    },
+    {
+      "name": "cheapllm.shop",
+      "kat": "Chat / Agent",
+      "free": "Beta: tanpa rate limit; setelah beta min. 5.000 input + 1.000 output token/jam",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://cheapllm.shop/v1",
+      "llm": true,
+      "asyaai": "cheapllm"
+    },
+    {
+      "name": "Runcrate",
+      "kat": "Chat / Agent",
+      "free": "Free usage reset setiap Senin (per workspace)",
+      "login": "GitHub",
+      "type": "LLM",
+      "url": "https://api.runcrate.ai/v1",
+      "llm": true,
+      "asyaai": "runcrate"
+    },
+    {
+      "name": "LLM7.io",
+      "kat": "Chat / Agent",
+      "free": "15–30 RPM anonymous; 30+ model; 1M context",
+      "login": "No",
+      "type": "LLM",
+      "url": "https://llm7.io",
+      "llm": true,
+      "asyaai": "llm7"
+    },
+    {
+      "name": "Kilo Code / Kilo Code (agent)",
+      "kat": "Chat / Agent; Code / IDE",
+      "free": "~200 req/jam; free auto-router",
+      "login": "No",
+      "type": "LLM, Code, Code agent",
+      "url": "https://kilocode.ai",
+      "llm": true,
+      "asyaai": "kilocode"
+    },
+    {
+      "name": "Pollinations Text / Pollinations Image",
+      "kat": "Chat / Agent; Image",
+      "free": "1 req/15 detik (~4 RPM); 100 balasan/hari",
+      "login": "No",
+      "type": "LLM, Image",
+      "url": "https://pollinations.ai",
+      "llm": true,
+      "asyaai": "pollinations"
+    },
+    {
+      "name": "AI Horde",
+      "kat": "Chat / Agent",
+      "free": "Crowdsourced; anonymous key 0000000000; tanpa batas keras",
+      "login": "No",
+      "type": "LLM, Image",
+      "url": "https://aihorde.net",
+      "llm": true,
+      "asyaai": "ai_horde"
+    },
+    {
+      "name": "OVHcloud AI Endpoints / OVHcloud SDXL / OVH Whisper / NVIDIA Riva TTS / Qwen3Guard",
+      "kat": "Chat / Agent; Image; Speech; Moderation",
+      "free": "2 RPM anonim per model; 10 model gratis (termasuk Qwen2.5-VL-72B)",
+      "login": "No",
+      "type": "LLM, Vision, TTS, Image, STT, Moderation",
+      "url": "https://endpoints.ai.cloud.ovh.net",
+      "llm": true,
+      "asyaai": "ovh"
+    },
+    {
+      "name": "ModelScope",
+      "kat": "Chat / Agent",
+      "free": "2.000 RPD; 55 model gratis",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://modelscope.cn",
+      "llm": true,
+      "asyaai": "modelscope"
+    },
+    {
+      "name": "SiliconFlow",
+      "kat": "Chat / Agent",
+      "free": "1.000 RPM; 50K TPM; Qwen3-8B gratis",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://siliconflow.com",
+      "llm": true,
+      "asyaai": "siliconflow"
+    },
+    {
+      "name": "IBM watsonx",
+      "kat": "Chat / Agent",
+      "free": "2 RPS (~120 RPM); 300K token/bulan",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://ibm.com/watsonx",
+      "llm": true,
+      "asyaai": null
+    },
+    {
+      "name": "Kluster AI",
+      "kat": "Chat / Agent",
+      "free": "DeepSeek-R1 gratis (limit tidak dipublikasikan)",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://kluster.ai",
+      "llm": true,
+      "asyaai": "kluster"
+    },
+    {
+      "name": "Ollama Cloud",
+      "kat": "Chat / Agent",
+      "free": "1 konkuren; session caps 5 jam; 400+ model",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://ollama.com",
+      "llm": true,
+      "asyaai": "ollama_cloud"
+    },
+    {
+      "name": "Glhf.chat",
+      "kat": "Chat / Agent",
+      "free": "Unlimited untuk model gratis; 131K context",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://glhf.chat",
+      "llm": true,
+      "asyaai": "glhf"
+    },
+    {
+      "name": "Perplexity",
+      "kat": "Research",
+      "free": "Basic unlimited; Pro Search terbatas",
+      "login": "Google/No",
+      "type": "LLM, Search",
+      "url": "https://perplexity.ai",
+      "llm": true,
+      "asyaai": "perplexity"
+    },
+    {
+      "name": "You.com",
+      "kat": "Research",
+      "free": "Free tier untuk search + AI",
+      "login": "Email",
+      "type": "LLM, Search",
+      "url": "https://you.com",
+      "llm": true,
+      "asyaai": null
+    },
+    {
+      "name": "Phind",
+      "kat": "Research",
+      "free": "Free developer search",
+      "login": "No",
+      "type": "LLM, Code",
+      "url": "https://phind.com",
+      "llm": true,
+      "asyaai": null
+    },
+    {
+      "name": "Kimi",
+      "kat": "Research",
+      "free": "Free; context sangat panjang",
+      "login": "Google/Email",
+      "type": "LLM",
+      "url": "https://kimi.com",
+      "llm": true,
+      "asyaai": "moonshot"
+    },
+    {
+      "name": "LMArena",
+      "kat": "Research",
+      "free": "Free; bandingkan 40+ model",
+      "login": "Google/No",
+      "type": "LLM benchmark",
+      "url": "https://lmarena.ai",
+      "llm": true,
+      "asyaai": null
+    },
+    {
+      "name": "DeepSeek Web",
+      "kat": "Chat / Agent",
+      "free": "Nyaris tanpa batas; free",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://chat.deepseek.com",
+      "llm": true,
+      "asyaai": "deepseek"
+    },
+    {
+      "name": "Duck.ai",
+      "kat": "Chat / Agent",
+      "free": "Anonymous relay; GPT-4o mini, Claude, Llama",
+      "login": "No",
+      "type": "LLM",
+      "url": "https://duck.ai",
+      "llm": true,
+      "asyaai": null
+    },
+    {
+      "name": "Pi AI",
+      "kat": "Chat / Agent",
+      "free": "Unlimited; free",
+      "login": "No",
+      "type": "LLM",
+      "url": "https://pi.ai",
+      "llm": true,
+      "asyaai": null
+    },
+    {
+      "name": "Venice AI",
+      "kat": "Chat / Agent",
+      "free": "Free; privacy-focused",
+      "login": "No",
+      "type": "LLM, Image",
+      "url": "https://venice.ai",
+      "llm": true,
+      "asyaai": "venice"
+    },
+    {
+      "name": "Z.ai Chat",
+      "kat": "Chat / Agent",
+      "free": "GLM-5/4.7; free",
+      "login": "No",
+      "type": "LLM",
+      "url": "https://chat.z.ai",
+      "llm": true,
+      "asyaai": "zai"
+    },
+    {
+      "name": "Microsoft Copilot",
+      "kat": "Chat / Agent",
+      "free": "Anonymous web; free",
+      "login": "No",
+      "type": "LLM",
+      "url": "https://copilot.microsoft.com",
+      "llm": true,
+      "asyaai": null
+    },
+    {
+      "name": "ChatGPT Guest",
+      "kat": "Chat / Agent",
+      "free": "Guest chat; history tidak tersimpan",
+      "login": "No",
+      "type": "LLM",
+      "url": "https://chatgpt.com",
+      "llm": true,
+      "asyaai": null
+    },
+    {
+      "name": "Hugging Face Inference",
+      "kat": "Chat / Agent",
+      "free": "$0.10/bulan credit; ribuan model",
+      "login": "Email",
+      "type": "LLM, Embedding, Image",
+      "url": "https://huggingface.co/docs/api-inference",
+      "llm": true,
+      "asyaai": "huggingface"
+    },
+    {
+      "name": "Together AI",
+      "kat": "Chat / Agent",
+      "free": "Free tier terbatas (100+ open model)",
+      "login": "Email",
+      "type": "LLM, Image",
+      "url": "https://together.ai",
+      "llm": true,
+      "asyaai": "together"
+    },
+    {
+      "name": "Alibaba DashScope",
+      "kat": "Chat / Agent",
+      "free": "100M+ token gratis untuk pengguna baru (Qwen)",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://dashscope.aliyun.com",
+      "llm": true,
+      "asyaai": "dashscope"
+    },
+    {
+      "name": "SambaNova",
+      "kat": "Chat / Agent",
+      "free": "20 RPM; 20 RPD; 200K TPD",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://cloud.sambanova.ai",
+      "llm": true,
+      "asyaai": "sambanova"
+    },
+    {
+      "name": "Cerebras",
+      "kat": "Chat / Agent",
+      "free": "1M token/hari per model; 5 req/menit",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://inference.cerebras.ai",
+      "llm": true,
+      "asyaai": "cerebras"
+    },
+    {
+      "name": "GitHub Models",
+      "kat": "Chat / Agent",
+      "free": "10–15 RPM; 50–150 RPD; GPT-4o-mini, Llama",
+      "login": "GitHub",
+      "type": "LLM",
+      "url": "https://docs.github.com/en/github-models",
+      "llm": true,
+      "asyaai": "github_models"
+    },
+    {
+      "name": "Free.ai / Free.ai Coder",
+      "kat": "Chat / Agent; Code / IDE",
+      "free": "30.000 token/hari; 400+ tools; 60 RPM",
+      "login": "No",
+      "type": "LLM, Code agent",
+      "url": "https://free.ai",
+      "llm": true,
+      "asyaai": "free_ai"
+    },
+    {
+      "name": "FreeAIapikey",
+      "kat": "Chat / Agent",
+      "free": "100K token/hari; 9 model",
+      "login": "Email",
+      "type": "LLM",
+      "url": "https://freeaiapikey.com",
+      "llm": true,
+      "asyaai": "freeaiapikey"
+    },
+    {
+      "name": "aix-ai",
+      "kat": "Code / IDE",
+      "free": "4 provider gratis; no API key",
+      "login": "No",
+      "type": "Code agent",
+      "url": "https://www.npmjs.com/package/aix-ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "clai (@pentoshi/clai)",
+      "kat": "Code / IDE",
+      "free": "Keyless Free gateway; 50 req/hari (built-in); multi-provider stacking",
+      "login": "No",
+      "type": "Code, Pentest agent",
+      "url": "https://www.npmjs.com/package/@pentoshi/clai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Vibe Hacker",
+      "kat": "Code / IDE",
+      "free": "50 req/hari (built-in); 13 provider free-tier",
+      "login": "No",
+      "type": "Code, Cybersecurity",
+      "url": "https://www.npmjs.com/package/vibehacker",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "opencode",
+      "kat": "Code / IDE",
+      "free": "Free models: mimo-v2.6-flash, nemotron-3.5-super-vl-120b",
+      "login": "Email",
+      "type": "Code agent",
+      "url": "https://opencode.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Kiro",
+      "kat": "Code / IDE",
+      "free": "Free OAuth models: Claude Sonnet 4/4.5, deepseek-v3.2, glm-5",
+      "login": "Google/Email",
+      "type": "Code agent",
+      "url": "https://kiro.dev",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Freebuff",
+      "kat": "Code / IDE",
+      "free": "Free models: deepseek-v4.1-flash, mimo-v2.6-flash",
+      "login": "Email",
+      "type": "Code agent",
+      "url": "https://freebuff.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Gemini CLI",
+      "kat": "Code / IDE",
+      "free": "1.000 req/hari",
+      "login": "Google",
+      "type": "Code agent",
+      "url": "https://github.com/google-gemini/gemini-cli",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Gemini Code Assist",
+      "kat": "Code / IDE",
+      "free": "180.000 completion/bulan; 240 chat/hari",
+      "login": "Google",
+      "type": "Code assistant",
+      "url": "https://codeassist.google",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Antigravity IDE",
+      "kat": "Code / IDE",
+      "free": "Free AI IDE; 5 agent paralel",
+      "login": "Google",
+      "type": "Code agent",
+      "url": "https://antigravity.google",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Amazon Q Developer",
+      "kat": "Code / IDE",
+      "free": "Unlimited inline completions",
+      "login": "AWS Builder ID",
+      "type": "Code assistant",
+      "url": "https://aws.amazon.com/q/developer",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Qoder",
+      "kat": "Code / IDE",
+      "free": "Free OAuth; no credit card",
+      "login": "Google",
+      "type": "Code agent",
+      "url": "https://qoder.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Cline",
+      "kat": "Code / IDE",
+      "free": "Open-source agent; free",
+      "login": "Email",
+      "type": "Code agent",
+      "url": "https://cline.bot",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "AlphaCode",
+      "kat": "Code / IDE",
+      "free": "Built-in free model; 40+ tools",
+      "login": "No",
+      "type": "Code agent",
+      "url": "https://alphacode.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Ptero",
+      "kat": "Code / IDE",
+      "free": "Multi-model; free",
+      "login": "No",
+      "type": "Code agent",
+      "url": "https://ptero.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "OpenCode Zen",
+      "kat": "Code / IDE",
+      "free": "Free coding models",
+      "login": "Email",
+      "type": "Code agent",
+      "url": "https://opencode.ai/zen",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Sourcegraph Cody",
+      "kat": "Code / IDE",
+      "free": "Free tier",
+      "login": "Email",
+      "type": "Code assistant",
+      "url": "https://sourcegraph.com/cody",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Codeium",
+      "kat": "Code / IDE",
+      "free": "Free tier",
+      "login": "Email",
+      "type": "Code assistant",
+      "url": "https://codeium.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Blackbox AI",
+      "kat": "Code / IDE",
+      "free": "Free tier",
+      "login": "Email",
+      "type": "Code assistant",
+      "url": "https://blackbox.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "VLM Run Gateway",
+      "kat": "Vision",
+      "free": "Free alpha; no signup; OpenAI-compatible VLM/OCR/ViT",
+      "login": "No",
+      "type": "Vision, OCR",
+      "url": "https://vlm.run/gateway",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "three.ws vision-mcp",
+      "kat": "Vision",
+      "free": "Free NVIDIA NIM vision; no key required",
+      "login": "No",
+      "type": "Vision",
+      "url": "https://www.npmjs.com/package/@three-ws/vision-mcp",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "mcp-glm-ocr",
+      "kat": "Vision",
+      "free": "Free GLM-4.6V-Flash (input/output gratis)",
+      "login": "Email",
+      "type": "OCR, Vision",
+      "url": "https://pypi.org/project/mcp-glm-ocr",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "CamAI",
+      "kat": "Vision",
+      "free": "Free; GPT-4V based",
+      "login": "No",
+      "type": "Vision",
+      "url": "https://camai.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "SmartLens AI",
+      "kat": "Vision",
+      "free": "Free; GPT-4 Vision",
+      "login": "No",
+      "type": "Vision",
+      "url": "https://smartlens.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "FindOutMy",
+      "kat": "Vision",
+      "free": "19 free tools (age, color season, body type)",
+      "login": "No",
+      "type": "Vision",
+      "url": "https://findoutmy.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Image Describer",
+      "kat": "Vision",
+      "free": "Free; image to text",
+      "login": "No",
+      "type": "Vision",
+      "url": "https://imagedescriber.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Chat with Image",
+      "kat": "Vision",
+      "free": "Unlimited; upload & ask",
+      "login": "No",
+      "type": "Vision",
+      "url": "https://imastudio.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Lens (Chrome)",
+      "kat": "Vision",
+      "free": "100% on-device",
+      "login": "No",
+      "type": "Vision",
+      "url": "https://lens.google",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "The Eye",
+      "kat": "Vision",
+      "free": "10 interpretation themes; on-device",
+      "login": "No",
+      "type": "Vision",
+      "url": "https://theeye.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Core AI Widget",
+      "kat": "Vision",
+      "free": "On-device Apple Intelligence",
+      "login": "No",
+      "type": "Vision",
+      "url": "https://apple.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "MiniCPM-V 4.6",
+      "kat": "Vision",
+      "free": "Public free API key; image/video understanding",
+      "login": "No",
+      "type": "Vision",
+      "url": "https://github.com/OpenBMB/MiniCPM-V/blob/main/docs/api.md",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Veida AI",
+      "kat": "Image",
+      "free": "4 credit/client (~1 gambar); 30 credit/IP/hari (~7 gambar); 1K watermark",
+      "login": "No",
+      "type": "Image",
+      "url": "https://veida.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Kavel AI",
+      "kat": "Image",
+      "free": "15 credit gratis; ~6 gambar/IP/hari; watermarked",
+      "login": "No",
+      "type": "Image",
+      "url": "https://kavel.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Cloudflare FLUX",
+      "kat": "Image",
+      "free": "~500 gambar/hari (dari 10K Neurons)",
+      "login": "Email",
+      "type": "Image",
+      "url": "https://developers.cloudflare.com/workers-ai/models/",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Whisk (Google Labs)",
+      "kat": "Image / Design",
+      "free": "Free experiment; text-to-image",
+      "login": "Google",
+      "type": "Image, Design",
+      "url": "https://labs.google/fx/tools/whisk",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Bing Image Creator",
+      "kat": "Image",
+      "free": "Free; DALL-E",
+      "login": "Microsoft",
+      "type": "Image",
+      "url": "https://bing.com/create",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Leonardo AI",
+      "kat": "Image / Design",
+      "free": "Daily free credits",
+      "login": "Google/Email",
+      "type": "Image",
+      "url": "https://leonardo.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Recraft V3",
+      "kat": "Image / Design",
+      "free": "Free tier",
+      "login": "Google/Email",
+      "type": "Image",
+      "url": "https://recraft.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Playground (Muse)",
+      "kat": "Image",
+      "free": "3 generasi/bulan",
+      "login": "No",
+      "type": "Image",
+      "url": "https://playground.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Craiyon",
+      "kat": "Image",
+      "free": "Unlimited; watermarked",
+      "login": "No",
+      "type": "Image",
+      "url": "https://craiyon.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Vheer",
+      "kat": "Image",
+      "free": "Unlimited; watermark-free exports",
+      "login": "No",
+      "type": "Image",
+      "url": "https://vheer.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Raphael AI",
+      "kat": "Image",
+      "free": "Unlimited; Flux.1-Dev",
+      "login": "No",
+      "type": "Image",
+      "url": "https://raphael.app",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Goblin AI",
+      "kat": "Image",
+      "free": "Unlimited; 30+ model",
+      "login": "No",
+      "type": "Image",
+      "url": "https://goblin.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "FreeGPT2",
+      "kat": "Image",
+      "free": "Unlimited; GPT Image 2",
+      "login": "No",
+      "type": "Image",
+      "url": "https://freegpt2.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Imagefree",
+      "kat": "Image",
+      "free": "Unlimited instant",
+      "login": "No",
+      "type": "Image",
+      "url": "https://imagefree.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Aitubo",
+      "kat": "Image",
+      "free": "Unlimited AI art",
+      "login": "No",
+      "type": "Image",
+      "url": "https://aitubo.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Perchance Image",
+      "kat": "Image",
+      "free": "Unlimited; multiple style",
+      "login": "No",
+      "type": "Image",
+      "url": "https://perchance.org/ai-text-to-image-generator",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Deepgram",
+      "kat": "Speech",
+      "free": "$200 kredit (no card, no expiration)",
+      "login": "Email",
+      "type": "STT, TTS",
+      "url": "https://deepgram.com/pricing",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "AssemblyAI",
+      "kat": "Speech",
+      "free": "$50 kredit (no card)",
+      "login": "Email",
+      "type": "STT",
+      "url": "https://assemblyai.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Speechmatics",
+      "kat": "Speech",
+      "free": "8 jam/bulan; batch mode",
+      "login": "Email",
+      "type": "STT",
+      "url": "https://speechmatics.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "ElevenLabs",
+      "kat": "Speech",
+      "free": "Free monthly allowance; STT + voice design",
+      "login": "Email",
+      "type": "TTS",
+      "url": "https://elevenlabs.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Fish Audio",
+      "kat": "Speech",
+      "free": "App free plan; eval only",
+      "login": "Email",
+      "type": "TTS",
+      "url": "https://fish.audio",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Camb.ai",
+      "kat": "Speech",
+      "free": "Free plan; Hydra beta (request access)",
+      "login": "Email",
+      "type": "Speech-to-speech",
+      "url": "https://camb.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Rime",
+      "kat": "Speech",
+      "free": "Free tier",
+      "login": "Email",
+      "type": "TTS",
+      "url": "https://rime.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "VoiceCafe-TTS",
+      "kat": "Speech",
+      "free": "Free; no registration; 650+ suara",
+      "login": "No",
+      "type": "TTS",
+      "url": "https://github.com/Raincarnator/VoiceCafe-TTS",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Puter.js TTS/STT",
+      "kat": "Speech",
+      "free": "Free access; no API key",
+      "login": "No",
+      "type": "TTS, STT",
+      "url": "https://developer.puter.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Gemini TTS",
+      "kat": "Speech",
+      "free": "Termasuk free tier (model tertentu)",
+      "login": "Google",
+      "type": "TTS",
+      "url": "https://ai.google.dev/gemini-api/docs",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "FreeAudioToText.com",
+      "kat": "Speech",
+      "free": "Unlimited; no API key for basic MCP",
+      "login": "No",
+      "type": "STT",
+      "url": "https://freeaudiototext.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Voyage AI",
+      "kat": "Embedding / Rerank",
+      "free": "200M token gratis (one-time per model); no card",
+      "login": "Email",
+      "type": "Embedding, Rerank",
+      "url": "https://docs.voyageai.com/docs/pricing",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Jina AI",
+      "kat": "Embedding / Rerank",
+      "free": "100 RPM; 100K TPM; 10M token gratis (one-time)",
+      "login": "Email",
+      "type": "Embedding, Rerank",
+      "url": "https://jina.ai/embeddings/",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "LightweightEmbeddings",
+      "kat": "Embedding",
+      "free": "5 RPS (burst 20); 200/menit; 50.000/hari",
+      "login": "No",
+      "type": "Embedding",
+      "url": "https://github.com/lh0x00/lightweight-embeddings",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Pinecone Inference",
+      "kat": "Embedding / Rerank",
+      "free": "5M token/bulan (embedding); 500 req/bulan (rerank)",
+      "login": "Email",
+      "type": "Embedding, Rerank",
+      "url": "https://pinecone.io/pricing",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Mixedbread",
+      "kat": "Rerank",
+      "free": "Free tier terbatas (rerank)",
+      "login": "Email",
+      "type": "Rerank",
+      "url": "https://mixedbread.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "OCR.space",
+      "kat": "OCR / Document",
+      "free": "25.000 konversi/bulan (Engine 1&2) + 2.500 Engine 3",
+      "login": "Email",
+      "type": "OCR",
+      "url": "https://ocr.space/OCRAPI",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Optiic OCR",
+      "kat": "OCR",
+      "free": "Free REST API; rate limit generous",
+      "login": "Email",
+      "type": "OCR",
+      "url": "https://optiic.dev",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Free OCR API (open-source)",
+      "kat": "OCR",
+      "free": "Tanpa rate limit; no API key",
+      "login": "No",
+      "type": "OCR",
+      "url": "https://github.com/subhadeeproy3902/ocr",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "LlamaParse (LlamaCloud)",
+      "kat": "OCR / Document",
+      "free": "10.000 kredit/bulan (~10.000 halaman)",
+      "login": "Email",
+      "type": "Document parsing",
+      "url": "https://www.llamaindex.ai/pricing",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Unstructured",
+      "kat": "Document",
+      "free": "15.000 halaman/bulan (reset bulanan)",
+      "login": "Email",
+      "type": "Document parsing",
+      "url": "https://unstructured.io/pricing",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "SafetyGates",
+      "kat": "Moderation",
+      "free": "1.000 req/hari; no credit card",
+      "login": "Email",
+      "type": "Moderation",
+      "url": "https://sg-api.cyclecore.ai/signup",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "OpenAI Moderation API",
+      "kat": "Moderation",
+      "free": "Free untuk pengguna OpenAI API",
+      "login": "Email",
+      "type": "Moderation",
+      "url": "https://api.openai.com/v1/moderations",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Biocentral",
+      "kat": "Scientific / Biology",
+      "free": "Free embedding-based protein predictions API",
+      "login": "Email",
+      "type": "Protein prediction",
+      "url": "https://biocentral.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Benchling.ai",
+      "kat": "Scientific / Biology",
+      "free": "Free predictions; no credit card",
+      "login": "Email",
+      "type": "Biomedis",
+      "url": "https://benchling.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "bioinfor-claw",
+      "kat": "Scientific / Biology",
+      "free": "Free hosted instance; 24 analyses/day; no API key",
+      "login": "No",
+      "type": "Bioinformatika",
+      "url": "https://bioinfor-claw.onrender.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "NVIDIA BioNeMo",
+      "kat": "Scientific / Biology",
+      "free": "Free prototyping via NIM",
+      "login": "Email",
+      "type": "Biomedis",
+      "url": "https://build.nvidia.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "PubMed / NCBI E-utilities",
+      "kat": "Scientific / Biology",
+      "free": "3 req/detik (10 req/detik dengan key gratis)",
+      "login": "No",
+      "type": "Biomedical literature",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "UniProt API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Protein data",
+      "url": "https://rest.uniprot.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "RCSB PDB API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Protein structure",
+      "url": "https://data.rcsb.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "AlphaFold DB",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Protein structure",
+      "url": "https://alphafold.ebi.ac.uk",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "PubChem API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Compound data",
+      "url": "https://pubchem.ncbi.nlm.nih.gov",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "ChEMBL API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Bioactivity data",
+      "url": "https://www.ebi.ac.uk/chembl",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Ensembl REST API",
+      "kat": "Scientific / Biology",
+      "free": "No authentication required",
+      "login": "No",
+      "type": "Genomic data",
+      "url": "https://rest.ensembl.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "ClinicalTrials.gov API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Clinical trials",
+      "url": "https://clinicaltrials.gov/api",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "OpenFDA API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; optional key raises limit",
+      "login": "No",
+      "type": "FDA data",
+      "url": "https://open.fda.gov",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "STRING API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Protein interactions",
+      "url": "https://string-db.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Reactome API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Pathway data",
+      "url": "https://reactome.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "InterPro API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Protein families",
+      "url": "https://www.ebi.ac.uk/interpro",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "QuickGO API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Gene ontology",
+      "url": "https://www.ebi.ac.uk/QuickGO",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "HPO API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Phenotype data",
+      "url": "https://hpo.jax.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "GEO API",
+      "kat": "Scientific / Biology",
+      "free": "No API key required; fair use",
+      "login": "No",
+      "type": "Gene expression",
+      "url": "https://www.ncbi.nlm.nih.gov/geo",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "OpenAlex",
+      "kat": "Research",
+      "free": "10 req/detik; 100K/hari",
+      "login": "No",
+      "type": "Academic literature",
+      "url": "https://openalex.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Crossref",
+      "kat": "Research",
+      "free": "50 req/detik (polite pool)",
+      "login": "No",
+      "type": "Metadata akademik",
+      "url": "https://crossref.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Semantic Scholar",
+      "kat": "Research",
+      "free": "100 req/5 menit (dengan key gratis)",
+      "login": "Email",
+      "type": "Paper graph, sitasi",
+      "url": "https://semanticscholar.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "arXiv API",
+      "kat": "Research",
+      "free": "3 req/detik",
+      "login": "No",
+      "type": "Preprint",
+      "url": "https://arxiv.org/help/api",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "CORE",
+      "kat": "Research",
+      "free": "10 req/detik (butuh key gratis)",
+      "login": "Email",
+      "type": "Open access paper",
+      "url": "https://core.ac.uk",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "DOAJ",
+      "kat": "Research",
+      "free": "Tanpa batas ketat",
+      "login": "No",
+      "type": "Jurnal open access",
+      "url": "https://doaj.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "ORCID",
+      "kat": "Research",
+      "free": "24 req/detik",
+      "login": "No",
+      "type": "Profil peneliti",
+      "url": "https://orcid.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Internet Archive",
+      "kat": "Research",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Arsip web",
+      "url": "https://archive.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Wikipedia API",
+      "kat": "Research",
+      "free": "Unlimited",
+      "login": "No",
+      "type": "Ensiklopedia",
+      "url": "https://wikipedia.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Tavily",
+      "kat": "Research",
+      "free": "1.000 credit/bulan",
+      "login": "Email",
+      "type": "Search untuk agent",
+      "url": "https://tavily.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Firecrawl Keyless",
+      "kat": "Research / Internet",
+      "free": "1.000 credit/bulan; no account, no API key, no card",
+      "login": "No",
+      "type": "Web search, page fetch",
+      "url": "https://firecrawl.dev",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "ParallelSearch MCP",
+      "kat": "Research / Internet",
+      "free": "Free web search (Fast mode) + page extraction; no account/key",
+      "login": "No",
+      "type": "Web search",
+      "url": "https://docs.parallel.ai/integrations/mcp/search-mcp",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "InfoMesh",
+      "kat": "Research / Internet",
+      "free": "Fully decentralized P2P search; no API key",
+      "login": "No",
+      "type": "Search",
+      "url": "https://pypi.org/project/infomesh",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Jiro",
+      "kat": "Research / Internet",
+      "free": "9 search engines; free forever, no credit card",
+      "login": "No",
+      "type": "Search, scraping",
+      "url": "https://pypi.org/project/jirosearch",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "DuckDuckGo Search (n8n node)",
+      "kat": "Research / Internet",
+      "free": "No API key required; no registration",
+      "login": "No",
+      "type": "Search",
+      "url": "https://www.npmjs.com/package/n8n-nodes-duckduckgo-search",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Bright Data MCP",
+      "kat": "Research / Internet",
+      "free": "5.000 free credits/month; no credit card",
+      "login": "Email",
+      "type": "Web scraping, search",
+      "url": "https://docs.brightdata.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "AgentDataHub",
+      "kat": "Data",
+      "free": "No-key public data: World Bank, Eurostat, Statistics Canada, energy prices",
+      "login": "No",
+      "type": "Statistics, CSV",
+      "url": "https://pypi.org/project/agentdatahub",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Teachable Machine",
+      "kat": "Data",
+      "free": "Free; browser training",
+      "login": "No",
+      "type": "ML browser",
+      "url": "https://teachablemachine.withgoogle.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "TensorFlow Playground",
+      "kat": "Data",
+      "free": "Free; browser NN",
+      "login": "No",
+      "type": "Neural network",
+      "url": "https://playground.tensorflow.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "GitHub API",
+      "kat": "Tech",
+      "free": "5.000 req/jam (free)",
+      "login": "GitHub",
+      "type": "Repository data",
+      "url": "https://docs.github.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "GitLab API",
+      "kat": "Tech",
+      "free": "2.000 req/jam (free)",
+      "login": "Email",
+      "type": "Repository data",
+      "url": "https://docs.gitlab.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "npm Registry",
+      "kat": "Tech",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Package metadata",
+      "url": "https://registry.npmjs.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "PyPI",
+      "kat": "Tech",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Package Python",
+      "url": "https://pypi.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Docker Hub",
+      "kat": "Tech",
+      "free": "1 private repo; unlimited public",
+      "login": "Email",
+      "type": "Image registry",
+      "url": "https://hub.docker.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "GitHub Container Registry",
+      "kat": "Tech",
+      "free": "Free public image",
+      "login": "GitHub",
+      "type": "Container registry",
+      "url": "https://github.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Vercel",
+      "kat": "Tech",
+      "free": "Free hobby tier",
+      "login": "Email",
+      "type": "Hosting/serverless",
+      "url": "https://vercel.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Netlify",
+      "kat": "Tech",
+      "free": "125K function invocation/bulan",
+      "login": "Email",
+      "type": "Hosting/serverless",
+      "url": "https://netlify.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Cloudflare Workers (hosting)",
+      "kat": "Tech",
+      "free": "100K request/hari",
+      "login": "Email",
+      "type": "Edge compute",
+      "url": "https://workers.cloudflare.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Supabase",
+      "kat": "Tech",
+      "free": "500MB DB; 50K MAU",
+      "login": "Email",
+      "type": "Database/vector",
+      "url": "https://supabase.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Neon",
+      "kat": "Tech",
+      "free": "0.5GB storage; serverless Postgres",
+      "login": "Email",
+      "type": "Database",
+      "url": "https://neon.tech",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Upstash",
+      "kat": "Tech",
+      "free": "10K command/hari",
+      "login": "Email",
+      "type": "Redis/vector",
+      "url": "https://upstash.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Qdrant Cloud",
+      "kat": "Tech",
+      "free": "1 cluster; 4GB RAM; free forever",
+      "login": "Email",
+      "type": "Vector DB",
+      "url": "https://qdrant.tech",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Weaviate Cloud",
+      "kat": "Tech",
+      "free": "1 free database per user",
+      "login": "Email",
+      "type": "Vector DB",
+      "url": "https://weaviate.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Zilliz Cloud",
+      "kat": "Tech",
+      "free": "5GB storage; 2.5M vCU/bulan",
+      "login": "Email",
+      "type": "Vector DB",
+      "url": "https://zilliz.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "LanceDB",
+      "kat": "Tech",
+      "free": "Embedded mode free; open-source",
+      "login": "No",
+      "type": "Vector DB",
+      "url": "https://lancedb.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "MongoDB Atlas",
+      "kat": "Tech",
+      "free": "512MB; Vector Search",
+      "login": "Email",
+      "type": "Database/vector",
+      "url": "https://mongodb.com/atlas",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Redis Cloud",
+      "kat": "Tech",
+      "free": "30MB; 1 database",
+      "login": "Email",
+      "type": "Cache/vector",
+      "url": "https://redis.io/cloud",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "HuggingFace Hub",
+      "kat": "Tech",
+      "free": "Free public repo",
+      "login": "Email",
+      "type": "Model/dataset hub",
+      "url": "https://huggingface.co",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "HuggingFace Spaces / TRELLIS 2 Text-to-3D (HF Space)",
+      "kat": "Tech; Art / Design (3D)",
+      "free": "Free CPU; ZeroGPU (30 hari+)",
+      "login": "No",
+      "type": "Hosting demo, 3D asset",
+      "url": "https://huggingface.co/spaces",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Google Colab",
+      "kat": "Tech",
+      "free": "Free T4 GPU",
+      "login": "Google",
+      "type": "Compute notebook",
+      "url": "https://colab.research.google.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "GitHub Actions",
+      "kat": "Tech",
+      "free": "2.000 menit/bulan",
+      "login": "GitHub",
+      "type": "CI/CD",
+      "url": "https://github.com/features/actions",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "GitLab CI",
+      "kat": "Tech",
+      "free": "400 menit/bulan",
+      "login": "Email",
+      "type": "CI/CD",
+      "url": "https://gitlab.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Cron-job.org",
+      "kat": "Tech",
+      "free": "Free cron; interval 1 menit",
+      "login": "Email",
+      "type": "Scheduler",
+      "url": "https://cron-job.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "UptimeRobot",
+      "kat": "Tech",
+      "free": "50 monitor; interval 5 menit",
+      "login": "Email",
+      "type": "Monitoring",
+      "url": "https://uptimerobot.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Better Stack",
+      "kat": "Tech",
+      "free": "10 monitor; 3GB log",
+      "login": "Email",
+      "type": "Logging/monitor",
+      "url": "https://betterstack.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Railway",
+      "kat": "Tech / Infrastructure",
+      "free": "Linux VM (2 vCPU, 2GB RAM) tanpa akun dan tanpa kartu",
+      "login": "No",
+      "type": "VM",
+      "url": "https://railway.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "keyless-mcp",
+      "kat": "Engineer",
+      "free": "Free; no key",
+      "login": "No",
+      "type": "MCP server",
+      "url": "https://github.com/sineframe/keyless-mcp",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "BearingBrain",
+      "kat": "Engineer",
+      "free": "Free; no auth",
+      "login": "No",
+      "type": "Industrial parts",
+      "url": "https://bearingbrain.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Open-Meteo",
+      "kat": "Engineer",
+      "free": "10K/hari; no key",
+      "login": "No",
+      "type": "Cuaca",
+      "url": "https://open-meteo.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "OpenStreetMap / Nominatim",
+      "kat": "Engineer",
+      "free": "1 req/detik",
+      "login": "No",
+      "type": "Geocoding",
+      "url": "https://nominatim.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "OSRM",
+      "kat": "Engineer",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Routing",
+      "url": "https://project-osrm.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "ip-api.com",
+      "kat": "Engineer",
+      "free": "45 req/menit",
+      "login": "No",
+      "type": "IP geolocation",
+      "url": "https://ip-api.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "REST Countries",
+      "kat": "Engineer",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Data negara",
+      "url": "https://restcountries.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "JSONPlaceholder",
+      "kat": "Engineer",
+      "free": "Unlimited",
+      "login": "No",
+      "type": "Fake REST API",
+      "url": "https://jsonplaceholder.typicode.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "httpbin",
+      "kat": "Engineer",
+      "free": "Unlimited",
+      "login": "No",
+      "type": "HTTP testing",
+      "url": "https://httpbin.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "NASA API",
+      "kat": "Engineer",
+      "free": "1.000 req/jam",
+      "login": "Email",
+      "type": "Space/engineering",
+      "url": "https://api.nasa.gov",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "SpaceX API",
+      "kat": "Engineer",
+      "free": "Unlimited",
+      "login": "No",
+      "type": "Launch data",
+      "url": "https://github.com/r-spacex/SpaceX-API",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Open Notify",
+      "kat": "Engineer",
+      "free": "Fair use",
+      "login": "No",
+      "type": "ISS location",
+      "url": "https://open-notify.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "USGS Earthquakes",
+      "kat": "Engineer",
+      "free": "Unlimited",
+      "login": "No",
+      "type": "Seismic data",
+      "url": "https://earthquake.usgs.gov",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "OpenAQ",
+      "kat": "Engineer",
+      "free": "60 req/menit",
+      "login": "No",
+      "type": "Air quality",
+      "url": "https://docs.openaq.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "World Bank API",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Data ekonomi",
+      "url": "https://data.worldbank.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Data.gov",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Open data pemerintah",
+      "url": "https://data.gov",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Data.gov.uk",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Open data UK",
+      "url": "https://data.gov.uk",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "data.gouv.fr",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Open data Prancis",
+      "url": "https://data.gouv.fr",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Eurostat API",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Statistik EU",
+      "url": "https://ec.europa.eu/eurostat",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "UN Data API",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Statistik PBB",
+      "url": "https://data.un.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "FRED API",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "Email",
+      "type": "Data ekonomi AS",
+      "url": "https://fred.stlouisfed.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Alpha Vantage",
+      "kat": "Data",
+      "free": "25 req/hari",
+      "login": "Email",
+      "type": "Saham/forex",
+      "url": "https://alphavantage.co",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "CoinGecko",
+      "kat": "Data",
+      "free": "30 req/menit",
+      "login": "No",
+      "type": "Crypto",
+      "url": "https://coingecko.com/api",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Frankfurter",
+      "kat": "Data",
+      "free": "No key",
+      "login": "No",
+      "type": "Kurs mata uang",
+      "url": "https://frankfurter.app",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Open Library",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Buku",
+      "url": "https://openlibrary.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Wikidata",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Knowledge graph",
+      "url": "https://wikidata.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "DBpedia",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Knowledge graph",
+      "url": "https://dbpedia.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Kaggle Datasets",
+      "kat": "Data",
+      "free": "Free",
+      "login": "Email",
+      "type": "Dataset ML",
+      "url": "https://kaggle.com/datasets",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "UCI ML Repository",
+      "kat": "Data",
+      "free": "Fair use",
+      "login": "No",
+      "type": "Dataset ML",
+      "url": "https://archive.ics.uci.edu",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Civic Data API (civdotiq.org)",
+      "kat": "Politics",
+      "free": "No account; no tracking; rate-limited per IP",
+      "login": "No",
+      "type": "Civic data",
+      "url": "https://civdotiq.org",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Congress MCP (GovTrack)",
+      "kat": "Politics",
+      "free": "Free; no auth required",
+      "login": "No",
+      "type": "US Congress data",
+      "url": "https://gateway.pipeworx.io/congress/mcp",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "European Parliament MCP / Pollar News MCP",
+      "kat": "Politics",
+      "free": "Free; no account or authentication",
+      "login": "No",
+      "type": "EU Parliament data, Political news",
+      "url": "https://www.pulsemcp.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "World Intelligence MCP",
+      "kat": "Politics",
+      "free": "Free; all data from public APIs",
+      "login": "No",
+      "type": "Global intelligence",
+      "url": "https://github.com/marc-shade/world-intel-mcp",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Media Bias API (APITube)",
+      "kat": "Politics",
+      "free": "Free tier; filter by political leaning",
+      "login": "Email",
+      "type": "News bias",
+      "url": "https://apitube.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "PromptCraft AI",
+      "kat": "Prompting",
+      "free": "Free; no signup; multi-platform prompt",
+      "login": "No",
+      "type": "Prompt builder",
+      "url": "https://github.com/x-tahosin/promptcraft-ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "flompt",
+      "kat": "Prompting",
+      "free": "No login; visual builder; open-source",
+      "login": "No",
+      "type": "Prompt builder",
+      "url": "https://flompt.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Taskade AI Prompt Agent",
+      "kat": "Prompting",
+      "free": "1.800+ prompt library; browse free",
+      "login": "No",
+      "type": "Prompt library",
+      "url": "https://taskade.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "GeneratePrompt.ai",
+      "kat": "Prompting",
+      "free": "Free with no registration",
+      "login": "No",
+      "type": "Prompt generator",
+      "url": "https://generateprompt.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "PromptJesus",
+      "kat": "Prompting",
+      "free": "100 prompt gratis; unlimited setelah verifikasi email",
+      "login": "Email",
+      "type": "Prompt library",
+      "url": "https://promptjesus.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "MyPromptGen",
+      "kat": "Prompting",
+      "free": "Free; optimized for Veo/Sora/DALL-E",
+      "login": "Email",
+      "type": "Prompt generator",
+      "url": "https://mypromptgen.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Lazy Prompter",
+      "kat": "Prompting",
+      "free": "15 prompt/bulan gratis",
+      "login": "Email",
+      "type": "Prompt generator",
+      "url": "https://lazyprompter.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "ComfyArt",
+      "kat": "Art / Design",
+      "free": "Free; infinite canvas; poster, social, upscale, inpaint, remove bg",
+      "login": "No",
+      "type": "Design canvas",
+      "url": "https://comfyart.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "FreeGen",
+      "kat": "Art / Design",
+      "free": "Unlimited; no signup",
+      "login": "No",
+      "type": "Image/design",
+      "url": "https://freegen.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "HiDream AI",
+      "kat": "Art / Design",
+      "free": "Unlimited; no signup",
+      "login": "No",
+      "type": "Image/design",
+      "url": "https://hidream.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Ideal House",
+      "kat": "Art / Design",
+      "free": "Unlimited; home/interior design ideas",
+      "login": "No",
+      "type": "Interior design",
+      "url": "https://idealhouse.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "three.ws Forge",
+      "kat": "Art / Design (3D)",
+      "free": "Free draft tier; text/image/sketch→3D; export GLB",
+      "login": "No",
+      "type": "3D asset",
+      "url": "https://three.ws",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "TRELLIS 2 (HF Space)",
+      "kat": "Art / Design (3D)",
+      "free": "Unlimited; image→3D 512³; GLB/OBJ/STL",
+      "login": "No",
+      "type": "3D asset",
+      "url": "https://huggingface.co/spaces/microsoft/TRELLIS",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "3D AI Studio",
+      "kat": "Art / Design (3D)",
+      "free": "Free tier; image→3D high-res; GLB/OBJ/FBX",
+      "login": "No",
+      "type": "3D asset",
+      "url": "https://3daistudio.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Trellis3D.co",
+      "kat": "Art / Design (3D)",
+      "free": "Free; image→3D; GLB/OBJ",
+      "login": "No",
+      "type": "3D asset",
+      "url": "https://trellis3d.co",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Partwright",
+      "kat": "Art / Design (3D/CAD)",
+      "free": "Free; browser CAD; export untuk 3D printing",
+      "login": "No",
+      "type": "CAD/3D",
+      "url": "https://partwright.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Krea AI",
+      "kat": "Art / Design",
+      "free": "Free daily credits; real-time image generation",
+      "login": "Google/Email",
+      "type": "Image/design",
+      "url": "https://krea.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Ideogram",
+      "kat": "Art / Design",
+      "free": "Free tier; text-in-image",
+      "login": "Google/Email",
+      "type": "Image/design",
+      "url": "https://ideogram.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Adobe Firefly",
+      "kat": "Art / Design",
+      "free": "Free monthly generative credits",
+      "login": "Google/Email",
+      "type": "Image/design",
+      "url": "https://firefly.adobe.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Canva Magic Studio",
+      "kat": "Art / Design",
+      "free": "Free tier; Magic Design, Magic Media",
+      "login": "Google/Email",
+      "type": "Design suite",
+      "url": "https://canva.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Figma AI",
+      "kat": "Art / Design",
+      "free": "Free tier; AI design assist",
+      "login": "Google/Email",
+      "type": "UI/design",
+      "url": "https://figma.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Spline",
+      "kat": "Art / Design (3D)",
+      "free": "Free plan; browser 3D design",
+      "login": "Google/Email",
+      "type": "3D design",
+      "url": "https://spline.design",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Vectary",
+      "kat": "Art / Design (3D)",
+      "free": "Free plan; browser 3D/AR",
+      "login": "Google/Email",
+      "type": "3D design",
+      "url": "https://vectary.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Womp",
+      "kat": "Art / Design (3D)",
+      "free": "Free; browser 3D modeling",
+      "login": "Google/Email",
+      "type": "3D design",
+      "url": "https://womp.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Maket.ai",
+      "kat": "Architect",
+      "free": "Free plan; generative floor plans",
+      "login": "Email",
+      "type": "Architecture",
+      "url": "https://maket.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Finch 3D",
+      "kat": "Architect",
+      "free": "Free tier; generative massing/floor plan",
+      "login": "Email",
+      "type": "Architecture",
+      "url": "https://finch3d.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "ArchiLabs",
+      "kat": "Architect",
+      "free": "Free tier; AI concept design",
+      "login": "Email",
+      "type": "Architecture",
+      "url": "https://archilabs.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Spacely.ai",
+      "kat": "Architect",
+      "free": "Free plan; AI interior/exterior render",
+      "login": "Email",
+      "type": "Architecture",
+      "url": "https://spacely.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Rayon",
+      "kat": "Architect",
+      "free": "Free plan; browser CAD untuk floor plan",
+      "login": "Email",
+      "type": "Architecture",
+      "url": "https://rayon.design",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Coohom",
+      "kat": "Architect",
+      "free": "Free plan; interior/floor plan",
+      "login": "Email",
+      "type": "Architecture",
+      "url": "https://coohom.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Planner 5D",
+      "kat": "Architect",
+      "free": "Free plan; floor plan & interior",
+      "login": "Email",
+      "type": "Architecture",
+      "url": "https://planner5d.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Autodesk Platform Services",
+      "kat": "Architect",
+      "free": "Free tier; API akses Design Automation/Model Derivative (kuota terbatas)",
+      "login": "Email",
+      "type": "Architecture API",
+      "url": "https://aps.autodesk.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Speckle",
+      "kat": "Architect",
+      "free": "Free Community plan; open API untuk model 3D/AEC",
+      "login": "Email",
+      "type": "AEC data API",
+      "url": "https://speckle.systems",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "BlenderKit",
+      "kat": "Architect / Art",
+      "free": "Free asset library; API untuk aset 3D",
+      "login": "Email",
+      "type": "3D asset",
+      "url": "https://blenderkit.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Modal",
+      "kat": "Infrastruktur",
+      "free": "$30/bulan free credits (recurring); serverless GPU/CPU",
+      "login": "Email",
+      "type": "Serverless compute",
+      "url": "https://modal.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Lepton AI",
+      "kat": "Infrastruktur",
+      "free": "Free tier; inference & deployment",
+      "login": "Email",
+      "type": "AI infra",
+      "url": "https://lepton.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Baseten",
+      "kat": "Infrastruktur",
+      "free": "Free tier; model deployment",
+      "login": "Email",
+      "type": "AI infra",
+      "url": "https://baseten.co",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Replicate",
+      "kat": "Infrastruktur",
+      "free": "Free tier terbatas; model publik",
+      "login": "Email",
+      "type": "Model hosting",
+      "url": "https://replicate.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Fireworks AI",
+      "kat": "Infrastruktur",
+      "free": "Free tier; inference open-source model",
+      "login": "Email",
+      "type": "AI infra",
+      "url": "https://fireworks.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "DeepInfra",
+      "kat": "Infrastruktur",
+      "free": "Free tier terbatas; inference",
+      "login": "Email",
+      "type": "AI infra",
+      "url": "https://deepinfra.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Hyperbolic",
+      "kat": "Infrastruktur",
+      "free": "Free tier; inference",
+      "login": "Email",
+      "type": "AI infra",
+      "url": "https://hyperbolic.xyz",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Nebius AI Studio",
+      "kat": "Infrastruktur",
+      "free": "Free tier; inference",
+      "login": "Email",
+      "type": "AI infra",
+      "url": "https://nebius.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Fly.io",
+      "kat": "Infrastruktur",
+      "free": "Free allowances; VM & edge deploy",
+      "login": "Email",
+      "type": "Cloud VM",
+      "url": "https://fly.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Render",
+      "kat": "Infrastruktur",
+      "free": "Free web services & Postgres",
+      "login": "Email",
+      "type": "PaaS",
+      "url": "https://render.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Koyeb",
+      "kat": "Infrastruktur",
+      "free": "Free tier; serverless & edge",
+      "login": "Email",
+      "type": "PaaS",
+      "url": "https://koyeb.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Deno Deploy",
+      "kat": "Infrastruktur",
+      "free": "Free tier; edge functions",
+      "login": "GitHub",
+      "type": "Edge compute",
+      "url": "https://deno.com/deploy",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Val Town",
+      "kat": "Infrastruktur",
+      "free": "Free tier; serverless JS/TS",
+      "login": "Email",
+      "type": "Serverless",
+      "url": "https://val.town",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Turso",
+      "kat": "Infrastruktur",
+      "free": "Free tier; distributed SQLite",
+      "login": "Email",
+      "type": "Database",
+      "url": "https://turso.tech",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Xata",
+      "kat": "Infrastruktur",
+      "free": "Free tier; Postgres + search",
+      "login": "Email",
+      "type": "Database",
+      "url": "https://xata.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Appwrite Cloud",
+      "kat": "Infrastruktur",
+      "free": "Free tier; backend-as-a-service",
+      "login": "Email",
+      "type": "BaaS",
+      "url": "https://appwrite.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Nhost",
+      "kat": "Infrastruktur",
+      "free": "Free tier; Postgres + auth + storage",
+      "login": "Email",
+      "type": "BaaS",
+      "url": "https://nhost.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Hasura Cloud",
+      "kat": "Infrastruktur",
+      "free": "Free tier; GraphQL API",
+      "login": "Email",
+      "type": "API layer",
+      "url": "https://hasura.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Directus Cloud",
+      "kat": "Infrastruktur",
+      "free": "Free tier; headless CMS/API",
+      "login": "Email",
+      "type": "Headless CMS",
+      "url": "https://directus.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Sanity",
+      "kat": "Infrastruktur",
+      "free": "Free tier; content API",
+      "login": "Email",
+      "type": "Headless CMS",
+      "url": "https://sanity.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Contentful",
+      "kat": "Infrastruktur",
+      "free": "Free tier; content API",
+      "login": "Email",
+      "type": "Headless CMS",
+      "url": "https://contentful.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Storyblok",
+      "kat": "Infrastruktur",
+      "free": "Free tier; headless CMS",
+      "login": "Email",
+      "type": "Headless CMS",
+      "url": "https://storyblok.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Prismic",
+      "kat": "Infrastruktur",
+      "free": "Free tier; headless CMS",
+      "login": "Email",
+      "type": "Headless CMS",
+      "url": "https://prismic.io",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "ButterCMS",
+      "kat": "Infrastruktur",
+      "free": "Free tier; content API",
+      "login": "Email",
+      "type": "Headless CMS",
+      "url": "https://buttercms.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Hygraph",
+      "kat": "Infrastruktur",
+      "free": "Free tier; GraphQL CMS",
+      "login": "Email",
+      "type": "Headless CMS",
+      "url": "https://hygraph.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Grafbase",
+      "kat": "Infrastruktur",
+      "free": "Free tier; GraphQL edge API",
+      "login": "Email",
+      "type": "API layer",
+      "url": "https://grafbase.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Trigger.dev",
+      "kat": "Infrastruktur",
+      "free": "Free tier; background jobs",
+      "login": "Email",
+      "type": "Job queue",
+      "url": "https://trigger.dev",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Inngest",
+      "kat": "Infrastruktur",
+      "free": "Free tier; event-driven workflows",
+      "login": "Email",
+      "type": "Workflow",
+      "url": "https://inngest.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Groq",
+      "kat": "Chat / Agent",
+      "free": "Free tier permanen; 30 RPM, 1.000–14.400 RPD; Llama, Qwen, DeepSeek",
+      "login": "Email/Google",
+      "type": "LLM, Speech",
+      "url": "https://console.groq.com",
+      "llm": true,
+      "asyaai": "groq"
+    },
+    {
+      "name": "Chutes.ai",
+      "kat": "Chat / Agent",
+      "free": "Free tier permanen; model open-source (131K context)",
+      "login": "Email",
+      "type": "LLM, Reasoning",
+      "url": "https://chutes.ai",
+      "llm": true,
+      "asyaai": "chutes"
+    },
+    {
+      "name": "Agnes AI",
+      "kat": "Chat / Agent",
+      "free": "Free tier permanen; 6 model gratis (256K context)",
+      "login": "Email",
+      "type": "LLM, Multimodal",
+      "url": "https://agnes-ai.com",
+      "llm": true,
+      "asyaai": "agnes_ai"
+    },
+    {
+      "name": "Aion Labs",
+      "kat": "Chat / Agent",
+      "free": "Free tier permanen; 4 model reasoning (128K context)",
+      "login": "Email",
+      "type": "LLM, Reasoning",
+      "url": "https://aionlabs.ai",
+      "llm": true,
+      "asyaai": "aion_labs"
+    },
+    {
+      "name": "Gonka Broker",
+      "kat": "Chat / Agent",
+      "free": "Free tier permanen; 4 model gratis (400K context)",
+      "login": "Email",
+      "type": "LLM, Multimodal",
+      "url": "https://gonkabroker.com",
+      "llm": true,
+      "asyaai": "gonka"
+    },
+    {
+      "name": "Perch AI",
+      "kat": "Chat / Agent",
+      "free": "Free tier permanen; 3 model teks gratis tanpa login",
+      "login": "No",
+      "type": "LLM",
+      "url": "https://perchai.com",
+      "llm": true,
+      "asyaai": "perch_ai"
+    },
+    {
+      "name": "Nomic Atlas Embed",
+      "kat": "Embedding",
+      "free": "Free API tier permanen untuk embedding teks & multimodal",
+      "login": "Email",
+      "type": "Embedding",
+      "url": "https://atlas.nomic.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "API Ninjas Face Detect",
+      "kat": "Vision",
+      "free": "Free tier permanen; deteksi wajah tanpa kartu kredit",
+      "login": "Email",
+      "type": "Computer Vision",
+      "url": "https://api-ninjas.com/api/facedetect",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "API Ninjas Sentiment",
+      "kat": "NLP / Text",
+      "free": "Free tier permanen; analisis sentimen teks tanpa kartu kredit",
+      "login": "Email",
+      "type": "NLP / Sentiment",
+      "url": "https://api-ninjas.com/api/sentiment",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "API Ninjas Text Language",
+      "kat": "NLP / Text",
+      "free": "Free tier permanen; deteksi bahasa tanpa kartu kredit",
+      "login": "Email",
+      "type": "NLP / Language",
+      "url": "https://api-ninjas.com/api/textlanguage",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Azure AI Translator (Free F0)",
+      "kat": "NLP / Text",
+      "free": "Free tier permanen 2 juta karakter/bulan",
+      "login": "Email",
+      "type": "Translation",
+      "url": "https://learn.microsoft.com/azure/ai-services/translator/",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Google Cloud Vision (Free Tier)",
+      "kat": "Vision / OCR",
+      "free": "Free tier permanen 1.000 unit/bulan per fitur (OCR, label, face)",
+      "login": "Google",
+      "type": "Vision, OCR",
+      "url": "https://cloud.google.com/vision/docs",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "DuckDuckGo Instant Answer",
+      "kat": "Research",
+      "free": "Unlimited; JSON API publik tanpa API key & tanpa signup",
+      "login": "No",
+      "type": "Search / Knowledge",
+      "url": "https://api.duckduckgo.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Datamuse API",
+      "kat": "NLP / Text",
+      "free": "Unlimited; API leksikal/sinonim/asosiasi kata tanpa API key",
+      "login": "No",
+      "type": "NLP / Lexical",
+      "url": "https://www.datamuse.com/api/",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Free Dictionary API",
+      "kat": "NLP / Text",
+      "free": "Unlimited; definisi, fonetik, audio kata tanpa API key",
+      "login": "No",
+      "type": "NLP / Dictionary",
+      "url": "https://dictionaryapi.dev",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "LanguageTool Public API",
+      "kat": "NLP / Text",
+      "free": "Free public endpoint; cek tata bahasa & ejaan (tanpa key)",
+      "login": "No",
+      "type": "Grammar / NLP",
+      "url": "https://languagetool.org/http-api/",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "LibreTranslate (Public API)",
+      "kat": "NLP / Text",
+      "free": "Free public API instances; terjemahan mesin open-source",
+      "login": "No",
+      "type": "Translation",
+      "url": "https://libretranslate.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "MyMemory Translation API",
+      "kat": "NLP / Text",
+      "free": "Free tier 5.000 karakter/hari tanpa login & tanpa API key",
+      "login": "No",
+      "type": "Translation",
+      "url": "https://mymemory.translated.net/doc/spec.php",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Perspective API (Google)",
+      "kat": "Moderation",
+      "free": "Free tier permanen; deteksi toksisitas & moderasi komentar",
+      "login": "Google",
+      "type": "Moderation",
+      "url": "https://perspectiveapi.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Sightengine (Free)",
+      "kat": "Moderation",
+      "free": "Free tier permanen 2.000 operasi/bulan; moderasi gambar/teks",
+      "login": "Email",
+      "type": "Image/Text Moderation",
+      "url": "https://sightengine.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Roboflow Universe (Public)",
+      "kat": "Vision",
+      "free": "Free tier permanen; inference model computer vision publik",
+      "login": "Email",
+      "type": "Object Detection",
+      "url": "https://universe.roboflow.com",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Clarifai (Community Free)",
+      "kat": "Vision / LLM",
+      "free": "Free tier permanen 1.000 operasi/bulan tanpa kartu kredit",
+      "login": "Email",
+      "type": "Multimodal, Vision",
+      "url": "https://clarifai.com",
+      "llm": false,
+      "asyaai": "clarifai"
+    },
+    {
+      "name": "AI Image Detector (HF Space)",
+      "kat": "Moderation",
+      "free": "Free public tool & API komunitas untuk deteksi gambar AI",
+      "login": "No",
+      "type": "Media Forensics",
+      "url": "https://huggingface.co/spaces/umm-maybe/AI-image-detector",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "OpenFoodFacts API",
+      "kat": "Data / ML",
+      "free": "Unlimited; dataset & API nutrisi/produk global tanpa key",
+      "login": "No",
+      "type": "Open Dataset API",
+      "url": "https://world.openfoodfacts.org/data",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "GBIF API",
+      "kat": "Scientific / Biology",
+      "free": "Unlimited; data biodiversitas & taksonomi global tanpa key",
+      "login": "No",
+      "type": "Scientific / Biology",
+      "url": "https://techdocs.gbif.org/en/openapi/",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "iNaturalist API",
+      "kat": "Scientific / Vision",
+      "free": "Free public API; observasi spesies & klasifikasi taksonomi tanpa key",
+      "login": "No",
+      "type": "Biodiversity / ML",
+      "url": "https://api.inaturalist.org/v1/docs/",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Europeana API",
+      "kat": "Data / Research",
+      "free": "Free API key permanen; jutaan metadata budaya & arsip digital",
+      "login": "Email",
+      "type": "Cultural Dataset",
+      "url": "https://pro.europeana.eu/page/apis",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "OpenTargets Platform API",
+      "kat": "Scientific / Biology",
+      "free": "Unlimited GraphQL API; asosiasi target obat & genetika tanpa key",
+      "login": "No",
+      "type": "Biomedical / ML",
+      "url": "https://platform-docs.opentargets.org/data-access/graphql-api",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "AITraining.jobs Open Data",
+      "kat": "Data",
+      "free": "Unlimited JSON endpoint; data lowongan AI/ML tanpa key & tanpa auth",
+      "login": "No",
+      "type": "AI Jobs Dataset",
+      "url": "https://aitraining.jobs",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Wit.ai (Meta)",
+      "kat": "Speech / NLP",
+      "free": "Unlimited; API NLU, intent & speech-to-text gratis permanen tanpa kartu kredit",
+      "login": "Email/Meta",
+      "type": "NLP, Speech-to-Text",
+      "url": "https://wit.ai",
+      "llm": false,
+      "asyaai": null
+    },
+    {
+      "name": "Open-Meteo Air Quality AI",
+      "kat": "Scientific / ML",
+      "free": "Unlimited; model prediksi kualitas udara & cuaca berbasis ML tanpa API key",
+      "login": "No",
+      "type": "Climate / ML API",
+      "url": "https://open-meteo.com/en/docs/air-quality-api",
+      "llm": false,
+      "asyaai": null
+    }
+  ]
+}
