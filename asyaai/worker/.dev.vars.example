@@ -163,3 +163,7 @@ PLUGSKY_API_KEY=""
 RUNCRATE_API_KEY=""
 SEALION_API_KEY=""
 ZRO_API_KEY=""
+
+# Autoroute: model 'auto' di settings.routing diselesaikan server otomatis
+# via discovery endpoint provider (GET {base}/models). Matikan bila perlu:
+# AUTO_DISCOVERY="false"

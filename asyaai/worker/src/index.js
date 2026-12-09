@@ -151,6 +151,30 @@ export default {
               image: PROVIDER_CONFIG.access.profiles.image
             },
             providers: publicProviderList(env),
+            provider_config: {
+              routing: {
+                strategy: 'auto',
+                model_selection: 'automatic',
+                provider_selection: 'automatic',
+                model_id: null,
+                auto_discovery: pubEnv.AUTO_DISCOVERY !== 'false',
+                fallback: true,
+                free_only: freeOnly(pubEnv),
+                allow_paid: !freeOnly(pubEnv)
+              },
+              providers: Object.fromEntries(Object.keys(PROVIDERS).map(id => {
+                const p = PROVIDERS[id];
+                let baseUrl = '';
+                try { baseUrl = providerBase(id, pubEnv); } catch { baseUrl = p.base || ''; }
+                return [id, {
+                  base_url: baseUrl,
+                  protocol: p.protocol,
+                  api_key_env: p.key || null,
+                  discovery_endpoint: discoveryPath(p),
+                  enabled: !p.key || Boolean(env[p.key])
+                }];
+              }))
+            },
             sources: (appSettings && appSettings.free_catalog && Array.isArray(appSettings.free_catalog.sources))
               ? appSettings.free_catalog.sources
               : [],
@@ -252,6 +276,90 @@ function freeOnly(env) {
   return !env || env.FREE_MODELS_ONLY !== 'false';
 }
 
+/* ---------- Auto model discovery (autoroute) ----------
+ * Model boleh diset 'auto' di settings.routing: server mengambil daftar model
+ * langsung dari discovery endpoint provider (mis. GET {base}/models), lalu
+ * memilih sendiri berdasarkan flag free/billing — tanpa model hardcoded.
+ * Hasil di-cache per isolate selama 10 menit agar hemat kuota discovery. */
+const DISCOVERY_TTL_MS = 10 * 60 * 1000;
+const discoveryCache = new Map();
+
+function discoveryPath(config) {
+  if (Object.prototype.hasOwnProperty.call(config, 'discovery')) return config.discovery || null;
+  if (config.protocol === 'anthropic') return '/v1/models';
+  if (config.protocol === 'openai') return '/models';
+  if (config.protocol === 'gemini') return '/models';
+  return null; // azure-openai dan protokol image: discovery tidak standar
+}
+
+async function discoverModels(provider, env) {
+  const config = PROVIDERS[provider];
+  const path = discoveryPath(config);
+  if (!path) return [];
+  const cached = discoveryCache.get(provider);
+  if (cached && Date.now() - cached.at < DISCOVERY_TTL_MS) return cached.models;
+  const base = String(providerBase(provider, env) || '').replace(/\/+$/, '');
+  const headers = {};
+  const key = config.key ? env[config.key] : '';
+  if (config.protocol === 'anthropic') {
+    headers['x-api-key'] = key;
+    headers['anthropic-version'] = '2023-06-01';
+  } else if (config.protocol === 'gemini') {
+    headers['x-goog-api-key'] = key;
+  } else if (key) {
+    headers['Authorization'] = 'Bearer ' + key;
+  }
+  const signal = (typeof AbortSignal !== 'undefined' && AbortSignal.timeout)
+    ? AbortSignal.timeout(8000) : undefined;
+  const res = await fetch(base + path, { headers, signal });
+  if (!res.ok) throw new Error('discovery ' + provider + ' HTTP ' + res.status);
+  const data = await res.json();
+  let ids = [];
+  if (Array.isArray(data && data.data)) {
+    ids = data.data.map(m => (typeof m === 'string' ? m : m && m.id) || '').filter(Boolean);
+  } else if (Array.isArray(data && data.models)) {
+    ids = data.models.map(m => String((m && (m.name || m.id)) || '').split('/').pop()).filter(Boolean);
+  }
+  ids = Array.from(new Set(ids));
+  discoveryCache.set(provider, { at: Date.now(), models: ids });
+  return ids;
+}
+
+function pickAutoModel(provider, models, env) {
+  if (!Array.isArray(models) || !models.length) return null;
+  if (provider === 'openrouter' && freeOnly(env)) {
+    const free = models.filter(id => String(id).endsWith(':free'));
+    if (free.length) return free[Math.floor(Math.random() * free.length)];
+  }
+  if (freeOnly(env)) {
+    const cheap = models.filter(id => /free|flash|mini|small|lite|nano|8b|instant/i.test(String(id)));
+    if (cheap.length) return cheap[Math.floor(Math.random() * cheap.length)];
+  }
+  return models[Math.floor(Math.random() * models.length)];
+}
+
+async function resolveAutoRoutes(routes, env) {
+  const autoRoutes = routes.filter(route => !route.model || route.model === 'auto');
+  if (!autoRoutes.length) return routes;
+  const results = await Promise.allSettled(
+    Array.from(new Set(autoRoutes.map(route => route.provider))).map(provider =>
+      discoverModels(provider, env).then(models => [provider, pickAutoModel(provider, models, env)])
+    )
+  );
+  const picked = new Map();
+  for (const result of results) {
+    if (result.status === 'fulfilled' && result.value[1]) picked.set(result.value[0], result.value[1]);
+  }
+  const resolved = routes
+    .map(route => {
+      if (route.model && route.model !== 'auto') return route;
+      const model = picked.get(route.provider);
+      return model ? { provider: route.provider, model } : null;
+    })
+    .filter(Boolean);
+  return resolved.length ? resolved : routes; // gagal semua: coba route semula (fallback chain)
+}
+
 function isFreeChatRoute(provider, model) {
   const allowed = PROVIDER_CONFIG.access.freeChatModels[provider] || [];
   return allowed.includes(model);
@@ -284,13 +392,15 @@ function configuredRoutes(env, mode, tierId, tierModel, profile) {
     }
     return routes.map((route, index) => {
       const provider = String(route && route.provider || '').trim().toLowerCase();
-      const model = String(route && route.model || '').trim();
+      const model = String(route && route.model || '').trim() || 'auto';
       if (!PROVIDERS[provider]) throw new Error(key + ' route ' + (index + 1) + ' uses an unsupported provider.');
-      if (!/^[A-Za-z0-9@][A-Za-z0-9@._:/-]{0,119}$/.test(model)) {
-        throw new Error(key + ' route ' + (index + 1) + ' needs a valid model ID.');
-      }
-      if (freeOnly(env) && !isFreeChatRoute(provider, model)) {
-        throw new Error(key + ' route ' + (index + 1) + ' is not in the verified free-tier model allowlist.');
+      if (model !== 'auto') {
+        if (!/^[A-Za-z0-9@][A-Za-z0-9@._:/-]{0,119}$/.test(model)) {
+          throw new Error(key + ' route ' + (index + 1) + ' needs a valid model ID.');
+        }
+        if (freeOnly(env) && !isFreeChatRoute(provider, model)) {
+          throw new Error(key + ' route ' + (index + 1) + ' is not in the verified free-tier model allowlist.');
+        }
       }
       providerBase(provider, env);
       if (PROVIDERS[provider].gatewayIdEnv &&
@@ -569,6 +679,12 @@ function settingsEnv(settings, env) {
         out['LLM_ROUTES_' + profile.toUpperCase()] = JSON.stringify(list);
       }
     }
+    // Flag autoroute format owner:
+    // { strategy, model_selection, provider_selection, auto_discovery, fallback, free_only, allow_paid }
+    if (routing.auto_discovery === false) out.AUTO_DISCOVERY = 'false';
+    else if (routing.auto_discovery === true) out.AUTO_DISCOVERY = 'true';
+    if (routing.free_only === false || routing.allow_paid === true) out.FREE_MODELS_ONLY = 'false';
+    else if (routing.free_only === true) out.FREE_MODELS_ONLY = 'true';
   }
   const models = settings.models;
   if (models && typeof models === 'object') {
@@ -1287,6 +1403,12 @@ async function handleChat(request, env, ctx, cors, appSettings) {
       error: 'server_not_configured',
       message: 'Tidak ada provider LLM dengan API key yang aktif untuk mode ini.'
     }, 503, cors);
+  }
+
+  // Autoroute: model 'auto' diselesaikan server via discovery endpoint
+  // provider (GET /models) — pilihan otomatis berdasarkan flag free/billing.
+  if (routeEnv.AUTO_DISCOVERY !== 'false') {
+    routes = await resolveAutoRoutes(routes, routeEnv);
   }
 
   // Prompt owner panel (app_settings 'prompts') menimpa env — realtime.
